@@ -42,7 +42,7 @@
       "destination": "/demos/:slug/index.html"
     },
     {
-      "source": "/demos/:slug/:path((?!.*\\.[a-zA-Z0-9]{1,8}$).*)",
+      "source": "/demos/:slug/:path([^.]*)",
       "destination": "/demos/:slug/index.html"
     },
     {
