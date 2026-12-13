@@ -1,0 +1,41 @@
+{
+  "announcement": {
+    "enabled": true,
+    "label": "Admissions & Disclosures",
+    "text": "CBSE Affiliated Senior Secondary School (Affiliation No. 2730926) · Enquiry Desk Open at Vikas Nagar, Uttam Nagar, New Delhi.",
+    "linkLabel": "Enquire Now",
+    "linkTo": "/admissions"
+  },
+  "notices": [
+    {
+      "id": "slfrc-draw-notice",
+      "title": "Notice Regarding SLFRC Draw & School Governance Updates",
+      "date": "2025–26 Session",
+      "category": "Governance",
+      "pinned": true,
+      "isNew": true,
+      "summary": "Official circular category retained from the school notice board regarding SLFRC draw proceedings and parent notifications.",
+      "body": [
+        "Inder Singh Public School maintains transparent school-parent communication for statutory committee notices."
+      ],
+      "documentUrl": "/demos/ips/assets/docs/mandatory-disclosure-2025.pdf",
+      "documentLabel": "View Mandatory Disclosure (2025)"
+    },
+    {
+      "id": "cbse-affiliation-2025-2030",
+      "title": "CBSE Senior Secondary Affiliation Record (2025–2030)",
+      "date": "01 Apr 2025",
+      "category": "Compliance",
+      "pinned": false,
+      "isNew": true,
+      "summary": "Official CBSE SARAS record listing Affiliation No. 2730926 and School Code 85576.",
+      "body": [
+        "Appendix IX Mandatory Public Disclosure and campus infrastructure records."
+      ],
+      "documentUrl": "/demos/ips/assets/docs/mandatory-disclosure-2025.pdf",
+      "documentLabel": "Download Appendix IX PDF"
+    }
+  ],
+  "testimonials": [],
+  "schoolMeta": {}
+}

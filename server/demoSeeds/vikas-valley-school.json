@@ -1,0 +1,406 @@
+{
+  "schoolProfile": {
+    "name": "Vikas Valley Public School",
+    "shortName": "Vikas Valley",
+    "motto": "WISDOM · INTEGRITY · PROGRESS",
+    "tagline": "Rooted in Values. Built for Discovery.",
+    "foundedLabel": "[Establishment Year — Editable in Admin CMS]",
+    "affiliationBoard": "[Board Affiliation e.g. CBSE — Editable in Admin CMS]",
+    "affiliationNumber": "[Official Affiliation No. — Editable in Admin CMS]",
+    "schoolCode": "[Official School Code — Editable in Admin CMS]",
+    "managingTrust": "[Managing Society / Educational Trust — Editable in Admin CMS]",
+    "principalName": "[Principal Name — Editable in Admin CMS]",
+    "principalQualification": "[Academic Qualifications — Editable in Admin CMS]",
+    "principalMessage": "At Vikas Valley Public School, education is a thoughtful partnership between curious learners, dedicated educators, and supportive families. We cultivate intellectual rigour alongside empathy, ethical conduct, and joyful inquiry so every student grows with confidence and purpose.",
+    "managementMessage": "Our commitment is to sustain a safe, green, academically progressive campus equipped with contemporary laboratories, digital classrooms, and transparent governance for every family in the Vikas Valley community.",
+    "campusAddress": "[Official Campus Street Address, City, State, PIN — Editable in Admin CMS]",
+    "primaryPhone": "[+91 00000 00000 — Reception Placeholder]",
+    "admissionsPhone": "[+91 00000 00001 — Admissions Desk Placeholder]",
+    "primaryEmail": "office@vikasvalleypublicschool.edu.in",
+    "admissionsEmail": "admissions@vikasvalleypublicschool.edu.in",
+    "officeHours": "Monday to Saturday · 08:00 AM – 03:00 PM",
+    "showDemoBanner": true
+  },
+  "homepage": {
+    "heroTitle": "Educating Thoughtful Minds for an Evolving World.",
+    "heroSubtitle": "Vikas Valley Public School blends strong foundational academics, modern STEM laboratories, athletics, and attentive mentorship inside an integrated K-12 learning community.",
+    "welcomeTitle": "Welcome to Vikas Valley Public School",
+    "welcomeLead": "A purposeful learning ecosystem from Foundational Years through Senior Secondary.",
+    "welcomeBody": "Designed around small-group engagement, experiential science and computing, and structured character formation, Vikas Valley Public School equips learners with clarity of thought, collaborative habits, and academic resilience.",
+    "vision": "To nurture compassionate, independent, and scientifically curious citizens prepared to contribute meaningfully to society.",
+    "mission": "To deliver concept-first instruction, continuous formative mentorship, inclusive co-curricular opportunities, and transparent parent-school collaboration.",
+    "whyChoose": [
+      {
+        "title": "Concept-First Pedagogy",
+        "detail": "Inquiry-driven classroom instruction supported by interactive smart boards and formative assessments."
+      },
+      {
+        "title": "Balanced Class Ratios",
+        "detail": "Attentive educator mentorship ensuring every student receives individualized academic guidance."
+      },
+      {
+        "title": "Integrated STEM & Library",
+        "detail": "Hands-on science and computing laboratories paired with a curated reading and research hall."
+      },
+      {
+        "title": "Connected Four-Portal ERP",
+        "detail": "Real-time attendance, homework, automated timetables, report cards, and parent-teacher communication."
+      }
+    ],
+    "excellenceHighlights": [
+      {
+        "label": "Curriculum Spectrum",
+        "value": "K–12",
+        "note": "Foundational to Senior Secondary (Editable)"
+      },
+      {
+        "label": "Learning Studios & Labs",
+        "value": "10+",
+        "note": "Smart Rooms, Science, Computing & Library (Demo)"
+      },
+      {
+        "label": "Co-Curricular Clubs",
+        "value": "12+",
+        "note": "STEM, Literary, Eco, Visual Arts & Sports (Demo)"
+      },
+      {
+        "label": "Connected Portals",
+        "value": "4",
+        "note": "Admin, Teacher, Student & Parent Ecosystem"
+      }
+    ]
+  },
+  "announcement": {
+    "enabled": true,
+    "label": "Admissions 2026–27",
+    "text": "Vikas Valley Public School Admissions Enquiry Desk Open · Explore Academics, Campus Facilities & Student/Parent ERP Portals.",
+    "linkLabel": "Apply / Enquire",
+    "linkTo": "/admissions"
+  },
+  "notices": [
+    {
+      "id": "vvps-adm-2026-27",
+      "title": "Admissions Enquiry Window Open for Academic Session 2026–27",
+      "date": "Current Session",
+      "category": "Admission",
+      "pinned": true,
+      "isNew": true,
+      "summary": "Prospective families can submit online admission enquiries for Foundational, Primary, Middle, and Secondary stages.",
+      "body": [
+        "Vikas Valley Public School welcomes admission enquiries for the upcoming academic session. Prospective parents may complete the online enquiry form on the Admissions page and track status online using their Reference ID.",
+        "Note: Exact seat matrix, age cut-offs, and verified fee schedule are managed by the School Admissions Office and editable in the Admin CMS."
+      ]
+    },
+    {
+      "id": "vvps-erp-launch",
+      "title": "Unified Student, Parent, Teacher & Administration Portals Live",
+      "date": "01 Dec 2026",
+      "category": "Academic",
+      "pinned": false,
+      "isNew": true,
+      "summary": "Parents and students can access daily attendance, published timetables, homework submissions, fee ledgers, and report cards securely.",
+      "body": [
+        "All academic records, leave applications, PTM slot bookings, and official report cards are accessible through the dedicated Vikas Valley ERP Portal.",
+        "Login credentials are issued directly by the School Administration Office."
+      ]
+    },
+    {
+      "id": "vvps-disclosure-template",
+      "title": "Mandatory Public Disclosure Structure Published for Administrative Completion",
+      "date": "Statutory Record",
+      "category": "Compliance",
+      "pinned": false,
+      "isNew": false,
+      "summary": "All statutory fields, affiliation codes, safety certificate slots, and committee rosters are available as editable CMS fields.",
+      "body": [
+        "To prevent unverified claims, official affiliation numbers, building/fire safety certificate PDFs, and trust registration entries are maintained as clearly labelled editable placeholders until updated by the School Administrator."
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "ev-stem-expo",
+      "title": "Annual Valley STEM & Sustainability Showcase (Demo)",
+      "date": "18 Dec 2026",
+      "time": "09:30 AM – 01:30 PM",
+      "venue": "Main Academic Courtyard & Science Wing",
+      "category": "Academic",
+      "description": "Student-led working prototypes in robotics, renewable energy, and water conservation.",
+      "isDemo": true
+    },
+    {
+      "id": "ev-sports-meet",
+      "title": "Inter-House Athletics & Sports Day (Demo)",
+      "date": "29 Jan 2027",
+      "time": "08:30 AM – 02:00 PM",
+      "venue": "Vikas Valley Athletics Oval",
+      "category": "Sports",
+      "description": "Track sprints, relay races, march past, and house championship finals.",
+      "isDemo": true
+    },
+    {
+      "id": "ev-lit-fest",
+      "title": "Founders Literary & Performing Arts Morning (Demo)",
+      "date": "14 Feb 2027",
+      "time": "10:00 AM – 01:00 PM",
+      "venue": "School Amphitheatre",
+      "category": "Cultural",
+      "description": "Elocution, theatre vignettes, classical music ensembles, and student art exhibition.",
+      "isDemo": true
+    }
+  ],
+  "news": [
+    {
+      "id": "news-smart-labs",
+      "title": "Upgraded Interactive Smart Classrooms & Composite STEM Lab Wing (Demo)",
+      "date": "Nov 2026",
+      "category": "Campus Development",
+      "summary": "New interactive visual boards and collaborative science benches integrated across middle and senior classrooms.",
+      "body": "As part of Vikas Valley Public School’s continuous campus renewal, classrooms now integrate interactive digital displays alongside structured lab practical schedules.",
+      "isDemo": true
+    },
+    {
+      "id": "news-eco-club",
+      "title": "Green Valley Eco-Club Completes Native Sapling Plantation Drive (Demo)",
+      "date": "Oct 2026",
+      "category": "Student Life",
+      "summary": "Middle school eco-prefects planted and catalogued 120 native shade saplings around the campus perimeter.",
+      "body": "Students documented soil hydration and growth telemetry as part of their interdisciplinary environmental science module.",
+      "isDemo": true
+    }
+  ],
+  "achievements": [
+    {
+      "id": "ach-robotics",
+      "title": "Regional School Robotics & Coding Challenge Finalists (Demo)",
+      "studentOrTeam": "Middle & Senior STEM Squad",
+      "category": "STEM & Robotics",
+      "year": "2026",
+      "description": "Recognized for an automated classroom energy and irrigation sensor prototype.",
+      "isDemo": true
+    },
+    {
+      "id": "ach-athletics",
+      "title": "Zonal Inter-School 400m & Relay Medals (Demo)",
+      "studentOrTeam": "Vikas Valley Athletics Team",
+      "category": "Sports",
+      "year": "2026",
+      "description": "Multiple podium finishes across U-14 and U-17 track events.",
+      "isDemo": true
+    },
+    {
+      "id": "ach-debate",
+      "title": "Inter-School Parliamentary Debate Commendation (Demo)",
+      "studentOrTeam": "Literary & Oratory Society",
+      "category": "Arts & Culture",
+      "year": "2026",
+      "description": "Best Speaker citation in the regional youth sustainability forum.",
+      "isDemo": true
+    }
+  ],
+  "gallery": [
+    {
+      "id": "gal-campus",
+      "src": "/demos/vikas-valley-school/src/assets/images/vvps_campus_hero_1796279750378.jpg",
+      "alt": "Vikas Valley Public School landscaped academic campus courtyard",
+      "category": "Campus",
+      "caption": "Main Academic Block & Landscaped Courtyard — Vikas Valley Public School",
+      "featured": true
+    },
+    {
+      "id": "gal-smart",
+      "src": "/demos/vikas-valley-school/src/assets/images/vvps_smart_classroom_1796279750619.jpg",
+      "alt": "Students engaged in an interactive smart classroom lesson",
+      "category": "Smart Classes",
+      "caption": "Interactive Smart Classroom Session with Visual Learning Aids",
+      "featured": true
+    },
+    {
+      "id": "gal-science",
+      "src": "/demos/vikas-valley-school/src/assets/images/vvps_science_lab_1796279751915.jpg",
+      "alt": "Secondary students performing guided laboratory experiments",
+      "category": "Science Lab",
+      "caption": "Hands-on Experimentation in the Composite Science Laboratory",
+      "featured": true
+    },
+    {
+      "id": "gal-library",
+      "src": "/demos/vikas-valley-school/src/assets/images/vvps_library_hall_1796279751899.jpg",
+      "alt": "Students reading and collaborating in the sunlit school library",
+      "category": "Library",
+      "caption": "Central Reading Hall & Reference Library",
+      "featured": true
+    },
+    {
+      "id": "gal-sports",
+      "src": "/demos/vikas-valley-school/src/assets/images/vvps_sports_campus_1796279753248.jpg",
+      "alt": "Students practicing football and athletics on the green sports field",
+      "category": "Sports",
+      "caption": "Athletics Track & Multi-Sport Playing Field",
+      "featured": true
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "test-demo-1",
+      "authorName": "Parent Representative (Demo Entry)",
+      "role": "Parent of Class VI Student",
+      "quote": "The clarity of communication from teachers, structured homework tracking in the parent portal, and balanced emphasis on academics and sports have made a meaningful difference for our child.",
+      "verifiedDate": "2026-10-15",
+      "isDemo": true
+    },
+    {
+      "id": "test-demo-2",
+      "authorName": "Alumni Parent (Demo Entry)",
+      "role": "Parent of Senior Secondary Student",
+      "quote": "Teachers at Vikas Valley take genuine care in building conceptual understanding rather than rote memorization.",
+      "verifiedDate": "2026-09-20",
+      "isDemo": true
+    }
+  ],
+  "downloads": [
+    {
+      "id": "dl-prospectus",
+      "title": "School Information Prospectus (Template)",
+      "category": "Admissions",
+      "format": "Printable Summary",
+      "summary": "Overview of academic wings, campus facilities, student life, and admission guidelines.",
+      "updatedLabel": "Session 2026–27 (Demo/Editable)",
+      "isPlaceholderTemplate": true
+    },
+    {
+      "id": "dl-calendar",
+      "title": "Annual Academic & Holiday Calendar",
+      "category": "Academics",
+      "format": "Dynamic Schedule",
+      "summary": "Term dates, assessment windows, PTMs, and school celebrations synced from the ERP calendar.",
+      "updatedLabel": "Session 2026–27"
+    },
+    {
+      "id": "dl-disclosure",
+      "title": "Mandatory Public Disclosure Dossier",
+      "category": "Governance",
+      "format": "Appendix Format",
+      "summary": "Statutory compliance table, infrastructure details, and faculty summary (placeholders editable in CMS).",
+      "updatedLabel": "Editable Template",
+      "isPlaceholderTemplate": true
+    },
+    {
+      "id": "dl-tc-format",
+      "title": "Transfer Certificate & Admission Checklist",
+      "category": "Forms",
+      "format": "Document Checklist",
+      "summary": "List of birth, residence, transfer, and medical records required during formal admission confirmation.",
+      "updatedLabel": "Updated 2026"
+    }
+  ],
+  "careers": [
+    {
+      "id": "car-tgt-math",
+      "title": "TGT / PGT Mathematics Educator",
+      "department": "Middle & Senior Academics",
+      "type": "Full-Time",
+      "qualification": "M.Sc. / B.Sc. Mathematics with B.Ed. and strong conceptual pedagogy",
+      "summary": "Lead interactive secondary mathematics classes, Olympiad mentoring, and formative assessments.",
+      "isActive": true
+    },
+    {
+      "id": "car-prt-primary",
+      "title": "Primary Wing Homeroom Facilitator (PRT)",
+      "department": "Primary Education",
+      "type": "Full-Time",
+      "qualification": "Graduate with D.El.Ed. / B.Ed. and foundational literacy training",
+      "summary": "Guide holistic learning, phonics, numeracy, and project work for Grades I–V.",
+      "isActive": true
+    },
+    {
+      "id": "car-lab-stem",
+      "title": "Science & Robotics Lab Demonstrator",
+      "department": "STEM Laboratories",
+      "type": "Full-Time",
+      "qualification": "B.Sc. / B.Tech with laboratory safety and tinkering lab experience",
+      "summary": "Coordinate practical lab sessions, equipment readiness, and student STEM club projects.",
+      "isActive": true
+    }
+  ],
+  "faqs": [
+    {
+      "id": "faq-1",
+      "category": "Admissions",
+      "question": "How do I submit an admission enquiry for Vikas Valley Public School?",
+      "answer": "Complete the online Admission Enquiry form on the Admissions page. You will immediately receive a unique Reference ID (e.g., VVPS-ADM-XXXXXX) which you can use anytime to check your enquiry status."
+    },
+    {
+      "id": "faq-2",
+      "category": "Academics",
+      "question": "Which grade levels are offered at the school?",
+      "answer": "Vikas Valley Public School is structured across Foundational / Pre-Primary (Nursery & KG), Primary (Classes I–V), Middle (Classes VI–VIII), Secondary (Classes IX–X), and Senior Secondary (Classes XI–XII) wings."
+    },
+    {
+      "id": "faq-3",
+      "category": "Portals & Fees",
+      "question": "How do parents and students access the ERP Portals?",
+      "answer": "Use the Portal Login button in the top navigation to sign in with your assigned Student Admission ID, Parent username, or Faculty username to view attendance, timetables, homework, fee ledgers, and report cards."
+    },
+    {
+      "id": "faq-4",
+      "category": "Facilities & Transport",
+      "question": "Are official affiliation numbers and transport routes finalized on the website?",
+      "answer": "Where official school filings are pending entry, clearly marked editable placeholders are displayed so no unverified information is presented. Administrators can update all official records anytime via the Admin Portal Website CMS."
+    }
+  ],
+  "admissionsConfig": {
+    "sessionLabel": "Academic Session 2026–27 (Editable in Admin CMS)",
+    "guidelines": [
+      "Submit the online Admission Enquiry form to receive an application Reference ID.",
+      "The Admissions Desk reviews enquiries and schedules a campus interaction & document verification visit.",
+      "Admission confirmation is subject to seat availability, age eligibility, and submission of verified records."
+    ],
+    "requiredDocuments": [
+      "Birth Certificate issued by Municipal / Competent Authority",
+      "Passport-size photographs of Student and Parents/Guardians",
+      "Previous Academic Progress Report & Transfer Certificate (Class II onwards)",
+      "Address & Identity verification proof of Parent/Guardian",
+      "Immunization & Basic Medical Fitness Record"
+    ],
+    "eligibilityRows": [
+      {
+        "level": "Nursery / KG (Foundational)",
+        "ageNote": "3+ to 5+ years (as per NEP norms — Editable)",
+        "basis": "Parental interaction & age verification"
+      },
+      {
+        "level": "Primary (Classes I – V)",
+        "ageNote": "6+ years for Class I onwards (Editable)",
+        "basis": "Previous record & readiness interaction"
+      },
+      {
+        "level": "Middle & Secondary (Classes VI – X)",
+        "ageNote": "Age-appropriate grade progression",
+        "basis": "Transfer certificate & academic assessment"
+      },
+      {
+        "level": "Senior Secondary (Classes XI – XII)",
+        "ageNote": "Successful Class X Board completion",
+        "basis": "Stream eligibility & counselling"
+      }
+    ],
+    "feeOverviewRows": [
+      {
+        "level": "Foundational & Primary (Nursery – V)",
+        "registrationNote": "[Editable in Admin CMS]",
+        "annualTuitionNote": "[Confirm Schedule with School Office]"
+      },
+      {
+        "level": "Middle School (Classes VI – VIII)",
+        "registrationNote": "[Editable in Admin CMS]",
+        "annualTuitionNote": "[Confirm Schedule with School Office]"
+      },
+      {
+        "level": "Secondary & Senior Secondary (IX – XII)",
+        "registrationNote": "[Editable in Admin CMS]",
+        "annualTuitionNote": "[Confirm Schedule with School Office]"
+      }
+    ]
+  }
+}

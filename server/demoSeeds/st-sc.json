@@ -1,0 +1,752 @@
+{
+  "settings": {
+    "schoolName": "St. Bharti Public School",
+    "tagline": "Growing Young Minds. Building Bright Futures.",
+    "altMessaging": "Where Learning Meets Values and Every Child Matters.",
+    "address": "2B-3A, Opposite Big DDA Park, Vikas Nagar, Marble Block, Hastsal, New Delhi – 110059",
+    "shortLocation": "Vikas Nagar, Hastsal, Uttam Nagar, New Delhi",
+    "phone": "011-40234777",
+    "email": "info@sbpsedu.info",
+    "whatsappNumber": "911140234777",
+    "officeHours": "Monday – Saturday, 8:00 AM – 2:00 PM",
+    "academicSession": "April – March (English Medium · Co-Educational · Nursery to Class VIII)",
+    "heroHeadline": "Every Child Has a Future. We Help Them Discover It.",
+    "heroSubtext": "At St. Bharti Public School, we believe that education is more than academic achievement. It is about building confidence, developing character, encouraging curiosity and preparing young minds for tomorrow.",
+    "heroImageUrl": "/demos/st-sc/src/assets/images/hero_school_campus_1796399587909.jpg",
+    "heroImageCaption": "Illustrative educational campus scene — authentic school photographs can be uploaded via the School Administration Dashboard.",
+    "aboutStory": [
+      "Serving families across Vikas Nagar, Hastsal, and Uttam Nagar in West Delhi, St. Bharti Public School is a community-focused co-educational English-medium institution offering structured foundational schooling from Nursery through Class VIII.",
+      "With institutional roots dating back to the early 1990s (historical dates subject to final school archival confirmation), the school was established to make disciplined, value-centred education accessible to families in the neighbourhood—combining clear academic foundations with warmth, personal attention, and cultural groundedness.",
+      "Located opposite the Big DDA Park in Marble Block, Vikas Nagar, the school maintains a close-knit learning environment where teachers know each child by name, partner closely with parents, and guide learners through their crucial early and middle-school formative years."
+    ],
+    "schoolHistoryNote": "Institutional records indicate community educational roots dating back to the early 1990s. Exact founding date, trust registration details, and archival milestones are marked for confirmation by the school management via the Admin Dashboard.",
+    "vision": "To nurture confident, compassionate, and curious young learners in West Delhi by providing a strong academic foundation anchored in timeless human values, mutual respect, and joyful participation.",
+    "mission": [
+      "Deliver clear, age-appropriate English-medium instruction from Nursery to Class VIII with consistent personal attention.",
+      "Cultivate moral integrity, cultural respect, civic awareness, and responsible habits alongside classroom literacy and numeracy.",
+      "Maintain a safe, welcoming, and approachable neighbourhood campus where parents and educators work together as partners.",
+      "Encourage balanced growth through reading, computer literacy, creative arts, morning physical training, and community celebrations."
+    ],
+    "educationalPhilosophy": "Children thrive when expectations are clear and encouragement is steady. Our classroom philosophy pairs structured academic practice—reading fluency, mathematical reasoning, scientific curiosity, and bilingual expression in English and Hindi—with patient mentorship, regular feedback to parents, and co-curricular expression.",
+    "values": [
+      {
+        "title": "Personal Attention",
+        "description": "Manageable classroom groups ensure teachers observe each child’s pace, strengths, and areas needing gentle support."
+      },
+      {
+        "title": "Character & Courtesy",
+        "description": "Daily assemblies, cooperative group tasks, and classroom etiquette build respect for elders, peers, and community spaces."
+      },
+      {
+        "title": "Foundational Rigour",
+        "description": "Strong habits in reading, writing, arithmetic, and conceptual understanding prepare students smoothly for higher secondary grades."
+      },
+      {
+        "title": "Cultural & Civic Pride",
+        "description": "National observances and seasonal Indian festivals help children appreciate heritage, unity, and active citizenship."
+      }
+    ],
+    "teachingApproach": [
+      "Concept-first classroom explanation followed by guided practice and interactive questioning.",
+      "Balanced focus on spoken and written English alongside Hindi language proficiency.",
+      "Activity-based learning in Pre-Primary and Primary stages using visual charts, manipulatives, and storytelling.",
+      "Periodic formative assessments and constructive Parent-Teacher Meetings (PTMs) rather than rote pressure."
+    ],
+    "chairmanMessage": {
+      "roleLabel": "Chairman's Message",
+      "name": "[Chairman Name — Editable Placeholder]",
+      "designation": "Chairman, St. Bharti Public School",
+      "isPlaceholder": true,
+      "portraitUrl": "",
+      "message": [
+        "Education at its best builds both capability and character. For families in Vikas Nagar and Hastsal, our commitment has always been to provide a dependable neighbourhood school where every child feels safe, valued, and inspired to learn.",
+        "When parents entrust their children to us in Nursery or Primary classes, they place deep faith in our teachers and values. We honour that trust through transparent communication, dedicated educators, and steady attention to each student’s everyday progress.",
+        "[School Leadership Note: Authentic Chairman name, portrait photograph, and official message can be updated anytime from the Admin Dashboard.]"
+      ]
+    },
+    "principalMessage": {
+      "roleLabel": "Principal's Message",
+      "name": "[Principal Name — Editable Placeholder]",
+      "designation": "Principal, St. Bharti Public School",
+      "isPlaceholder": true,
+      "portraitUrl": "",
+      "message": [
+        "Welcome to St. Bharti Public School. Every morning, our classrooms come alive with curiosity—from Nursery children discovering letters and songs to Class VIII students collaborating on science projects and computer exercises.",
+        "We believe strong schooling is built on consistent daily habits: attentive reading, neat presentation, respectful dialogue, and active participation in sports and cultural life. Our teachers work closely with families so no child’s potential goes unnoticed.",
+        "[School Leadership Note: Authentic Principal name, portrait photograph, and official message can be updated anytime from the Admin Dashboard.]"
+      ]
+    },
+    "feeStructureNote": "St. Bharti Public School strives to keep quality English-medium education accessible for neighbourhood families. Exact class-wise monthly tuition, annual charges, and Directorate of Education (DoE) guidelines for the current session are provided directly by the school office upon enquiry.",
+    "feeDisclaimer": "Note: Exact fee schedules and seat availability are subject to official confirmation by the school administration office. Submitting an online admission enquiry initiates a counselling and campus-visit conversation and does not constitute confirmed admission.",
+    "admissionOverview": "Admissions are open for eligible students from Nursery through Class VIII, subject to seat availability and Delhi Directorate of Education (DoE) age and documentation guidelines. Parents are encouraged to visit the campus opposite Big DDA Park in Vikas Nagar to meet our admissions team.",
+    "seo": {
+      "siteTitle": "St. Bharti Public School | Vikas Nagar, Hastsal, New Delhi",
+      "metaDescription": "St. Bharti Public School, Vikas Nagar, Hastsal, New Delhi (Nursery to Class VIII). Value-based English-medium education building strong foundations and bright futures.",
+      "keywords": [
+        "St. Bharti Public School",
+        "St. Bharti Public School Vikas Nagar",
+        "Schools in Vikas Nagar",
+        "Schools in Hastsal",
+        "Schools near Big DDA Park",
+        "Schools in Uttam Nagar",
+        "Primary and Middle School West Delhi"
+      ],
+      "ogImageUrl": "/demos/st-sc/src/assets/images/hero_school_campus_1796399587909.jpg",
+      "canonicalBaseUrl": "https://www.stbhartipublicschool.in"
+    },
+    "announcements": [
+      {
+        "id": "ann-1",
+        "text": "Admissions Open for Academic Session 2026–27 (Nursery to Class VIII) — Submit an online enquiry or visit the school office.",
+        "category": "Admissions",
+        "linkPath": "/admissions",
+        "active": true
+      },
+      {
+        "id": "ann-2",
+        "text": "Parent-Teacher Meeting (PTM) & Term Progress Review schedules are now available on the Notices page.",
+        "category": "Notice",
+        "linkPath": "/notices",
+        "active": true
+      },
+      {
+        "id": "ann-3",
+        "text": "Campus Visits Welcome Monday to Saturday, 8:00 AM – 2:00 PM at 2B-3A, Opposite Big DDA Park, Vikas Nagar.",
+        "category": "Campus",
+        "linkPath": "/contact",
+        "active": true
+      }
+    ],
+    "socialLinks": {
+      "facebook": "https://www.stbhartipublicschool.in",
+      "instagram": "https://www.stbhartipublicschool.in",
+      "youtube": "https://www.stbhartipublicschool.in"
+    }
+  },
+  "academics": [
+    {
+      "id": "prog-nursery",
+      "stage": "Pre-Primary",
+      "name": "Nursery",
+      "classes": "Nursery",
+      "ageGroup": "3+ Years (as per DoE norms)",
+      "summary": "A gentle, joyful introduction to school life focused on sensory exploration, social comfort, phonics readiness, rhymes, storytelling, and fine-motor coordination.",
+      "focusAreas": [
+        "Listening, speaking, and joyful oral expression in English & Hindi",
+        "Pre-writing strokes, colouring, clay modelling, and finger-play",
+        "Number recognition, sorting, shapes, and colours through play",
+        "Sharing, classroom routines, hygiene habits, and emotional security"
+      ],
+      "subjects": [
+        "English Readiness",
+        "Hindi Rhymes & Oral",
+        "Pre-Math Concepts",
+        "Art, Craft & Music",
+        "Play & Motor Skills"
+      ],
+      "methodology": "Play-way and activity-led mornings with visual flashcards, picture books, action songs, and caring teacher guidance.",
+      "assessmentApproach": "Continuous informal observation of comfort, motor skills, curiosity, and social participation.",
+      "requiresSchoolConfirmation": true,
+      "status": "published",
+      "order": 1
+    },
+    {
+      "id": "prog-lkg",
+      "stage": "Pre-Primary",
+      "name": "Lower Kindergarten (LKG)",
+      "classes": "LKG",
+      "ageGroup": "4+ Years",
+      "summary": "Building early phonemic awareness, confident vocabulary, basic number sense, and expressive creativity in a warm, structured classroom setting.",
+      "focusAreas": [
+        "Phonic sounds, alphabet recognition, and two-letter word building",
+        "Hindi swar recognition, picture conversation, and recitation",
+        "Counting, sequencing, pattern recognition, and simple comparisons",
+        "Nature observation, good manners, and group play activities"
+      ],
+      "subjects": [
+        "English Phonics",
+        "Hindi Varnamala",
+        "Number Work",
+        "Environmental Awareness",
+        "Art & Craft"
+      ],
+      "methodology": "Interactive storytelling, guided slate and workbook practice, rhythmic chanting, and hands-on craft projects.",
+      "assessmentApproach": "Observational progress checklists shared during parent-teacher meetings.",
+      "requiresSchoolConfirmation": true,
+      "status": "published",
+      "order": 2
+    },
+    {
+      "id": "prog-ukg",
+      "stage": "Pre-Primary",
+      "name": "Upper Kindergarten (UKG)",
+      "classes": "UKG",
+      "ageGroup": "5+ Years",
+      "summary": "Preparing young learners smoothly for formal Primary schooling with independent sentence reading, foundational addition/subtraction, and confident communication.",
+      "focusAreas": [
+        "Sight words, simple sentence reading, and neat cursive/print writing",
+        "Hindi matra introduction and short story comprehension",
+        "Addition, subtraction, time basics, and everyday logical reasoning",
+        "General awareness about family, neighbourhood, seasons, and safety"
+      ],
+      "subjects": [
+        "English Reading & Writing",
+        "Hindi",
+        "Mathematics",
+        "Environmental Studies (EVS)",
+        "General Knowledge & Creative Arts"
+      ],
+      "methodology": "Structured literacy blocks, guided group reading, manipulative math games, and classroom show-and-tell.",
+      "assessmentApproach": "Gentle oral and worksheet readiness evaluations without exam stress.",
+      "requiresSchoolConfirmation": true,
+      "status": "published",
+      "order": 3
+    },
+    {
+      "id": "prog-primary",
+      "stage": "Primary",
+      "name": "Primary Wing (Classes I – V)",
+      "classes": "Classes I to V",
+      "ageGroup": "6 – 10 Years",
+      "summary": "Establishing durable academic foundations across languages, mathematics, environmental studies, computer literacy, and creative expression while nurturing independent study habits.",
+      "focusAreas": [
+        "Reading comprehension, grammar precision, and expressive writing in English & Hindi",
+        "Conceptual arithmetic, mental math fluency, geometry basics, and word-problem reasoning",
+        "Environmental Studies & Science observation tied to everyday life",
+        "Foundational Computer Education, General Knowledge, and moral education"
+      ],
+      "subjects": [
+        "English",
+        "Hindi",
+        "Mathematics",
+        "Environmental Studies (EVS)",
+        "Science (Upper Primary transition)",
+        "Computer Education",
+        "General Knowledge",
+        "Art, Craft & Physical Education"
+      ],
+      "methodology": "Interactive chalkboard and visual teaching paired with notebook discipline, classroom reading circles, project charts, and guided computer lab sessions.",
+      "assessmentApproach": "Periodic unit evaluations, notebook/project assessments, and half-yearly & annual examinations with detailed parent feedback.",
+      "requiresSchoolConfirmation": true,
+      "status": "published",
+      "order": 4
+    },
+    {
+      "id": "prog-middle",
+      "stage": "Middle",
+      "name": "Middle School (Classes VI – VIII)",
+      "classes": "Classes VI to VIII",
+      "ageGroup": "11 – 14 Years",
+      "summary": "Deepening analytical thinking, structured scientific inquiry, social awareness, and practical computing skills to ensure complete readiness for secondary schooling.",
+      "focusAreas": [
+        "Structured composition, literature appreciation, and persuasive speaking",
+        "Algebraic thinking, ratios, geometry, and data interpretation in Mathematics",
+        "Systematic Science (Physics, Chemistry, Biology concepts) and Social Science (History, Geography, Civics)",
+        "Practical Computer Education, project presentations, and leadership in school assemblies"
+      ],
+      "subjects": [
+        "English",
+        "Hindi",
+        "Mathematics",
+        "Science",
+        "Social Science",
+        "Computer Education",
+        "General Knowledge",
+        "Creative & Co-Curricular Education"
+      ],
+      "methodology": "Concept-driven lectures, classroom discussions, structured assignments, lab demonstrations, and collaborative group projects.",
+      "assessmentApproach": "Formative class tests, subject enrichment activities, practical assignments, and term-end examinations aligned with academic benchmarks.",
+      "requiresSchoolConfirmation": true,
+      "status": "published",
+      "order": 5
+    }
+  ],
+  "calendar": [
+    {
+      "id": "cal-1",
+      "month": "April",
+      "title": "New Academic Session Begins & Orientation",
+      "category": "Academic",
+      "tentativeNote": "Subject to annual school circular"
+    },
+    {
+      "id": "cal-2",
+      "month": "May",
+      "title": "Unit Assessment I & Summer Activity Week",
+      "category": "Assessment",
+      "tentativeNote": "Subject to annual school circular"
+    },
+    {
+      "id": "cal-3",
+      "month": "July",
+      "title": "School Reopens & Van Mahotsav Tree Plantation",
+      "category": "Co-Curricular",
+      "tentativeNote": "Subject to annual school circular"
+    },
+    {
+      "id": "cal-4",
+      "month": "August",
+      "title": "Independence Day Celebrations & Art Competitions",
+      "category": "National Day",
+      "tentativeNote": "Subject to annual school circular"
+    },
+    {
+      "id": "cal-5",
+      "month": "September",
+      "title": "Teachers' Day & Half-Yearly Examinations",
+      "category": "Examination",
+      "tentativeNote": "Subject to annual school circular"
+    },
+    {
+      "id": "cal-6",
+      "month": "October",
+      "title": "PTM Review & Autumn Cultural Celebrations",
+      "category": "Community",
+      "tentativeNote": "Subject to annual school circular"
+    },
+    {
+      "id": "cal-7",
+      "month": "December",
+      "title": "Annual Sports & Outdoor Activity Meet",
+      "category": "Sports",
+      "tentativeNote": "Subject to annual school circular"
+    },
+    {
+      "id": "cal-8",
+      "month": "January",
+      "title": "Republic Day Parade & Cultural Programme",
+      "category": "National Day",
+      "tentativeNote": "Subject to annual school circular"
+    },
+    {
+      "id": "cal-9",
+      "month": "March",
+      "title": "Annual Examinations & Result Declaration",
+      "category": "Examination",
+      "tentativeNote": "Subject to annual school circular"
+    }
+  ],
+  "facilities": [
+    {
+      "id": "fac-classrooms",
+      "name": "Bright & Ventilated Classrooms",
+      "category": "Academic Spaces",
+      "summary": "Spacious, well-lit learning rooms equipped with age-appropriate seating, clear writing boards, and visual teaching charts.",
+      "details": [
+        "Natural daylight and cross-ventilation",
+        "Age-appropriate wooden desks for Pre-Primary, Primary & Middle wings",
+        "Visual learning displays and student work boards"
+      ],
+      "imageUrl": "/demos/st-sc/src/assets/images/classroom_primary_learning_1796399587082.jpg",
+      "isIllustrativePlaceholder": true,
+      "verifiedBySchool": true,
+      "status": "published",
+      "order": 1
+    },
+    {
+      "id": "fac-computer",
+      "name": "Computer Education & Digital Literacy",
+      "category": "Technology",
+      "summary": "Dedicated computer learning sessions introducing students to typing, office productivity, safe internet habits, and foundational computing.",
+      "details": [
+        "Hands-on practical lab sessions for Primary and Middle classes",
+        "Guided instruction on basic software and digital literacy",
+        "Structured student-to-system supervision"
+      ],
+      "imageUrl": "/demos/st-sc/src/assets/images/computer_lab_session_1796399588299.jpg",
+      "isIllustrativePlaceholder": true,
+      "verifiedBySchool": true,
+      "status": "published",
+      "order": 2
+    },
+    {
+      "id": "fac-science",
+      "name": "Science Learning & Demonstration Models",
+      "category": "STEM",
+      "summary": "Hands-on scientific apparatus, charts, and guided classroom experiments helping students connect textbook concepts to real-world observation.",
+      "details": [
+        "Activity kits for Primary EVS and Middle School Science",
+        "Guided teacher demonstrations and student model exhibitions",
+        "Safety-supervised experimental learning"
+      ],
+      "imageUrl": "/demos/st-sc/src/assets/images/classroom_primary_learning_1796399587082.jpg",
+      "isIllustrativePlaceholder": true,
+      "verifiedBySchool": true,
+      "status": "published",
+      "order": 3
+    },
+    {
+      "id": "fac-library",
+      "name": "Reading Corner & Library Resources",
+      "category": "Literacy",
+      "summary": "Curated storybooks, bilingual readers, encyclopaedias, and reference titles encouraging daily reading habits across age groups.",
+      "details": [
+        "English and Hindi story collections for early and middle readers",
+        "Reference dictionaries, atlases, and general knowledge books",
+        "Dedicated weekly reading periods"
+      ],
+      "imageUrl": "",
+      "isIllustrativePlaceholder": true,
+      "verifiedBySchool": true,
+      "status": "published",
+      "order": 4
+    },
+    {
+      "id": "fac-sports",
+      "name": "Sports & Outdoor Physical Activities",
+      "category": "Physical Education",
+      "summary": "Structured morning PT, athletics drills, and team games promoting physical stamina, teamwork, and sportsmanship.",
+      "details": [
+        "Daily morning exercise and assembly drills",
+        "Organized outdoor games and annual sports events",
+        "Proximity to open neighbourhood greenery near Big DDA Park"
+      ],
+      "imageUrl": "/demos/st-sc/src/assets/images/sports_playground_activity_1796399588389.jpg",
+      "isIllustrativePlaceholder": true,
+      "verifiedBySchool": true,
+      "status": "published",
+      "order": 5
+    },
+    {
+      "id": "fac-art",
+      "name": "Art, Craft, Music & Cultural Space",
+      "category": "Creative Arts",
+      "summary": "Dedicated creative sessions for drawing, paper craft, folk music, dance rehearsals, and seasonal cultural preparations.",
+      "details": [
+        "Weekly drawing, painting, and craft periods",
+        "Preparation for Republic Day, Independence Day, and festival assemblies",
+        "Encouragement of every student’s creative confidence"
+      ],
+      "imageUrl": "/demos/st-sc/src/assets/images/art_craft_studio_1796399588394.jpg",
+      "isIllustrativePlaceholder": true,
+      "verifiedBySchool": true,
+      "status": "published",
+      "order": 6
+    },
+    {
+      "id": "fac-safety",
+      "name": "Safety, Hygiene & Campus Care",
+      "category": "Student Care",
+      "summary": "Clean drinking water, maintained sanitation facilities, supervised entry/exit gates, and attentive staff presence throughout school hours.",
+      "details": [
+        "Filtered drinking water stations across floors",
+        "Regularly cleaned washrooms and classrooms",
+        "Supervised arrival and dispersal protocols for young learners",
+        "First-aid readiness and approachable campus accessibility"
+      ],
+      "imageUrl": "",
+      "isIllustrativePlaceholder": true,
+      "verifiedBySchool": true,
+      "status": "published",
+      "order": 7
+    }
+  ],
+  "enquiries": [
+    {
+      "id": "enq-seed-1",
+      "referenceCode": "SBPS-2026-1041",
+      "studentName": "Aarav Sharma",
+      "dateOfBirth": "2020-07-14",
+      "applyingClass": "Class I",
+      "parentName": "Rajesh Sharma",
+      "contactNumber": "9811234567",
+      "email": "rajesh.sharma.parent@example.in",
+      "previousSchool": "Little Blossom Playway, Uttam Nagar",
+      "preferredVisitDate": "2026-12-12",
+      "message": "Looking for admission in Class I for the upcoming session and would like to visit the campus.",
+      "status": "visit_scheduled",
+      "adminNotes": "Campus tour scheduled for Saturday at 10:30 AM.",
+      "createdAt": "2026-12-01T09:15:00.000Z"
+    },
+    {
+      "id": "enq-seed-2",
+      "referenceCode": "SBPS-2026-1042",
+      "studentName": "Ananya Verma",
+      "dateOfBirth": "2022-03-22",
+      "applyingClass": "Nursery",
+      "parentName": "Priya Verma",
+      "contactNumber": "9871654321",
+      "email": "priya.verma.parent@example.in",
+      "previousSchool": "None (First Admission)",
+      "preferredVisitDate": "2026-12-14",
+      "message": "Residing in Hastsal near DDA Park. Requesting Nursery admission details and document checklist.",
+      "status": "new",
+      "adminNotes": "",
+      "createdAt": "2026-12-03T11:40:00.000Z"
+    }
+  ],
+  "contacts": [
+    {
+      "id": "cnt-seed-1",
+      "referenceCode": "MSG-2026-0812",
+      "name": "Sandeep Gupta",
+      "phone": "9818001122",
+      "email": "sandeep.gupta@example.in",
+      "inquiryType": "Campus Visit",
+      "preferredDate": "2026-12-15",
+      "subject": "Class VI Transfer Enquiry",
+      "message": "We have recently shifted to Vikas Nagar Marble Block and would like to enquire about Class VI seat availability.",
+      "status": "unread",
+      "createdAt": "2026-12-02T14:20:00.000Z"
+    }
+  ],
+  "news": [
+    {
+      "id": "news-1",
+      "slug": "admissions-open-academic-session-2026-27",
+      "title": "Admissions Open for Academic Session 2026–27 (Nursery to Class VIII)",
+      "category": "Announcement",
+      "eventDate": "2026-11-28",
+      "summary": "St. Bharti Public School welcomes parents from Vikas Nagar, Hastsal, and Uttam Nagar to enquire for Nursery through Class VIII admissions and schedule campus visits.",
+      "content": [
+        "St. Bharti Public School has opened its admissions enquiry desk for the 2026–27 academic session across Pre-Primary (Nursery, LKG, UKG), Primary (Classes I–V), and Middle School (Classes VI–VIII).",
+        "Parents interested in learning more about our English-medium curriculum, classroom atmosphere, and student-focused teaching approach may submit an online enquiry or visit our school office at 2B-3A, Opposite Big DDA Park, Vikas Nagar, Marble Block, Hastsal, New Delhi – 110059.",
+        "During your campus visit, our admissions coordinator will walk you through class eligibility criteria, required documentation (birth certificate, residence proof, Aadhaar details, and previous school records where applicable), and school timings.",
+        "Please note that submitting an admission enquiry form helps us schedule an interaction and share accurate seat availability; formal admission is confirmed only upon completion of verification and office formalities."
+      ],
+      "featuredImage": "/demos/st-sc/src/assets/images/hero_school_campus_1796399587909.jpg",
+      "featuredImageCaption": "Illustrative campus view — St. Bharti Public School welcomes families for campus tours Monday to Saturday.",
+      "galleryImages": [
+        "/demos/st-sc/src/assets/images/hero_school_campus_1796399587909.jpg",
+        "/demos/st-sc/src/assets/images/classroom_primary_learning_1796399587082.jpg"
+      ],
+      "location": "School Office, Vikas Nagar Campus",
+      "isEvent": false,
+      "status": "published",
+      "createdAt": "2026-11-28T08:00:00.000Z"
+    },
+    {
+      "id": "news-2",
+      "slug": "interactive-reading-and-art-workshop-primary-wing",
+      "title": "Creative Expression & Guided Reading Week in the Primary Wing",
+      "category": "Academic Activity",
+      "eventDate": "2026-11-18",
+      "summary": "Primary wing students participated in bilingual storytelling, paper-craft stations, and collaborative reading circles to strengthen comprehension and creativity.",
+      "content": [
+        "To reinforce joyful reading habits and expressive confidence, teachers in Classes I to V conducted a week-long Creative Expression & Guided Reading programme.",
+        "Students worked in small groups to illustrate stories they read in English and Hindi, created classroom display charts, and presented short summaries to their classmates.",
+        "Such classroom activities reflect our core belief that strong literacy grows naturally when children are encouraged to ask questions, share ideas aloud, and take pride in neat creative work."
+      ],
+      "featuredImage": "/demos/st-sc/src/assets/images/art_craft_studio_1796399588394.jpg",
+      "featuredImageCaption": "Illustrative primary art and craft classroom activity.",
+      "galleryImages": [
+        "/demos/st-sc/src/assets/images/art_craft_studio_1796399588394.jpg",
+        "/demos/st-sc/src/assets/images/classroom_primary_learning_1796399587082.jpg"
+      ],
+      "location": "Primary Wing Classrooms",
+      "isEvent": true,
+      "status": "published",
+      "createdAt": "2026-11-18T10:00:00.000Z"
+    },
+    {
+      "id": "news-3",
+      "slug": "republic-day-and-cultural-heritage-celebration",
+      "title": "Republic Day & Cultural Heritage Assembly Highlights",
+      "category": "Cultural Celebration",
+      "eventDate": "2026-01-26",
+      "summary": "Students from Pre-Primary to Class VIII came together for flag hoisting, patriotic recitations, and traditional folk performances celebrating India’s unity.",
+      "content": [
+        "Our school courtyard echoed with patriotic songs and cultural pride as students, teachers, and parents gathered for the Republic Day celebration.",
+        "Following the morning flag salute and National Anthem, students presented thoughtful speeches on constitutional values, civic responsibility, and community harmony, alongside colourful folk dances and musical recitals.",
+        "Events like these cultivate stage confidence and help students connect classroom civics lessons with living national traditions."
+      ],
+      "featuredImage": "/demos/st-sc/src/assets/images/cultural_celebration_stage_1796399588861.jpg",
+      "featuredImageCaption": "Illustrative school cultural and Republic Day assembly programme.",
+      "galleryImages": [
+        "/demos/st-sc/src/assets/images/cultural_celebration_stage_1796399588861.jpg",
+        "/demos/st-sc/src/assets/images/sports_playground_activity_1796399588389.jpg"
+      ],
+      "location": "School Courtyard",
+      "isEvent": true,
+      "status": "published",
+      "createdAt": "2026-01-26T09:00:00.000Z"
+    },
+    {
+      "id": "news-4",
+      "slug": "morning-sports-and-physical-fitness-drive",
+      "title": "Winter Sports Meet & Morning Fitness Initiative",
+      "category": "Sports Day",
+      "eventDate": "2026-11-08",
+      "summary": "Students demonstrated teamwork, agility, and sportsmanship across relay races, warm-up drills, and group outdoor games.",
+      "content": [
+        "Physical vitality is an essential partner to classroom focus. Our Winter Sports & Morning Fitness programme brought students across Primary and Middle wings onto the playground for structured warm-up drills, track relays, and cooperative team games.",
+        "Teachers emphasised fair play, cheering for classmates, and maintaining steady fitness habits alongside daily academics."
+      ],
+      "featuredImage": "/demos/st-sc/src/assets/images/sports_playground_activity_1796399588389.jpg",
+      "featuredImageCaption": "Illustrative school physical education and outdoor games session.",
+      "galleryImages": [
+        "/demos/st-sc/src/assets/images/sports_playground_activity_1796399588389.jpg"
+      ],
+      "location": "School Playground",
+      "isEvent": true,
+      "status": "published",
+      "createdAt": "2026-11-08T10:30:00.000Z"
+    }
+  ],
+  "notices": [
+    {
+      "id": "not-1",
+      "title": "Admission Enquiry & Registration Guidelines — Session 2026–27",
+      "category": "Admission",
+      "publishedDate": "2026-11-25",
+      "summary": "Guidelines for parents seeking admission for Nursery, LKG, UKG, and Classes I to VIII, including age criteria and required documents.",
+      "body": "Parents desirous of seeking admission for their wards in Nursery to Class VIII for Academic Session 2026–27 are informed that the school office is open Monday to Saturday from 8:00 AM to 2:00 PM. Please bring a copy of the child’s Birth Certificate, Residence Proof, Aadhaar Card of child and parents, two passport-size photographs, and Transfer Certificate / previous class report card (for Class II onwards).",
+      "attachmentUrl": "/api/public/notices/not-1/pdf",
+      "attachmentName": "SBPS-Admission-Guidelines-2026-27.pdf",
+      "status": "published",
+      "createdAt": "2026-11-25T09:00:00.000Z"
+    },
+    {
+      "id": "not-2",
+      "title": "Parent-Teacher Meeting (PTM) & Term II Assessment Briefing",
+      "category": "PTM",
+      "publishedDate": "2026-11-20",
+      "summary": "Schedule and timing slots for parents of Nursery to Class VIII to meet class teachers and review mid-term progress.",
+      "body": "All parents are cordially requested to attend the upcoming Parent-Teacher Meeting on Saturday between 9:00 AM and 1:00 PM in their ward’s respective classroom. Attendance of at least one parent/guardian is encouraged to review notebook progress, attendance, and upcoming term preparation.",
+      "attachmentUrl": "/api/public/notices/not-2/pdf",
+      "attachmentName": "SBPS-PTM-Schedule-Circular.pdf",
+      "status": "published",
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "not-3",
+      "title": "Winter Uniform & Morning Assembly Timing Circular",
+      "category": "Circular",
+      "publishedDate": "2026-11-12",
+      "summary": "Advisory regarding neat winter uniform compliance and school reporting hours during the winter months.",
+      "body": "Parents are requested to ensure that students arrive in proper, neat winter uniform with school ID cards before the morning assembly bell. School gates open at 7:45 AM and morning assembly commences promptly at 8:00 AM. Kindly label sweaters and blazers clearly with the student’s name and class.",
+      "attachmentUrl": "/api/public/notices/not-3/pdf",
+      "attachmentName": "SBPS-Winter-Timing-Uniform-Circular.pdf",
+      "status": "published",
+      "createdAt": "2026-11-12T09:00:00.000Z"
+    },
+    {
+      "id": "not-4",
+      "title": "Periodic Assessment II Date Sheet & Preparation Note",
+      "category": "Examination",
+      "publishedDate": "2026-11-05",
+      "summary": "Subject-wise assessment schedule and revision instructions for Classes I to VIII.",
+      "body": "Periodic Assessment II for Classes I to VIII will be conducted during regular school hours in the first week of next month. Subject teachers have shared the revision syllabus in student diaries. Parents are requested to ensure regular attendance during revision week.",
+      "attachmentUrl": "/api/public/notices/not-4/pdf",
+      "attachmentName": "SBPS-Assessment-Circular.pdf",
+      "status": "published",
+      "createdAt": "2026-11-05T09:00:00.000Z"
+    }
+  ],
+  "gallery": [
+    {
+      "id": "gal-1",
+      "title": "Morning Arrival & School Courtyard",
+      "category": "Campus",
+      "imageUrl": "/demos/st-sc/src/assets/images/hero_school_campus_1796399587909.jpg",
+      "description": "Illustrative campus arrival scene. Authentic St. Bharti Public School campus photographs can replace this via the Admin Media Manager.",
+      "isIllustrativePlaceholder": true,
+      "consentApproved": true,
+      "status": "published",
+      "createdAt": "2026-11-01T08:00:00.000Z"
+    },
+    {
+      "id": "gal-2",
+      "title": "Interactive Primary Mathematics & Reading",
+      "category": "Classrooms",
+      "imageUrl": "/demos/st-sc/src/assets/images/classroom_primary_learning_1796399587082.jpg",
+      "description": "Illustrative primary classroom scene demonstrating guided teacher-student interaction.",
+      "isIllustrativePlaceholder": true,
+      "consentApproved": true,
+      "status": "published",
+      "createdAt": "2026-11-02T08:00:00.000Z"
+    },
+    {
+      "id": "gal-3",
+      "title": "Middle School Computer Literacy Lab",
+      "category": "Educational Activities",
+      "imageUrl": "/demos/st-sc/src/assets/images/computer_lab_session_1796399588299.jpg",
+      "description": "Illustrative computer education session where students practise foundational digital skills.",
+      "isIllustrativePlaceholder": true,
+      "consentApproved": true,
+      "status": "published",
+      "createdAt": "2026-11-03T08:00:00.000Z"
+    },
+    {
+      "id": "gal-4",
+      "title": "Creative Art & Paper Craft Workshop",
+      "category": "Student Activities",
+      "imageUrl": "/demos/st-sc/src/assets/images/art_craft_studio_1796399588394.jpg",
+      "description": "Illustrative art and craft table activity fostering fine-motor creativity and teamwork.",
+      "isIllustrativePlaceholder": true,
+      "consentApproved": true,
+      "status": "published",
+      "createdAt": "2026-11-04T08:00:00.000Z"
+    },
+    {
+      "id": "gal-5",
+      "title": "Outdoor Physical Training & Games",
+      "category": "Sports",
+      "imageUrl": "/demos/st-sc/src/assets/images/sports_playground_activity_1796399588389.jpg",
+      "description": "Illustrative morning outdoor sports and athletics session.",
+      "isIllustrativePlaceholder": true,
+      "consentApproved": true,
+      "status": "published",
+      "createdAt": "2026-11-05T08:00:00.000Z"
+    },
+    {
+      "id": "gal-6",
+      "title": "Republic Day & Cultural Folk Performance",
+      "category": "Republic Day",
+      "imageUrl": "/demos/st-sc/src/assets/images/cultural_celebration_stage_1796399588861.jpg",
+      "description": "Illustrative national celebration and student cultural performance.",
+      "isIllustrativePlaceholder": true,
+      "consentApproved": true,
+      "status": "published",
+      "createdAt": "2026-11-06T08:00:00.000Z"
+    }
+  ],
+  "faculty": [
+    {
+      "id": "fac-mem-1",
+      "name": "[Primary Wing Coordinator — Editable Placeholder]",
+      "designation": "Primary Wing In-Charge & Mathematics Faculty",
+      "department": "Primary Education (Classes I–V)",
+      "qualification": "M.A., B.Ed. (Confirmed profile editable in Admin)",
+      "experienceNote": "Dedicated classroom mentorship & foundational numeracy",
+      "bio": "Leads classroom curriculum coordination and parent communication for Primary students, ensuring steady growth in reading and mathematics.",
+      "isPlaceholder": true,
+      "status": "published"
+    },
+    {
+      "id": "fac-mem-2",
+      "name": "[Pre-Primary Educator — Editable Placeholder]",
+      "designation": "Nursery & Kindergarten Lead Teacher",
+      "department": "Pre-Primary Wing (Nursery – UKG)",
+      "qualification": "NTT / B.Ed. (Confirmed profile editable in Admin)",
+      "experienceNote": "Early childhood activity & phonics specialist",
+      "bio": "Creates a warm, reassuring first-school experience for young learners through play-way learning, rhymes, and joyful discovery.",
+      "isPlaceholder": true,
+      "status": "published"
+    },
+    {
+      "id": "fac-mem-3",
+      "name": "[Middle School Science & Computer Faculty — Editable Placeholder]",
+      "designation": "Senior Teacher — Science & Computer Education",
+      "department": "Middle Wing (Classes VI–VIII)",
+      "qualification": "B.Sc., B.Ed. (Confirmed profile editable in Admin)",
+      "experienceNote": "Practical STEM & digital literacy guidance",
+      "bio": "Guides middle school learners through conceptual science demonstrations, computer lab projects, and secondary-school readiness.",
+      "isPlaceholder": true,
+      "status": "published"
+    },
+    {
+      "id": "fac-mem-4",
+      "name": "[Languages & Cultural Coordinator — Editable Placeholder]",
+      "designation": "Teacher — English, Hindi & Cultural Activities",
+      "department": "Languages & Co-Curricular",
+      "qualification": "M.A., B.Ed. (Confirmed profile editable in Admin)",
+      "experienceNote": "Bilingual fluency & school assembly mentorship",
+      "bio": "Mentors students in spoken expression, creative writing, and national/cultural celebration programmes.",
+      "isPlaceholder": true,
+      "status": "published"
+    }
+  ],
+  "users": [],
+  "adminUsers": []
+}

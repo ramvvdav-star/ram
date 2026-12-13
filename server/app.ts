@@ -1,0 +1,494 @@
+import express, { type NextFunction, type Request, type Response } from 'express';
+import crypto from 'crypto';
+import {
+  claimFirstRunAdminPasscode,
+  isAdminConfigured,
+  isEnvPasscodeConfigured,
+  issueAdminToken,
+  requireAdminAuth,
+  verifyPasscode,
+} from './auth.ts';
+import { getStoreStorageInfo, readStore, writeStore } from './store.ts';
+import { createDemoApiRouter } from './demoApiRouter.ts';
+import type {
+  CalculatorOption,
+  EnquiryItem,
+  EnquiryStatus,
+  ProjectItem,
+  ServiceItem,
+  SiteContent,
+} from '../src/types/portfolio.ts';
+
+function isSafeUrl(url: string | undefined): boolean {
+  if (!url) return true;
+  const trimmed = url.trim();
+  if (!trimmed) return true;
+  if (trimmed.startsWith('/')) return !trimmed.startsWith('//');
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
+function clampString(val: unknown, maxLen: number): string {
+  if (typeof val !== 'string') return '';
+  return val.trim().slice(0, maxLen);
+}
+
+// Simple sliding-window in-memory rate limiter
+const rateBuckets = new Map<string, number[]>();
+
+function checkRateLimit(key: string, maxRequests: number, windowMs: number): boolean {
+  const now = Date.now();
+  const prev = rateBuckets.get(key) || [];
+  const active = prev.filter((t) => now - t < windowMs);
+  if (active.length >= maxRequests) {
+    rateBuckets.set(key, active);
+    return false;
+  }
+  active.push(now);
+  rateBuckets.set(key, active);
+  return true;
+}
+
+function getClientIp(req: Request): string {
+  const fwd = req.headers['x-forwarded-for'];
+  if (typeof fwd === 'string' && fwd.length > 0) {
+    return fwd.split(',')[0].trim();
+  }
+  return req.socket?.remoteAddress || 'unknown';
+}
+
+function asyncHandler(fn: (req: Request, res: Response, next: NextFunction) => Promise<void>) {
+  return (req: Request, res: Response, next: NextFunction) => {
+    Promise.resolve(fn(req, res, next)).catch(next);
+  };
+}
+
+export function createApiApp() {
+  const app = express();
+  app.set('trust proxy', 1);
+  app.use(express.json({ limit: '1mb' }));
+
+  app.use((_req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    next();
+  });
+
+  // Public portfolio data (only visible projects, enabled services/calculator, public siteContent)
+  app.get(
+    '/api/portfolio',
+    asyncHandler(async (_req: Request, res: Response) => {
+      const store = await readStore();
+      res.json({
+        projects: store.projects.filter((p) => p.visible),
+        services: store.services.filter((s) => s.enabled),
+        calculatorOptions: store.calculatorOptions.filter((o) => o.enabled),
+        siteContent: store.siteContent,
+      });
+    })
+  );
+
+  // Public enquiry submission with rate limiting & strict validation
+  app.post(
+    '/api/enquiries',
+    asyncHandler(async (req: Request, res: Response) => {
+      const ip = getClientIp(req);
+      if (!checkRateLimit(`enquiry:${ip}`, 5, 10 * 60 * 1000)) {
+        res.status(429).json({ error: 'Too many enquiries submitted recently. Please wait a few minutes.' });
+        return;
+      }
+
+      const body = req.body as Record<string, unknown>;
+      const name = clampString(body?.name, 120);
+      const organization = clampString(body?.organization, 140);
+      const email = clampString(body?.email, 160);
+      const phone = clampString(body?.phone, 40);
+      const projectType = clampString(body?.projectType, 120);
+      const estimatedBudget = clampString(body?.estimatedBudget, 80);
+      const description = clampString(body?.description, 2500);
+
+      if (!name || !email || !description) {
+        res.status(400).json({ error: 'Name, email, and project description are required.' });
+        return;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        res.status(400).json({ error: 'Please enter a valid email address.' });
+        return;
+      }
+
+      const selectedServices = Array.isArray(body?.selectedServices)
+        ? body.selectedServices
+            .filter((s): s is string => typeof s === 'string')
+            .map((s) => s.slice(0, 100))
+            .slice(0, 25)
+        : [];
+
+      const calcRaw = Number(body?.calculatedEstimateInr);
+      const calculatedEstimateInr = Number.isFinite(calcRaw) && calcRaw >= 0 ? Math.round(calcRaw) : undefined;
+
+      const newEnquiry: EnquiryItem = {
+        id: `enq-${crypto.randomUUID()}`,
+        name,
+        organization: organization || 'Independent / Individual',
+        email,
+        phone,
+        projectType: projectType || 'Custom Software',
+        estimatedBudget: estimatedBudget || 'To be discussed',
+        description,
+        selectedServices,
+        calculatedEstimateInr,
+        status: 'new',
+        createdAt: new Date().toISOString(),
+      };
+
+      const store = await readStore();
+      store.enquiries.unshift(newEnquiry);
+      await writeStore(store);
+
+      res.status(201).json({
+        success: true,
+        enquiryId: newEnquiry.id,
+        message: 'Enquiry recorded safely. RAM will respond with a tailored technical proposal.',
+      });
+    })
+  );
+
+  // Admin auth status
+  app.get(
+    '/api/admin/status',
+    asyncHandler(async (_req: Request, res: Response) => {
+      const configured = await isAdminConfigured();
+      const storage = getStoreStorageInfo();
+      res.json({
+        configured,
+        needsSetup: !configured,
+        usingEnvPasscode: isEnvPasscodeConfigured(),
+        storageMode: storage.mode,
+      });
+    })
+  );
+
+  // One-time first-run admin claim when ADMIN_PASSCODE env is unset
+  app.post(
+    '/api/admin/setup',
+    asyncHandler(async (req: Request, res: Response) => {
+      if (await isAdminConfigured()) {
+        res.status(409).json({ error: 'Admin passcode is already configured.' });
+        return;
+      }
+      const passcode = clampString((req.body as Record<string, unknown>)?.passcode, 128);
+      if (passcode.length < 8) {
+        res.status(400).json({ error: 'Passcode must be at least 8 characters.' });
+        return;
+      }
+      const claimed = await claimFirstRunAdminPasscode(passcode);
+      if (!claimed) {
+        res.status(409).json({ error: 'Admin setup is already locked.' });
+        return;
+      }
+      const token = issueAdminToken();
+      res.status(201).json({ token });
+    })
+  );
+
+  // Admin login
+  app.post(
+    '/api/admin/login',
+    asyncHandler(async (req: Request, res: Response) => {
+      const ip = getClientIp(req);
+      if (!checkRateLimit(`admin-login:${ip}`, 8, 15 * 60 * 1000)) {
+        res.status(429).json({ error: 'Too many login attempts. Try again later.' });
+        return;
+      }
+      if (!(await isAdminConfigured())) {
+        res.status(400).json({ error: 'Admin passcode not set up yet.' });
+        return;
+      }
+      const passcode = clampString((req.body as Record<string, unknown>)?.passcode, 128);
+      if (!(await verifyPasscode(passcode))) {
+        res.status(401).json({ error: 'Invalid admin passcode.' });
+        return;
+      }
+      const token = issueAdminToken();
+      res.json({ token });
+    })
+  );
+
+  // Protected Admin Dashboard Data
+  app.get(
+    '/api/admin/dashboard',
+    requireAdminAuth,
+    asyncHandler(async (_req: Request, res: Response) => {
+      const store = await readStore();
+      const storage = getStoreStorageInfo();
+      res.json({
+        projects: store.projects,
+        services: store.services,
+        calculatorOptions: store.calculatorOptions,
+        siteContent: store.siteContent,
+        enquiries: store.enquiries,
+        storageMode: storage.mode,
+      });
+    })
+  );
+
+  // Admin: Add or update project
+  app.post(
+    '/api/admin/projects',
+    requireAdminAuth,
+    asyncHandler(async (req: Request, res: Response) => {
+      const raw = req.body as Partial<ProjectItem>;
+      const name = clampString(raw.name, 140);
+      const slug = clampString(raw.slug || name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), 100);
+      if (!name || !slug) {
+        res.status(400).json({ error: 'Project name and slug are required.' });
+        return;
+      }
+      if (!isSafeUrl(raw.githubUrl) || !isSafeUrl(raw.demoUrl) || !isSafeUrl(raw.thumbnailUrl)) {
+        res.status(400).json({ error: 'URLs must use http, https, or valid relative asset paths.' });
+        return;
+      }
+      const store = await readStore();
+      const project: ProjectItem = {
+        id: raw.id && typeof raw.id === 'string' ? raw.id : `proj-${crypto.randomUUID().slice(0, 8)}`,
+        slug,
+        name,
+        repoName: clampString(raw.repoName || slug, 100),
+        githubUrl: clampString(raw.githubUrl || '', 300),
+        demoUrl: clampString(raw.demoUrl || '', 300) || undefined,
+        category: raw.category || 'Custom Web Applications',
+        status: raw.status || 'Interactive Demo Ready',
+        featured: Boolean(raw.featured),
+        visible: raw.visible !== false,
+        shortDescription: clampString(raw.shortDescription, 300),
+        fullDescription: clampString(raw.fullDescription || raw.shortDescription, 1500),
+        techStack: Array.isArray(raw.techStack)
+          ? raw.techStack.slice(0, 15).map((t) => clampString(t, 40))
+          : ['React', 'TypeScript'],
+        framework: clampString(raw.framework || 'React + Vite', 80),
+        backendDependencies: Array.isArray(raw.backendDependencies)
+          ? raw.backendDependencies.slice(0, 10).map((b) => clampString(b, 80))
+          : [],
+        availablePages: Array.isArray(raw.availablePages)
+          ? raw.availablePages.slice(0, 30).map((p) => clampString(p, 60))
+          : ['Home'],
+        features: Array.isArray(raw.features) ? raw.features.slice(0, 12).map((f) => clampString(f, 120)) : [],
+        portals: Array.isArray(raw.portals) ? raw.portals.slice(0, 6).map((p) => clampString(p, 50)) : undefined,
+        thumbnailUrl: clampString(raw.thumbnailUrl || '', 300) || undefined,
+        demoEngine: raw.demoEngine || 'ops-saas',
+        location: clampString(raw.location || '', 120) || undefined,
+        tagline: clampString(raw.tagline || '', 160) || undefined,
+        theme: raw.theme || {
+          primary: '#0F172A',
+          secondary: '#1E293B',
+          surface: '#F8FAFC',
+          text: '#0F172A',
+          accent: '#6D5EF9',
+          isDark: false,
+        },
+      };
+      const existingIdx = store.projects.findIndex((p) => p.id === project.id);
+      if (existingIdx >= 0) {
+        store.projects[existingIdx] = project;
+      } else {
+        store.projects.unshift(project);
+      }
+      await writeStore(store);
+      res.json({ project });
+    })
+  );
+
+  app.put(
+    '/api/admin/projects/:id',
+    requireAdminAuth,
+    asyncHandler(async (req: Request, res: Response) => {
+      const { id } = req.params;
+      const raw = req.body as Partial<ProjectItem>;
+      if (!isSafeUrl(raw.githubUrl) || !isSafeUrl(raw.demoUrl) || !isSafeUrl(raw.thumbnailUrl)) {
+        res.status(400).json({ error: 'URLs must use http, https, or valid relative asset paths.' });
+        return;
+      }
+      const store = await readStore();
+      const idx = store.projects.findIndex((p) => p.id === id);
+      if (idx < 0) {
+        res.status(404).json({ error: 'Project not found.' });
+        return;
+      }
+      const current = store.projects[idx];
+      const updated: ProjectItem = {
+        ...current,
+        ...raw,
+        id: current.id,
+        name: raw.name !== undefined ? clampString(raw.name, 140) : current.name,
+        shortDescription:
+          raw.shortDescription !== undefined ? clampString(raw.shortDescription, 300) : current.shortDescription,
+        fullDescription:
+          raw.fullDescription !== undefined ? clampString(raw.fullDescription, 1500) : current.fullDescription,
+        githubUrl: raw.githubUrl !== undefined ? clampString(raw.githubUrl, 300) : current.githubUrl,
+        demoUrl: raw.demoUrl !== undefined ? clampString(raw.demoUrl, 300) || undefined : current.demoUrl,
+        thumbnailUrl: raw.thumbnailUrl !== undefined ? clampString(raw.thumbnailUrl, 300) || undefined : current.thumbnailUrl,
+      };
+      store.projects[idx] = updated;
+      await writeStore(store);
+      res.json({ project: updated });
+    })
+  );
+
+  app.delete(
+    '/api/admin/projects/:id',
+    requireAdminAuth,
+    asyncHandler(async (req: Request, res: Response) => {
+      const { id } = req.params;
+      const store = await readStore();
+      const next = store.projects.filter((p) => p.id !== id);
+      if (next.length === store.projects.length) {
+        res.status(404).json({ error: 'Project not found.' });
+        return;
+      }
+      store.projects = next;
+      await writeStore(store);
+      res.json({ success: true });
+    })
+  );
+
+  // Admin: Update services pricing catalogue
+  app.put(
+    '/api/admin/services',
+    requireAdminAuth,
+    asyncHandler(async (req: Request, res: Response) => {
+      const { services } = req.body as { services?: ServiceItem[] };
+      if (!Array.isArray(services)) {
+        res.status(400).json({ error: 'Invalid services list.' });
+        return;
+      }
+      const sanitized: ServiceItem[] = services.slice(0, 80).map((s) => ({
+        id: clampString(s.id, 64) || `svc-${crypto.randomUUID().slice(0, 8)}`,
+        name: clampString(s.name, 120),
+        group: s.group,
+        startingPriceInr: Math.max(0, Math.round(Number(s.startingPriceInr) || 0)),
+        priceSuffix: s.priceSuffix ? clampString(s.priceSuffix, 24) : undefined,
+        isStartingFrom: Boolean(s.isStartingFrom),
+        enabled: Boolean(s.enabled),
+        description: s.description ? clampString(s.description, 240) : undefined,
+      }));
+      const store = await readStore();
+      store.services = sanitized;
+      await writeStore(store);
+      res.json({ services: store.services });
+    })
+  );
+
+  // Admin: Update calculator pricing rules
+  app.put(
+    '/api/admin/calculator',
+    requireAdminAuth,
+    asyncHandler(async (req: Request, res: Response) => {
+      const { calculatorOptions } = req.body as { calculatorOptions?: CalculatorOption[] };
+      if (!Array.isArray(calculatorOptions)) {
+        res.status(400).json({ error: 'Invalid calculator options.' });
+        return;
+      }
+      const sanitized: CalculatorOption[] = calculatorOptions.slice(0, 60).map((o) => ({
+        id: clampString(o.id, 64) || `opt-${crypto.randomUUID().slice(0, 8)}`,
+        label: clampString(o.label, 120),
+        category: o.category,
+        priceInr: Math.max(0, Math.round(Number(o.priceInr) || 0)),
+        monthlyInr: o.monthlyInr ? Math.max(0, Math.round(Number(o.monthlyInr))) : undefined,
+        enabled: Boolean(o.enabled),
+        description: o.description ? clampString(o.description, 200) : undefined,
+      }));
+      const store = await readStore();
+      store.calculatorOptions = sanitized;
+      await writeStore(store);
+      res.json({ calculatorOptions: store.calculatorOptions });
+    })
+  );
+
+  // Admin: Update site content
+  app.put(
+    '/api/admin/content',
+    requireAdminAuth,
+    asyncHandler(async (req: Request, res: Response) => {
+      const { siteContent } = req.body as { siteContent?: SiteContent };
+      if (!siteContent) {
+        res.status(400).json({ error: 'Site content payload missing.' });
+        return;
+      }
+      const store = await readStore();
+      store.siteContent = {
+        brandName: clampString(siteContent.brandName, 40) || 'RAM',
+        roleTitle: clampString(siteContent.roleTitle, 140),
+        heroHeadline: clampString(siteContent.heroHeadline, 200),
+        heroSubtext: clampString(siteContent.heroSubtext, 500),
+        aboutHeadline: clampString(siteContent.aboutHeadline, 200),
+        aboutBio: clampString(siteContent.aboutBio, 1200),
+        contactEmailDisplay: clampString(siteContent.contactEmailDisplay, 140),
+        whatsappNumberDisplay: clampString(siteContent.whatsappNumberDisplay, 80),
+        locationDisplay: clampString(siteContent.locationDisplay, 100),
+        pricingDisclaimer: clampString(siteContent.pricingDisclaimer, 600),
+        technologies: Array.isArray(siteContent.technologies)
+          ? siteContent.technologies.slice(0, 10).map((g) => ({
+              id: clampString(g.id, 50),
+              title: clampString(g.title, 60),
+              items: Array.isArray(g.items) ? g.items.slice(0, 25).map((i) => clampString(i, 60)) : [],
+            }))
+          : store.siteContent.technologies,
+      };
+      await writeStore(store);
+      res.json({ siteContent: store.siteContent });
+    })
+  );
+
+  // Admin: Update enquiry status or delete
+  app.patch(
+    '/api/admin/enquiries/:id',
+    requireAdminAuth,
+    asyncHandler(async (req: Request, res: Response) => {
+      const { id } = req.params;
+      const status = (req.body as { status?: EnquiryStatus })?.status;
+      if (!status || !['new', 'reviewed', 'quoted', 'archived'].includes(status)) {
+        res.status(400).json({ error: 'Invalid status.' });
+        return;
+      }
+      const store = await readStore();
+      const enq = store.enquiries.find((e) => e.id === id);
+      if (!enq) {
+        res.status(404).json({ error: 'Enquiry not found.' });
+        return;
+      }
+      enq.status = status;
+      await writeStore(store);
+      res.json({ enquiry: enq });
+    })
+  );
+
+  app.delete(
+    '/api/admin/enquiries/:id',
+    requireAdminAuth,
+    asyncHandler(async (req: Request, res: Response) => {
+      const { id } = req.params;
+      const store = await readStore();
+      store.enquiries = store.enquiries.filter((e) => e.id !== id);
+      await writeStore(store);
+      res.json({ success: true });
+    })
+  );
+
+  // Isolated Demo Mode API
+  app.use('/demo-api', createDemoApiRouter());
+
+  // Safe JSON error handler
+  app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
+    console.error('API Error:', err instanceof Error ? err.message : err);
+    if (!res.headersSent) {
+      res.status(500).json({ error: 'Internal server error.' });
+    }
+  });
+
+  return app;
+}

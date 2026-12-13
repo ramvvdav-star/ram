@@ -1,0 +1,53 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build:vercel",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/index.ts": {
+      "includeFiles": "server/demoSeeds/**"
+    }
+  },
+  "headers": [
+    {
+      "source": "/demos/(.*)",
+      "headers": [
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Content-Security-Policy", "value": "frame-ancestors 'self'" }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "/api/index?__vercel_path=/api/:path*"
+    },
+    {
+      "source": "/demo-api/:path*",
+      "destination": "/api/index?__vercel_path=/demo-api/:path*"
+    },
+    {
+      "source": "/demos/:slug",
+      "destination": "/demos/:slug/index.html"
+    },
+    {
+      "source": "/demos/:slug/",
+      "destination": "/demos/:slug/index.html"
+    },
+    {
+      "source": "/demos/:slug/:path((?!.*\\.[a-zA-Z0-9]{1,8}$).*)",
+      "destination": "/demos/:slug/index.html"
+    },
+    {
+      "source": "/((?!api/|demo-api/|demos/|assets/|src/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

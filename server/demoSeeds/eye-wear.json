@@ -1,0 +1,925 @@
+{
+  "collections": [
+    {
+      "id": "col-optical-eyewear",
+      "slug": "optical-eyewear",
+      "name": "Optical Eyewear",
+      "subtitle": "Architectural Frames & Everyday Balance",
+      "description": "Refined spectacles spanning handcrafted cellulose acetate, lightweight titanium, rimless silhouettes, and everyday essentials fitted with personalised guidance.",
+      "heroImage": "/demos/eye-wear/src/assets/images/collection_optical_frames_1796374073120.jpg",
+      "sortOrder": 1,
+      "isPublished": true
+    },
+    {
+      "id": "col-sunglasses",
+      "slug": "sunglasses",
+      "name": "Sunglasses",
+      "subtitle": "Sun Protection & Sculpted Form",
+      "description": "UV-protective and polarised sunwear curated for bright Delhi afternoons, effortless driving comfort, and understated contemporary expression.",
+      "heroImage": "/demos/eye-wear/src/assets/images/collection_sunglasses_1796374074620.jpg",
+      "sortOrder": 2,
+      "isPublished": true
+    },
+    {
+      "id": "col-contact-lenses",
+      "slug": "contact-lenses",
+      "name": "Contact Lenses",
+      "subtitle": "Breathable Clarity & Unobstructed Ease",
+      "description": "Daily disposable, monthly wear, prescription toric, and cosmetic coloured contact lens options supported by fitting guidance and care essentials.",
+      "heroImage": "/demos/eye-wear/src/assets/images/editorial_lifestyle_portrait_1796374075307.jpg",
+      "sortOrder": 3,
+      "isPublished": true
+    },
+    {
+      "id": "col-optical-lenses",
+      "slug": "optical-lenses",
+      "name": "Optical Lenses",
+      "subtitle": "Precision Optics & Surface Craft",
+      "description": "Single vision, progressive, photochromic, blue-light-filtering, anti-reflective, and high-index lenses tailored to individual prescription needs.",
+      "heroImage": "/demos/eye-wear/src/assets/images/collection_optical_lenses_1796374075334.jpg",
+      "sortOrder": 4,
+      "isPublished": true
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat-oe-1",
+      "slug": "mens-eyewear",
+      "name": "Men's eyewear",
+      "collectionSlug": "optical-eyewear",
+      "description": "Balanced architectural silhouettes tailored for men.",
+      "sortOrder": 1,
+      "isActive": true
+    },
+    {
+      "id": "cat-oe-2",
+      "slug": "womens-eyewear",
+      "name": "Women's eyewear",
+      "collectionSlug": "optical-eyewear",
+      "description": "Refined proportions and expressive finishes for women.",
+      "sortOrder": 2,
+      "isActive": true
+    },
+    {
+      "id": "cat-oe-3",
+      "slug": "unisex-eyewear",
+      "name": "Unisex eyewear",
+      "collectionSlug": "optical-eyewear",
+      "description": "Versatile frames designed across face shapes.",
+      "sortOrder": 3,
+      "isActive": true
+    },
+    {
+      "id": "cat-oe-4",
+      "slug": "kids-eyewear",
+      "name": "Kids' eyewear",
+      "collectionSlug": "optical-eyewear",
+      "description": "Flexible, durable frames built for younger wearers.",
+      "sortOrder": 4,
+      "isActive": true
+    },
+    {
+      "id": "cat-oe-5",
+      "slug": "metal-frames",
+      "name": "Metal frames",
+      "collectionSlug": "optical-eyewear",
+      "description": "Crisp stainless steel and titanium profiles.",
+      "sortOrder": 5,
+      "isActive": true
+    },
+    {
+      "id": "cat-oe-6",
+      "slug": "acetate-frames",
+      "name": "Acetate frames",
+      "collectionSlug": "optical-eyewear",
+      "description": "Warm plant-based cellulose acetate with tactile polish.",
+      "sortOrder": 6,
+      "isActive": true
+    },
+    {
+      "id": "cat-oe-7",
+      "slug": "rimless-frames",
+      "name": "Rimless frames",
+      "collectionSlug": "optical-eyewear",
+      "description": "Minimalist drill-mount construction for weightless wear.",
+      "sortOrder": 7,
+      "isActive": true
+    },
+    {
+      "id": "cat-oe-8",
+      "slug": "half-rim-frames",
+      "name": "Half-rim frames",
+      "collectionSlug": "optical-eyewear",
+      "description": "Structured browlines with an open lower profile.",
+      "sortOrder": 8,
+      "isActive": true
+    },
+    {
+      "id": "cat-oe-9",
+      "slug": "lightweight-frames",
+      "name": "Lightweight frames",
+      "collectionSlug": "optical-eyewear",
+      "description": "Engineered for all-day bridge and temple comfort.",
+      "sortOrder": 9,
+      "isActive": true
+    },
+    {
+      "id": "cat-oe-10",
+      "slug": "designer-frames",
+      "name": "Designer frames",
+      "collectionSlug": "optical-eyewear",
+      "description": "Signature silhouettes from international houses.",
+      "sortOrder": 10,
+      "isActive": true
+    },
+    {
+      "id": "cat-sg-1",
+      "slug": "mens-sunglasses",
+      "name": "Men's sunglasses",
+      "collectionSlug": "sunglasses",
+      "description": "Classic navigators, aviators, and geometric frames.",
+      "sortOrder": 1,
+      "isActive": true
+    },
+    {
+      "id": "cat-sg-2",
+      "slug": "womens-sunglasses",
+      "name": "Women's sunglasses",
+      "collectionSlug": "sunglasses",
+      "description": "Sculpted oversized, butterfly, and cat-eye sunwear.",
+      "sortOrder": 2,
+      "isActive": true
+    },
+    {
+      "id": "cat-sg-3",
+      "slug": "unisex-sunglasses",
+      "name": "Unisex sunglasses",
+      "collectionSlug": "sunglasses",
+      "description": "Timeless sun silhouettes suited to every wardrobe.",
+      "sortOrder": 3,
+      "isActive": true
+    },
+    {
+      "id": "cat-sg-4",
+      "slug": "polarised-sunglasses",
+      "name": "Polarised sunglasses",
+      "collectionSlug": "sunglasses",
+      "description": "Glare-reducing optics ideal for driving and daylight travel.",
+      "sortOrder": 4,
+      "isActive": true
+    },
+    {
+      "id": "cat-sg-5",
+      "slug": "uv-protection-sunglasses",
+      "name": "UV-protection sunglasses",
+      "collectionSlug": "sunglasses",
+      "description": "Full-spectrum UV400 filtering lenses.",
+      "sortOrder": 5,
+      "isActive": true
+    },
+    {
+      "id": "cat-sg-6",
+      "slug": "designer-sunglasses",
+      "name": "Designer sunglasses",
+      "collectionSlug": "sunglasses",
+      "description": "Editorial statement sunwear.",
+      "sortOrder": 6,
+      "isActive": true
+    },
+    {
+      "id": "cat-sg-7",
+      "slug": "everyday-sunglasses",
+      "name": "Everyday sunglasses",
+      "collectionSlug": "sunglasses",
+      "description": "Accessible, reliable daily sun protection.",
+      "sortOrder": 7,
+      "isActive": true
+    },
+    {
+      "id": "cat-cl-1",
+      "slug": "daily-lenses",
+      "name": "Daily lenses",
+      "collectionSlug": "contact-lenses",
+      "description": "Fresh single-use lenses requiring no overnight storage.",
+      "sortOrder": 1,
+      "isActive": true
+    },
+    {
+      "id": "cat-cl-2",
+      "slug": "monthly-lenses",
+      "name": "Monthly lenses",
+      "collectionSlug": "contact-lenses",
+      "description": "High-oxygen silicone hydrogel lenses for regular wear.",
+      "sortOrder": 2,
+      "isActive": true
+    },
+    {
+      "id": "cat-cl-3",
+      "slug": "prescription-lenses",
+      "name": "Prescription lenses",
+      "collectionSlug": "contact-lenses",
+      "description": "Spherical, toric, and multifocal corrective lenses.",
+      "sortOrder": 3,
+      "isActive": true
+    },
+    {
+      "id": "cat-cl-4",
+      "slug": "coloured-lenses",
+      "name": "Coloured lenses",
+      "collectionSlug": "contact-lenses",
+      "description": "Subtle natural tonal enhancements with or without power.",
+      "sortOrder": 4,
+      "isActive": true
+    },
+    {
+      "id": "cat-ol-1",
+      "slug": "single-vision",
+      "name": "Single vision",
+      "collectionSlug": "optical-lenses",
+      "description": "Focused clarity for distance or near reading.",
+      "sortOrder": 1,
+      "isActive": true
+    },
+    {
+      "id": "cat-ol-2",
+      "slug": "progressive-lenses",
+      "name": "Progressive lenses",
+      "collectionSlug": "optical-lenses",
+      "description": "Seamless transition across near, intermediate, and distance.",
+      "sortOrder": 2,
+      "isActive": true
+    },
+    {
+      "id": "cat-ol-3",
+      "slug": "anti-reflective-lenses",
+      "name": "Anti-reflective lenses",
+      "collectionSlug": "optical-lenses",
+      "description": "Reduced surface glare for night driving and clarity.",
+      "sortOrder": 3,
+      "isActive": true
+    },
+    {
+      "id": "cat-ol-4",
+      "slug": "photochromic-lenses",
+      "name": "Photochromic lenses",
+      "collectionSlug": "optical-lenses",
+      "description": "Adaptive tints that darken outdoors in sunlight.",
+      "sortOrder": 4,
+      "isActive": true
+    },
+    {
+      "id": "cat-ol-5",
+      "slug": "blue-light-filtering-lenses",
+      "name": "Blue-light-filtering lenses",
+      "collectionSlug": "optical-lenses",
+      "description": "Engineered for prolonged digital screen comfort.",
+      "sortOrder": 5,
+      "isActive": true
+    },
+    {
+      "id": "cat-ol-6",
+      "slug": "high-index-lenses",
+      "name": "High-index lenses",
+      "collectionSlug": "optical-lenses",
+      "description": "Thinner, lighter profiles for higher prescriptions.",
+      "sortOrder": 6,
+      "isActive": true
+    },
+    {
+      "id": "cat-ol-7",
+      "slug": "computer-use-lenses",
+      "name": "Computer-use lenses",
+      "collectionSlug": "optical-lenses",
+      "description": "Relaxed near-to-intermediate ergonomics for desk work.",
+      "sortOrder": 7,
+      "isActive": true
+    }
+  ],
+  "brands": [
+    {
+      "id": "br-rayban",
+      "slug": "ray-ban",
+      "name": "Ray-Ban",
+      "brandType": "eyewear",
+      "originNote": "Iconic Heritage Eyewear",
+      "description": "Timeless optical and sun silhouettes recognised worldwide for balanced proportions and enduring wearability.",
+      "availabilityNote": "Listed in public directories; enquire in store or via WhatsApp for current frame availability.",
+      "isFeatured": true,
+      "isPublished": true,
+      "sortOrder": 1
+    },
+    {
+      "id": "br-gucci",
+      "slug": "gucci",
+      "name": "Gucci",
+      "brandType": "eyewear",
+      "originNote": "Italian Luxury House",
+      "description": "Sculptural acetate and refined metallic detailing reflecting contemporary Italian fashion direction.",
+      "availabilityNote": "Listed in public directories; enquire in store or via WhatsApp for current frame availability.",
+      "isFeatured": true,
+      "isPublished": true,
+      "sortOrder": 2
+    },
+    {
+      "id": "br-montblanc",
+      "slug": "montblanc",
+      "name": "Montblanc",
+      "brandType": "eyewear",
+      "originNote": "Precision Craftsmanship",
+      "description": "Understated architectural eyewear defined by fine metalwork, balanced bridges, and executive poise.",
+      "availabilityNote": "Listed in public directories; enquire in store or via WhatsApp for current frame availability.",
+      "isFeatured": true,
+      "isPublished": true,
+      "sortOrder": 3
+    },
+    {
+      "id": "br-burberry",
+      "slug": "burberry",
+      "name": "Burberry",
+      "brandType": "eyewear",
+      "originNote": "British Modern Classic",
+      "description": "Clean contemporary shapes elevated by subtle heritage accents and warm neutral palettes.",
+      "availabilityNote": "Listed in public directories; enquire in store or via WhatsApp for current frame availability.",
+      "isFeatured": true,
+      "isPublished": true,
+      "sortOrder": 4
+    },
+    {
+      "id": "br-boss",
+      "slug": "boss",
+      "name": "BOSS",
+      "brandType": "eyewear",
+      "originNote": "Tailored Minimalism",
+      "description": "Lightweight titanium and crisp geometric fronts designed for daily professional composure.",
+      "availabilityNote": "Listed in public directories; enquire in store or via WhatsApp for current frame availability.",
+      "isFeatured": true,
+      "isPublished": true,
+      "sortOrder": 5
+    },
+    {
+      "id": "br-guess",
+      "slug": "guess",
+      "name": "GUESS",
+      "brandType": "eyewear",
+      "originNote": "Contemporary Fashion",
+      "description": "Expressive silhouettes pairing warm tortoiseshell acetates with polished metallic trims.",
+      "availabilityNote": "Listed in public directories; enquire in store or via WhatsApp for current frame availability.",
+      "isFeatured": true,
+      "isPublished": true,
+      "sortOrder": 6
+    },
+    {
+      "id": "br-vogue",
+      "slug": "vogue",
+      "name": "Vogue",
+      "brandType": "eyewear",
+      "originNote": "Editorial Feminine & Unisex",
+      "description": "Approachable fashion-forward frames blending slender metal lines with modern seasonal hues.",
+      "availabilityNote": "Listed in public directories; enquire in store or via WhatsApp for current frame availability.",
+      "isFeatured": true,
+      "isPublished": true,
+      "sortOrder": 7
+    },
+    {
+      "id": "br-police",
+      "slug": "police",
+      "name": "Police",
+      "brandType": "eyewear",
+      "originNote": "Bold Urban Identity",
+      "description": "Structured frames and confident navigator profiles suited to strong browlines.",
+      "availabilityNote": "Listed in public directories; enquire in store or via WhatsApp for current frame availability.",
+      "isFeatured": true,
+      "isPublished": true,
+      "sortOrder": 8
+    },
+    {
+      "id": "br-idee",
+      "slug": "idee",
+      "name": "IDEE",
+      "brandType": "eyewear",
+      "originNote": "Accessible Modern Styling",
+      "description": "Dependable everyday optical frames and sunwear offering comfort and expressive colourways.",
+      "availabilityNote": "Listed in public directories; enquire in store or via WhatsApp for current frame availability.",
+      "isFeatured": true,
+      "isPublished": true,
+      "sortOrder": 9
+    },
+    {
+      "id": "br-fastrack",
+      "slug": "fastrack",
+      "name": "Fastrack",
+      "brandType": "eyewear",
+      "originNote": "Youthful Everyday Utility",
+      "description": "Lightweight, resilient everyday frames and casual sunglasses suited to active routines.",
+      "availabilityNote": "Listed in public directories; enquire in store or via WhatsApp for current frame availability.",
+      "isFeatured": true,
+      "isPublished": true,
+      "sortOrder": 10
+    },
+    {
+      "id": "br-zeiss",
+      "slug": "zeiss",
+      "name": "ZEISS",
+      "brandType": "optical_lens",
+      "originNote": "German Optical Precision",
+      "description": "Precision-engineered single vision, progressive, and anti-reflective lens solutions calibrated for optical clarity.",
+      "availabilityNote": "Prescription lens options discussed during in-store optical consultation.",
+      "isFeatured": true,
+      "isPublished": true,
+      "sortOrder": 11
+    },
+    {
+      "id": "br-essilor",
+      "slug": "essilor",
+      "name": "Essilor",
+      "brandType": "optical_lens",
+      "originNote": "French Ophthalmic Innovation",
+      "description": "Advanced progressive, photochromic, and blue-light-filtering optical lens technologies tailored to visual comfort.",
+      "availabilityNote": "Prescription lens options discussed during in-store optical consultation.",
+      "isFeatured": true,
+      "isPublished": true,
+      "sortOrder": 12
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-demo-1",
+      "slug": "vikaspuri-crown-panto-acetate",
+      "name": "Crown Panto Havana & Brushed Gold",
+      "brandName": "Curated Studio Showcase",
+      "collectionSlug": "optical-eyewear",
+      "categoryName": "Acetate frames",
+      "gender": "Unisex",
+      "frameShape": "Round / Panto",
+      "frameMaterial": "Acetate & Titanium",
+      "frameColour": "Warm Tortoiseshell / Champagne Gold",
+      "dimensions": "49 □ 20 – 145",
+      "variants": [
+        {
+          "label": "Havana Tortoise",
+          "colourHex": "#5C3A21"
+        },
+        {
+          "label": "Matte Espresso",
+          "colourHex": "#2B221D"
+        }
+      ],
+      "lensCompatibility": "Single Vision, Progressive, High-Index, Blue-Light Filtering",
+      "priceInr": null,
+      "availabilityStatus": "Showcase Demo",
+      "isDemo": true,
+      "isFeatured": true,
+      "isPublished": true,
+      "description": "Demonstration showcase frame pairing sculpted tortoiseshell cellulose acetate fronts with slim brushed titanium temples and adjustable nose pads for balanced all-day wear.",
+      "images": [
+        "/demos/eye-wear/src/assets/images/hero_eyewear_campaign_1796374073369.jpg"
+      ],
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "updatedAt": "2026-12-04T00:00:00.000Z"
+    },
+    {
+      "id": "prod-demo-2",
+      "slug": "atelier-matte-square-acetate",
+      "name": "Atelier Architectural Square",
+      "brandName": "Curated Studio Showcase",
+      "collectionSlug": "optical-eyewear",
+      "categoryName": "Men's eyewear",
+      "gender": "Men",
+      "frameShape": "Square",
+      "frameMaterial": "Cellulose Acetate",
+      "frameColour": "Matte Charcoal",
+      "dimensions": "52 □ 18 – 145",
+      "variants": [
+        {
+          "label": "Matte Charcoal",
+          "colourHex": "#1F1F1F"
+        },
+        {
+          "label": "Amber Crystal",
+          "colourHex": "#B68646"
+        }
+      ],
+      "lensCompatibility": "Single Vision, Progressive, Computer-Use, Photochromic",
+      "priceInr": null,
+      "availabilityStatus": "Showcase Demo",
+      "isDemo": true,
+      "isFeatured": true,
+      "isPublished": true,
+      "description": "Demonstration showcase silhouette with clean bevelled edges and a confident keyhole bridge, suited for both everyday reading and progressive prescriptions.",
+      "images": [
+        "/demos/eye-wear/src/assets/images/collection_optical_frames_1796374073120.jpg"
+      ],
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "updatedAt": "2026-12-04T00:00:00.000Z"
+    },
+    {
+      "id": "prod-demo-3",
+      "slug": "nordic-titanium-hexagonal",
+      "name": "Featherlight Titanium Hexagonal",
+      "brandName": "Curated Studio Showcase",
+      "collectionSlug": "optical-eyewear",
+      "categoryName": "Lightweight frames",
+      "gender": "Women",
+      "frameShape": "Geometric",
+      "frameMaterial": "Titanium",
+      "frameColour": "Brushed Champagne Pewter",
+      "dimensions": "50 □ 19 – 142",
+      "variants": [
+        {
+          "label": "Champagne Pewter",
+          "colourHex": "#B59A75"
+        },
+        {
+          "label": "Brushed Graphite",
+          "colourHex": "#525252"
+        }
+      ],
+      "lensCompatibility": "Single Vision, High-Index, Anti-Reflective",
+      "priceInr": null,
+      "availabilityStatus": "Showcase Demo",
+      "isDemo": true,
+      "isFeatured": true,
+      "isPublished": true,
+      "description": "Demonstration ultra-lightweight metal profile designed for minimal bridge pressure and clean facial framing throughout long workdays.",
+      "images": [
+        "/demos/eye-wear/src/assets/images/collection_optical_frames_1796374073120.jpg"
+      ],
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "updatedAt": "2026-12-04T00:00:00.000Z"
+    },
+    {
+      "id": "prod-demo-4",
+      "slug": "espresso-gradient-architectural-sun",
+      "name": "Espresso Gradient Sculpted Sun",
+      "brandName": "Curated Studio Showcase",
+      "collectionSlug": "sunglasses",
+      "categoryName": "Polarised sunglasses",
+      "gender": "Unisex",
+      "frameShape": "Wayfarer / Classic Square",
+      "frameMaterial": "Acetate",
+      "frameColour": "Deep Espresso / Smoked Gradient",
+      "dimensions": "53 □ 19 – 145",
+      "variants": [
+        {
+          "label": "Deep Espresso",
+          "colourHex": "#2C1E17"
+        },
+        {
+          "label": "Classic Black",
+          "colourHex": "#141414"
+        }
+      ],
+      "lensCompatibility": "UV400 Polarised, Prescription Sun Compatible",
+      "priceInr": null,
+      "availabilityStatus": "Showcase Demo",
+      "isDemo": true,
+      "isFeatured": true,
+      "isPublished": true,
+      "description": "Demonstration sunwear model featuring dark espresso acetate rims, champagne-toned temple hardware, and glare-reducing smoked gradient lenses.",
+      "images": [
+        "/demos/eye-wear/src/assets/images/collection_sunglasses_1796374074620.jpg"
+      ],
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "updatedAt": "2026-12-04T00:00:00.000Z"
+    },
+    {
+      "id": "prod-demo-5",
+      "slug": "solstice-aviator-titanium-sun",
+      "name": "Solstice Brushed Navigator Sun",
+      "brandName": "Curated Studio Showcase",
+      "collectionSlug": "sunglasses",
+      "categoryName": "Men's sunglasses",
+      "gender": "Men",
+      "frameShape": "Aviator / Navigator",
+      "frameMaterial": "Metal",
+      "frameColour": "Warm Gold / Bottle Green",
+      "dimensions": "56 □ 16 – 145",
+      "variants": [
+        {
+          "label": "Champagne Gold",
+          "colourHex": "#B59A75"
+        },
+        {
+          "label": "Gunmetal",
+          "colourHex": "#3E4144"
+        }
+      ],
+      "lensCompatibility": "Polarised Sun, Prescription Sun Ready",
+      "priceInr": null,
+      "availabilityStatus": "Showcase Demo",
+      "isDemo": true,
+      "isFeatured": false,
+      "isPublished": true,
+      "description": "Demonstration double-bridge navigator silhouette crafted for clear peripheral sun protection and comfortable driving contrast.",
+      "images": [
+        "/demos/eye-wear/src/assets/images/collection_sunglasses_1796374074620.jpg"
+      ],
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "updatedAt": "2026-12-04T00:00:00.000Z"
+    },
+    {
+      "id": "prod-demo-6",
+      "slug": "verona-soft-cat-eye-sun",
+      "name": "Verona Soft Cat-Eye Sun",
+      "brandName": "Curated Studio Showcase",
+      "collectionSlug": "sunglasses",
+      "categoryName": "Women's sunglasses",
+      "gender": "Women",
+      "frameShape": "Cat-Eye",
+      "frameMaterial": "Acetate",
+      "frameColour": "Warm Ivory Tortoise",
+      "dimensions": "52 □ 18 – 142",
+      "variants": [
+        {
+          "label": "Warm Tortoise",
+          "colourHex": "#6F4E37"
+        },
+        {
+          "label": "Noir Acetate",
+          "colourHex": "#191919"
+        }
+      ],
+      "lensCompatibility": "UV400 Protection, Prescription Tinted Lenses",
+      "priceInr": null,
+      "availabilityStatus": "Showcase Demo",
+      "isDemo": true,
+      "isFeatured": false,
+      "isPublished": true,
+      "description": "Demonstration softened cat-eye geometry offering broad cheekbone coverage and full-spectrum UV protection.",
+      "images": [
+        "/demos/eye-wear/src/assets/images/editorial_lifestyle_portrait_1796374075307.jpg"
+      ],
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "updatedAt": "2026-12-04T00:00:00.000Z"
+    },
+    {
+      "id": "prod-demo-7",
+      "slug": "minimal-rimless-titanium-optical",
+      "name": "Minimalist Drill-Mount Rimless",
+      "brandName": "Curated Studio Showcase",
+      "collectionSlug": "optical-eyewear",
+      "categoryName": "Rimless frames",
+      "gender": "Unisex",
+      "frameShape": "Rectangular",
+      "frameMaterial": "Rimless Titanium",
+      "frameColour": "Satin Silver",
+      "dimensions": "53 □ 18 – 145",
+      "variants": [
+        {
+          "label": "Satin Silver",
+          "colourHex": "#A6A6A6"
+        },
+        {
+          "label": "Soft Gold",
+          "colourHex": "#B59A75"
+        }
+      ],
+      "lensCompatibility": "High-Index Polycarbonate / 1.67 Lenses Recommended",
+      "priceInr": null,
+      "availabilityStatus": "Showcase Demo",
+      "isDemo": true,
+      "isFeatured": true,
+      "isPublished": true,
+      "description": "Demonstration frameless silhouette designed for near-invisible appearance and effortless comfort across extended wear.",
+      "images": [
+        "/demos/eye-wear/src/assets/images/collection_optical_frames_1796374073120.jpg"
+      ],
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "updatedAt": "2026-12-04T00:00:00.000Z"
+    },
+    {
+      "id": "prod-demo-8",
+      "slug": "junior-flex-optical-frame",
+      "name": "Junior Flexible Everyday Frame",
+      "brandName": "Curated Studio Showcase",
+      "collectionSlug": "optical-eyewear",
+      "categoryName": "Kids' eyewear",
+      "gender": "Kids",
+      "frameShape": "Round / Oval",
+      "frameMaterial": "TR-90 Flexible Polymer",
+      "frameColour": "Warm Slate / Sand",
+      "dimensions": "44 □ 16 – 130",
+      "variants": [
+        {
+          "label": "Warm Slate",
+          "colourHex": "#4E545C"
+        },
+        {
+          "label": "Warm Tortoise",
+          "colourHex": "#7A5438"
+        }
+      ],
+      "lensCompatibility": "Impact-Resistant Polycarbonate Single Vision",
+      "priceInr": null,
+      "availabilityStatus": "Showcase Demo",
+      "isDemo": true,
+      "isFeatured": false,
+      "isPublished": true,
+      "description": "Demonstration child-friendly optical frame engineered with spring hinges and soft-touch bridge geometry for active school days.",
+      "images": [
+        "/demos/eye-wear/src/assets/images/collection_optical_frames_1796374073120.jpg"
+      ],
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "updatedAt": "2026-12-04T00:00:00.000Z"
+    },
+    {
+      "id": "prod-demo-9",
+      "slug": "daily-breathable-silicone-hydrogel",
+      "name": "Daily Breathable Contact Lenses (30 Pack)",
+      "brandName": "Contact Lens Guidance",
+      "collectionSlug": "contact-lenses",
+      "categoryName": "Daily lenses",
+      "gender": "Unisex",
+      "frameShape": "Contact Lens",
+      "frameMaterial": "Silicone Hydrogel",
+      "frameColour": "Clear Optical Tint",
+      "dimensions": "BC 8.5 · DIA 14.2",
+      "variants": [
+        {
+          "label": "Clear Daily",
+          "colourHex": "#D9D0C3"
+        }
+      ],
+      "lensCompatibility": "Spherical & Toric Powers Available on Prescription",
+      "priceInr": null,
+      "availabilityStatus": "Showcase Demo",
+      "isDemo": true,
+      "isFeatured": true,
+      "isPublished": true,
+      "description": "Demonstration contact lens option highlighting single-use convenience and moisture retention. Fitted in store based on verified prescription.",
+      "images": [
+        "/demos/eye-wear/src/assets/images/collection_optical_lenses_1796374075334.jpg"
+      ],
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "updatedAt": "2026-12-04T00:00:00.000Z"
+    },
+    {
+      "id": "prod-demo-10",
+      "slug": "monthly-moisture-lock-lenses",
+      "name": "Monthly High-Oxygen Contact Lenses",
+      "brandName": "Contact Lens Guidance",
+      "collectionSlug": "contact-lenses",
+      "categoryName": "Monthly lenses",
+      "gender": "Unisex",
+      "frameShape": "Contact Lens",
+      "frameMaterial": "Silicone Hydrogel",
+      "frameColour": "Clear Optical Tint",
+      "dimensions": "BC 8.6 · DIA 14.0",
+      "variants": [
+        {
+          "label": "Clear Monthly",
+          "colourHex": "#D9D0C3"
+        },
+        {
+          "label": "Natural Hazel Tone",
+          "colourHex": "#8C6D46"
+        }
+      ],
+      "lensCompatibility": "Distance, Astigmatism (Toric) & Coloured Variants",
+      "priceInr": null,
+      "availabilityStatus": "Showcase Demo",
+      "isDemo": true,
+      "isFeatured": false,
+      "isPublished": true,
+      "description": "Demonstration monthly lens category designed for structured daily wear routines with sterile solution hygiene guidance.",
+      "images": [
+        "/demos/eye-wear/src/assets/images/editorial_lifestyle_portrait_1796374075307.jpg"
+      ],
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "updatedAt": "2026-12-04T00:00:00.000Z"
+    },
+    {
+      "id": "prod-demo-11",
+      "slug": "precision-digital-progressive-lens",
+      "name": "Custom Digital Progressive Optical Lenses",
+      "brandName": "ZEISS / Essilor Options",
+      "collectionSlug": "optical-lenses",
+      "categoryName": "Progressive lenses",
+      "gender": "Unisex",
+      "frameShape": "Custom Cut Lens",
+      "frameMaterial": "High-Index Optical Polymer",
+      "frameColour": "Ultra-Clear Multi-Coated",
+      "dimensions": "1.60 / 1.67 / 1.74 Index",
+      "variants": [
+        {
+          "label": "Clear AR Coat",
+          "colourHex": "#EAE6DF"
+        },
+        {
+          "label": "Photochromic Grey",
+          "colourHex": "#6E6E6E"
+        }
+      ],
+      "lensCompatibility": "Compatible with Full-Rim, Half-Rim & Rimless Frames",
+      "priceInr": null,
+      "availabilityStatus": "Showcase Demo",
+      "isDemo": true,
+      "isFeatured": true,
+      "isPublished": true,
+      "description": "Demonstration multi-focal lens architecture engineered for effortless focus transitions from reading distance to open horizons.",
+      "images": [
+        "/demos/eye-wear/src/assets/images/collection_optical_lenses_1796374075334.jpg"
+      ],
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "updatedAt": "2026-12-04T00:00:00.000Z"
+    },
+    {
+      "id": "prod-demo-12",
+      "slug": "blue-filter-anti-reflective-lens",
+      "name": "Screen Comfort Blue-Filter & AR Lenses",
+      "brandName": "ZEISS / Essilor Options",
+      "collectionSlug": "optical-lenses",
+      "categoryName": "Blue-light-filtering lenses",
+      "gender": "Unisex",
+      "frameShape": "Custom Cut Lens",
+      "frameMaterial": "Optical Resin",
+      "frameColour": "Low-Reflection Clear",
+      "dimensions": "1.56 / 1.60 / 1.67 Index",
+      "variants": [
+        {
+          "label": "Low-Reflectance Clear",
+          "colourHex": "#D9D0C3"
+        }
+      ],
+      "lensCompatibility": "Single Vision, Computer-Use & Zero-Power",
+      "priceInr": null,
+      "availabilityStatus": "Showcase Demo",
+      "isDemo": true,
+      "isFeatured": false,
+      "isPublished": true,
+      "description": "Demonstration optical lens configuration pairing smudge-resistant anti-reflective treatment with targeted blue-light filtering for extended studio and office screen hours.",
+      "images": [
+        "/demos/eye-wear/src/assets/images/collection_optical_lenses_1796374075334.jpg"
+      ],
+      "createdAt": "2026-12-04T00:00:00.000Z",
+      "updatedAt": "2026-12-04T00:00:00.000Z"
+    }
+  ],
+  "galleryImages": [
+    {
+      "id": "gal-1",
+      "title": "Architectural Retail Concept — Main Gallery",
+      "caption": "Placeholder concept visual inspired by contemporary travertine and dark steel optical architecture (\"The Focal Length\"). Replaceable with authentic Vikaspuri showroom photography.",
+      "category": "Showroom",
+      "imageUrl": "/demos/eye-wear/src/assets/images/showroom_interior_concept_1796374075280.jpg",
+      "isPlaceholder": true,
+      "sortOrder": 1,
+      "isPublished": true
+    },
+    {
+      "id": "gal-2",
+      "title": "Curated Frame Presentation — Plinth Study",
+      "caption": "Concept display visual illustrating warm stone material restraint and directional illumination for optical frame discovery.",
+      "category": "Display",
+      "imageUrl": "/demos/eye-wear/src/assets/images/hero_eyewear_campaign_1796374073369.jpg",
+      "isPlaceholder": true,
+      "sortOrder": 2,
+      "isPublished": true
+    },
+    {
+      "id": "gal-3",
+      "title": "Optical Craft & Calibration Station",
+      "caption": "Representative precision optical lens and measurement imagery showcasing frame fitting and lens consultation standards.",
+      "category": "Testing Area",
+      "imageUrl": "/demos/eye-wear/src/assets/images/collection_optical_lenses_1796374075334.jpg",
+      "isPlaceholder": true,
+      "sortOrder": 3,
+      "isPublished": true
+    },
+    {
+      "id": "gal-4",
+      "title": "Eyewear Material Selection — Acetate & Titanium",
+      "caption": "Editorial study of cellulose acetate and brushed metal frames across classic and architectural forms.",
+      "category": "Editorial",
+      "imageUrl": "/demos/eye-wear/src/assets/images/collection_optical_frames_1796374073120.jpg",
+      "isPlaceholder": true,
+      "sortOrder": 4,
+      "isPublished": true
+    }
+  ],
+  "testimonials": [],
+  "enquiries": [],
+  "appointmentRequests": [],
+  "settings": {
+    "businessName": "MAGGO OPTICS",
+    "brandDisplay": "MAGGO",
+    "addressLine1": "A-148, A-Block, Vikaspuri",
+    "addressLine2": "New Delhi, Delhi – 110018, India",
+    "primaryPhone": "+91 97170 01091",
+    "whatsappNumber": "919717001091",
+    "landlinePhone": "011-25511655",
+    "email": "info@maggooptics.com",
+    "websiteUrl": "www.maggooptics.com",
+    "businessHours": "10:00 AM – 9:00 PM",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=A-148+A-Block+Vikaspuri+New+Delhi+110018",
+    "instagramUrl": "",
+    "heroHeadline": "See Better. Look Beyond.",
+    "heroSubheadline": "Discover eyewear that brings together vision, individuality and timeless style.",
+    "introHeading": "A Legacy of Vision. A Future of Style.",
+    "introBody": "At Maggo Optics, eyewear is more than an everyday essential. It is a reflection of individuality, confidence and personal expression. With decades of experience in optical retail, we bring together thoughtfully selected eyewear, personalised assistance and a commitment to helping customers find the right balance between vision, comfort and style.",
+    "philosophyHeading": "More Than Just Eyewear.",
+    "storeExperienceHeading": "An Experience Worth Visiting.",
+    "seoDefaultTitle": "Maggo Optics | Premium Eyewear & Optical Store in Vikaspuri, Delhi",
+    "seoDefaultDescription": "Discover Maggo Optics in Vikaspuri, West Delhi. Explore spectacles, sunglasses, contact lenses and optical solutions with personalised assistance and an established eyewear retail experience."
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "doctors": [
+    {
+      "slug": "dr-saloni-chopra",
+      "name": "Dr. Saloni Chopra",
+      "role": "Consultant Obstetrician, Gynaecologist & Infertility Specialist",
+      "qualifications": "MBBS, MD (Obstetrics & Gynaecology), Diploma in Ultrasound",
+      "qualificationsConfirmed": true,
+      "experience": "14–15 Years of Clinical Experience",
+      "registration": "DMC-58926 (Delhi Medical Council)",
+      "specialisations": [
+        "Obstetrics & Maternity Care",
+        "Gynaecology & Women’s Health",
+        "Infertility Evaluation & Fertility Counselling",
+        "Obstetric & Gynaecological Ultrasound"
+      ],
+      "areasOfInterest": [
+        "Antenatal care and routine & high-risk pregnancy monitoring",
+        "Normal delivery planning, painless delivery options, and Caesarean delivery",
+        "PCOS, menstrual irregularities, fibroids, ovarian cysts, and menopause management",
+        "Male and female fertility evaluation and IVF consultation pathways",
+        "Gynaecological laparoscopic procedures and diagnostic pelvic ultrasound"
+      ],
+      "bio": "Dr. Saloni Chopra leads women’s healthcare and maternity services at Shivesh Nursing Home & Maternity Centre in Vikaspuri, New Delhi. Holding an MBBS, an MD in Obstetrics & Gynaecology, and a Diploma in Ultrasound, she combines clinical experience spanning 14–15 years with thoughtful, patient-centred communication across every stage of a woman’s reproductive and preventive health journey.",
+      "consultationNote": "Consultations are scheduled during OPD hours (Monday – Saturday, 9:00 AM – 7:45 PM). Please confirm slot availability with the hospital reception desk prior to visiting.",
+      "photoUrl": null,
+      "initials": "SC"
+    },
+    {
+      "slug": "dr-gaurav-chopra",
+      "name": "Dr. Gaurav Chopra",
+      "role": "Consultant — Paediatrics & General Medicine",
+      "qualifications": "Medical qualifications to be confirmed by hospital management",
+      "qualificationsConfirmed": false,
+      "experience": "Associated Senior Consultant",
+      "registration": "Registration details to be confirmed by hospital management",
+      "specialisations": [
+        "Paediatrics & Child Healthcare",
+        "General Medicine"
+      ],
+      "areasOfInterest": [
+        "Newborn and infant health monitoring (specific scope to be confirmed)",
+        "Childhood vaccinations and growth assessment",
+        "Common childhood illnesses and nutritional guidance",
+        "General adult medical consultations (specific scope to be confirmed)"
+      ],
+      "bio": "Dr. Gaurav Chopra is associated with Shivesh Nursing Home & Maternity Centre across Paediatrics and General Medicine, supporting families with continuity of care from newborn check-ups through childhood and general family consultations. Specific academic degrees, registration details, and sub-speciality practice timings are maintained by hospital management.",
+      "consultationNote": "Please contact the hospital reception (+91 77019 19868) to verify Dr. Gaurav Chopra’s current OPD consultation schedule.",
+      "photoUrl": null,
+      "initials": "GC"
+    }
+  ],
+  "departments": [
+    {
+      "slug": "obstetrics-maternity",
+      "name": "Obstetrics & Maternity Care",
+      "shortDescription": "Structured antenatal monitoring, delivery planning, high-risk pregnancy oversight, and supportive postnatal recovery.",
+      "overview": "From early pregnancy confirmation through delivery and postnatal follow-up, our maternity care is guided by Dr. Saloni Chopra with unhurried consultations and close diagnostic coordination."
+    },
+    {
+      "slug": "gynaecology-womens-health",
+      "name": "Gynaecology & Women's Health",
+      "shortDescription": "Confidential, evidence-based care for menstrual health, PCOS, fibroids, ovarian cysts, menopause, and minimally invasive procedures.",
+      "overview": "Women’s healthcare extends well beyond pregnancy. We offer thoughtful medical and surgical gynaecology consultations addressing adolescent, reproductive-age, and menopausal health."
+    },
+    {
+      "slug": "infertility-fertility",
+      "name": "Infertility & Fertility Care",
+      "shortDescription": "Structured male and female fertility evaluation, hormonal profiling, ovulation tracking, and IVF consultation pathways.",
+      "overview": "Navigating fertility questions requires patience, clarity, and balanced medical guidance. Our consultations focus on systematic evaluation of both partners before mapping an ethical, stepwise care plan."
+    },
+    {
+      "slug": "paediatrics",
+      "name": "Paediatrics & Child Healthcare",
+      "shortDescription": "Newborn wellness checks, growth and developmental tracking, childhood vaccinations, and everyday paediatric care.",
+      "overview": "Dedicated child health consultations supporting families from their baby’s earliest days through infancy, toddlerhood, and school-going years."
+    },
+    {
+      "slug": "general-laparoscopic-surgery",
+      "name": "General & Laparoscopic Surgery",
+      "shortDescription": "Surgical consultations and minimally invasive laparoscopic evaluations for gallbladder, hernia, appendix, and stone conditions.",
+      "overview": "Our surgical consultation service evaluates common abdominal and general surgical conditions, guiding patients clearly on conservative versus operative care."
+    },
+    {
+      "slug": "urology",
+      "name": "Urology",
+      "shortDescription": "Diagnostic evaluation and consultation for urinary tract infections, kidney stones, prostate concerns, and bladder health.",
+      "overview": "Confidential urological consultations addressing kidney, bladder, and urinary health concerns for men and women."
+    },
+    {
+      "slug": "orthopaedics",
+      "name": "Orthopaedics",
+      "shortDescription": "Musculoskeletal consultations for joint pain, back and neck discomfort, sprains, arthritis care, and fracture follow-up.",
+      "overview": "Focused bone, joint, and musculoskeletal consultations helping patients restore comfortable daily movement."
+    },
+    {
+      "slug": "physiotherapy",
+      "name": "Physiotherapy",
+      "shortDescription": "Antenatal and postnatal pelvic/back support, orthopaedic rehabilitation, mobility restoration, and guided exercise therapy.",
+      "overview": "Evidence-informed physical therapy supporting safe recovery after surgery, childbirth, and musculoskeletal strain."
+    },
+    {
+      "slug": "dermatology",
+      "name": "Dermatology",
+      "shortDescription": "Clinical skin, hair, and nail consultations including pregnancy skin changes, acne, eczema, and fungal infections.",
+      "overview": "Medical dermatology consultations addressing acute and chronic skin, scalp, and nail conditions across all age groups."
+    },
+    {
+      "slug": "diagnostic-services",
+      "name": "Diagnostic Services",
+      "shortDescription": "Integrated outpatient diagnostics combining ultrasound imaging, pathology lab testing, and ECG under one roof.",
+      "overview": "Timely, reliable diagnostic testing allows clinicians to make informed decisions without sending patients across multiple centres."
+    },
+    {
+      "slug": "ultrasound-imaging",
+      "name": "Ultrasound & Imaging",
+      "shortDescription": "High-clarity obstetric, pelvic, follicular, and abdominal ultrasound scans supporting maternity and multispeciality care.",
+      "overview": "Accurate ultrasound imaging is central to modern obstetrics, gynaecology, fertility monitoring, and abdominal diagnostics."
+    },
+    {
+      "slug": "pathology-laboratory",
+      "name": "Pathology Laboratory",
+      "shortDescription": "Essential haematology, biochemistry, antenatal screening, hormonal assays, and clinical urine/stool testing.",
+      "overview": "Dependable laboratory testing supports accurate diagnosis across maternity care, paediatrics, surgical fitness, and general medicine."
+    }
+  ],
+  "hospitalInfo": {
+    "name": "Shivesh Nursing Home & Maternity Centre",
+    "shortName": "Shivesh Nursing Home",
+    "tagline": "Maternity & Multispeciality Centre",
+    "address": "A-96, Ground Floor, Shankar Garden, Opposite Rajmandir, Vikaspuri, New Delhi – 110018",
+    "locality": "Vikaspuri, New Delhi",
+    "primaryPhone": "+91 77019 19868",
+    "primaryPhoneHref": "tel:+917701919868",
+    "secondaryPhone": "+91 85870 50505",
+    "secondaryPhoneHref": "tel:+918587050505",
+    "whatsappNumber": "917701919868",
+    "opdHours": "Monday – Saturday, 9:00 AM – 7:45 PM",
+    "opdNote": "Routine OPD hours (subject to confirmation on Sundays and public holidays; not advertised as 24-hour emergency availability)",
+    "googleRating": "4.8",
+    "googleReviewCount": "458",
+    "domainNote": "shiveshnursinghome.com",
+    "mapsQueryUrl": "https://www.google.com/maps/search/?api=1&query=Shivesh+Nursing+Home+A-96+Shankar+Garden+Opposite+Rajmandir+Vikaspuri+New+Delhi+110018"
+  },
+  "gallery": [
+    {
+      "id": "gal-exterior",
+      "title": "Hospital Exterior & Ground-Floor Access",
+      "category": "Hospital Exterior",
+      "caption": "A-96, Ground Floor, Shankar Garden, Opposite Rajmandir, Vikaspuri — Official photograph pending management upload.",
+      "imageUrl": null
+    },
+    {
+      "id": "gal-reception",
+      "title": "Reception & Patient Registration Desk",
+      "category": "Reception",
+      "caption": "Front-desk appointment assistance and OPD registration — Official photograph pending management upload.",
+      "imageUrl": null
+    },
+    {
+      "id": "gal-consultation",
+      "title": "Obstetrics & Gynaecology Consultation Suite",
+      "category": "Consultation Rooms",
+      "caption": "Private consultation suite for maternity and women’s healthcare — Official photograph pending management upload.",
+      "imageUrl": null
+    },
+    {
+      "id": "gal-doctors",
+      "title": "Medical Leadership & Consultant Team",
+      "category": "Doctor Photographs",
+      "caption": "Dr. Saloni Chopra & Dr. Gaurav Chopra — Official portrait photographs pending management upload.",
+      "imageUrl": null
+    },
+    {
+      "id": "gal-maternity",
+      "title": "Maternity & Postnatal Recovery Ward",
+      "category": "Maternity Facilities",
+      "caption": "Clean, family-oriented maternity rooms — Official photograph pending management upload.",
+      "imageUrl": null
+    },
+    {
+      "id": "gal-diagnostics",
+      "title": "Ultrasound, ECG & Pathology Wing",
+      "category": "Diagnostic Facilities",
+      "caption": "In-house diagnostic imaging and pathology collection area — Official photograph pending management upload.",
+      "imageUrl": null
+    },
+    {
+      "id": "gal-ot",
+      "title": "Operation Theatre Complex",
+      "category": "Operation Theatre",
+      "caption": "Sterile surgical and delivery theatre — Official photograph pending management upload.",
+      "imageUrl": null
+    },
+    {
+      "id": "gal-waiting",
+      "title": "Patient & Family Waiting Lounge",
+      "category": "Patient Waiting Area",
+      "caption": "Ground-floor wheelchair-accessible waiting area — Official photograph pending management upload.",
+      "imageUrl": null
+    },
+    {
+      "id": "gal-team",
+      "title": "Nursing & Clinical Support Staff",
+      "category": "Medical Team",
+      "caption": "Dedicated nursing, reception, and support staff — Official photograph pending management upload.",
+      "imageUrl": null
+    }
+  ],
+  "appointments": [],
+  "contactMessages": []
+}
