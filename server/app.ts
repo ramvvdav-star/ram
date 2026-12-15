@@ -44,6 +44,17 @@ function isSafeUrl(url: string | undefined): boolean {
   }
 }
 
+const DATA_IMAGE_REGEX = /^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/i;
+
+function isSafeImageUrl(url: string | undefined): boolean {
+  if (!url) return true;
+  const trimmed = url.trim();
+  if (!trimmed) return true;
+  if (trimmed.length > 700_000) return false;
+  if (DATA_IMAGE_REGEX.test(trimmed)) return true;
+  return isSafeUrl(trimmed);
+}
+
 function clampString(val: unknown, maxLen: number): string {
   if (typeof val !== 'string') return '';
   return val.trim().slice(0, maxLen);
@@ -89,7 +100,7 @@ function sanitizePublicProject(project: ProjectItem): ProjectItem {
 export function createApiApp() {
   const app = express();
   app.set('trust proxy', 1);
-  app.use(express.json({ limit: '1mb' }));
+  app.use(express.json({ limit: '2mb' }));
 
   app.use((_req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -410,16 +421,24 @@ export function createApiApp() {
         res.status(400).json({ error: 'Invalid services list.' });
         return;
       }
-      const sanitized: ServiceItem[] = services.slice(0, 80).map((s) => ({
-        id: clampString(s.id, 64) || `svc-${crypto.randomUUID().slice(0, 8)}`,
-        name: clampString(s.name, 120),
-        group: s.group,
-        startingPriceInr: Math.max(0, Math.round(Number(s.startingPriceInr) || 0)),
-        priceSuffix: s.priceSuffix ? clampString(s.priceSuffix, 24) : undefined,
-        isStartingFrom: Boolean(s.isStartingFrom),
-        enabled: Boolean(s.enabled),
-        description: s.description ? clampString(s.description, 240) : undefined,
-      }));
+      const allowedGroups = new Set([
+        'Website Development',
+        'Web Application Development',
+        'Additional Services',
+      ]);
+      const sanitized: ServiceItem[] = services
+        .filter((s) => s && typeof s.name === 'string' && s.name.trim().length > 0)
+        .slice(0, 80)
+        .map((s) => ({
+          id: clampString(s.id, 64) || `svc-${crypto.randomUUID().slice(0, 8)}`,
+          name: clampString(s.name, 120),
+          group: allowedGroups.has(s.group) ? s.group : 'Website Development',
+          startingPriceInr: Math.max(0, Math.round(Number(s.startingPriceInr) || 0)),
+          priceSuffix: s.priceSuffix ? clampString(s.priceSuffix, 24) : undefined,
+          isStartingFrom: s.isStartingFrom !== false,
+          enabled: s.enabled !== false,
+          description: s.description ? clampString(s.description, 240) : undefined,
+        }));
       const store = await readStore();
       store.services = sanitized;
       await writeStore(store);
@@ -437,15 +456,22 @@ export function createApiApp() {
         res.status(400).json({ error: 'Invalid calculator options.' });
         return;
       }
-      const sanitized: CalculatorOption[] = calculatorOptions.slice(0, 60).map((o) => ({
-        id: clampString(o.id, 64) || `opt-${crypto.randomUUID().slice(0, 8)}`,
-        label: clampString(o.label, 120),
-        category: o.category,
-        priceInr: Math.max(0, Math.round(Number(o.priceInr) || 0)),
-        monthlyInr: o.monthlyInr ? Math.max(0, Math.round(Number(o.monthlyInr))) : undefined,
-        enabled: Boolean(o.enabled),
-        description: o.description ? clampString(o.description, 200) : undefined,
-      }));
+      const allowedCategories = new Set(['websiteType', 'pageCount', 'addon']);
+      const sanitized: CalculatorOption[] = calculatorOptions
+        .filter((o) => o && typeof o.label === 'string' && o.label.trim().length > 0)
+        .slice(0, 60)
+        .map((o) => {
+          const hasMonthly = o.monthlyInr !== undefined && Number(o.monthlyInr) > 0;
+          return {
+            id: clampString(o.id, 64) || `opt-${crypto.randomUUID().slice(0, 8)}`,
+            label: clampString(o.label, 120),
+            category: allowedCategories.has(o.category) ? o.category : 'addon',
+            priceInr: hasMonthly ? 0 : Math.max(0, Math.round(Number(o.priceInr) || 0)),
+            monthlyInr: hasMonthly ? Math.max(0, Math.round(Number(o.monthlyInr) || 0)) : undefined,
+            enabled: o.enabled !== false,
+            description: o.description ? clampString(o.description, 200) : undefined,
+          };
+        });
       const store = await readStore();
       store.calculatorOptions = sanitized;
       await writeStore(store);
@@ -453,7 +479,7 @@ export function createApiApp() {
     })
   );
 
-  // Admin: Update site content
+  // Admin: Update site content & CEO profile/picture
   app.put(
     '/api/admin/content',
     requireAdminAuth,
@@ -463,7 +489,14 @@ export function createApiApp() {
         res.status(400).json({ error: 'Site content payload missing.' });
         return;
       }
+      if (!isSafeImageUrl(siteContent.ceoImageUrl)) {
+        res.status(400).json({
+          error: 'CEO portrait must be an http/https URL, relative path, or uploaded PNG/JPG/WebP image under 500 KB.',
+        });
+        return;
+      }
       const store = await readStore();
+      const cleanedCeoImage = clampString(siteContent.ceoImageUrl, 700_000);
       store.siteContent = {
         brandName: clampString(siteContent.brandName, 40) || 'RAM',
         roleTitle: clampString(siteContent.roleTitle, 140),
@@ -471,6 +504,14 @@ export function createApiApp() {
         heroSubtext: clampString(siteContent.heroSubtext, 500),
         aboutHeadline: clampString(siteContent.aboutHeadline, 200),
         aboutBio: clampString(siteContent.aboutBio, 1200),
+        ceoName: clampString(siteContent.ceoName, 80) || store.siteContent.ceoName || 'RAM',
+        ceoRole:
+          clampString(siteContent.ceoRole, 140) ||
+          store.siteContent.ceoRole ||
+          'Founder & CEO · Full-Stack Developer & Cybersecurity Specialist',
+        ceoImageUrl:
+          cleanedCeoImage ||
+          '/src/assets/images/ram_portrait_editorial_1797144839241.jpg',
         contactEmailDisplay: clampString(siteContent.contactEmailDisplay, 140),
         whatsappNumberDisplay: clampString(siteContent.whatsappNumberDisplay, 80),
         locationDisplay: clampString(siteContent.locationDisplay, 100),

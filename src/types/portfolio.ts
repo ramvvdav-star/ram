@@ -103,6 +103,9 @@ export interface SiteContent {
   heroSubtext: string;
   aboutHeadline: string;
   aboutBio: string;
+  ceoName?: string;
+  ceoRole?: string;
+  ceoImageUrl?: string;
   contactEmailDisplay: string;
   whatsappNumberDisplay: string;
   locationDisplay: string;

@@ -92,7 +92,7 @@ function normalizeStore(parsed: Partial<StoreSchema> | null | undefined): StoreS
       Array.isArray(parsed.calculatorOptions) && parsed.calculatorOptions.length > 0
         ? parsed.calculatorOptions
         : initial.calculatorOptions,
-    siteContent: parsed.siteContent ? parsed.siteContent : initial.siteContent,
+    siteContent: parsed.siteContent ? { ...initial.siteContent, ...parsed.siteContent } : initial.siteContent,
     enquiries: Array.isArray(parsed.enquiries) ? parsed.enquiries : [],
     adminAuth: parsed.adminAuth ?? null,
   };

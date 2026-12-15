@@ -10,6 +10,9 @@ export const SEED_PORTFOLIO_DATA: PortfolioDataState = {
     aboutHeadline: 'Engineering systems that look refined and stay resilient under pressure.',
     aboutBio:
       'I build production web platforms, institutional portals, SaaS dashboards, and security-conscious applications for schools, hospitals, clinics, e-commerce brands, and growing enterprises. Every project is engineered with clean frontend architecture, isolated environment boundaries, and practical security hygiene.',
+    ceoName: 'RAM',
+    ceoRole: 'Founder & CEO · Full-Stack Developer & Cybersecurity Specialist',
+    ceoImageUrl: '/src/assets/images/ram_portrait_editorial_1797144839241.jpg',
     contactEmailDisplay: 'ramvvdav@gmail.com',
     whatsappNumberDisplay: '+91 98XXX XXXXX (Verified Enquiry Channel)',
     locationDisplay: 'New Delhi, India',

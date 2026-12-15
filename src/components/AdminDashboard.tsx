@@ -3,17 +3,19 @@ import {
   ArrowLeft,
   Eye,
   EyeOff,
-  FileText,
   FolderGit2,
   Inbox,
   IndianRupee,
   Lock,
   LogOut,
   Plus,
+  RotateCcw,
   Save,
   ShieldCheck,
   Star,
   Trash2,
+  Upload,
+  UserCheck,
 } from 'lucide-react';
 import type {
   CalculatorOption,
@@ -79,6 +81,17 @@ export const AdminDashboard: React.FC<Props> = ({ onBackToPortfolio, onPortfolio
   const [newSvcName, setNewSvcName] = useState('');
   const [newSvcGroup, setNewSvcGroup] = useState<ServiceGroup>('Website Development');
   const [newSvcPrice, setNewSvcPrice] = useState('10000');
+  const [newSvcSuffix, setNewSvcSuffix] = useState('');
+  const [newSvcIsStartingFrom, setNewSvcIsStartingFrom] = useState(true);
+
+  // New calculator rule form state
+  const [newCalcLabel, setNewCalcLabel] = useState('');
+  const [newCalcCategory, setNewCalcCategory] = useState<CalculatorOption['category']>('addon');
+  const [newCalcPrice, setNewCalcPrice] = useState('5000');
+  const [newCalcBilling, setNewCalcBilling] = useState<'onetime' | 'monthly'>('onetime');
+  const [uploadingPortrait, setUploadingPortrait] = useState(false);
+
+  const DEFAULT_CEO_IMAGE = '/src/assets/images/ram_portrait_editorial_1797144839241.jpg';
 
   const getAuthHeaders = (authToken: string | null, withJson = false): Record<string, string> => {
     const headers: Record<string, string> = { 'X-Requested-With': 'XMLHttpRequest' };
@@ -296,7 +309,10 @@ export const AdminDashboard: React.FC<Props> = ({ onBackToPortfolio, onPortfolio
       onPortfolioMutated();
       showToast('INR Pricing & Calculator rules saved.');
     } else {
-      showToast('Failed to save pricing changes.', true);
+      const err = ((await svcRes.json().catch(() => null)) || (await calcRes.json().catch(() => null))) as {
+        error?: string;
+      } | null;
+      showToast(err?.error || 'Failed to save pricing changes.', true);
     }
   };
 
@@ -310,11 +326,74 @@ export const AdminDashboard: React.FC<Props> = ({ onBackToPortfolio, onPortfolio
         name: newSvcName.trim(),
         group: newSvcGroup,
         startingPriceInr: Math.max(0, Number(newSvcPrice) || 0),
-        isStartingFrom: true,
+        priceSuffix: newSvcSuffix.trim() || undefined,
+        isStartingFrom: newSvcIsStartingFrom,
         enabled: true,
       },
     ]);
     setNewSvcName('');
+    setNewSvcSuffix('');
+  };
+
+  const handleAddCalculatorOption = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newCalcLabel.trim()) return;
+    const amt = Math.max(0, Math.round(Number(newCalcPrice) || 0));
+    setCalculatorOptions((prev) => [
+      ...prev,
+      {
+        id: `opt-${Date.now()}`,
+        label: newCalcLabel.trim(),
+        category: newCalcCategory,
+        priceInr: newCalcBilling === 'onetime' ? amt : 0,
+        monthlyInr: newCalcBilling === 'monthly' ? amt : undefined,
+        enabled: true,
+      },
+    ]);
+    setNewCalcLabel('');
+  };
+
+  const handleCeoPhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file || !siteContent) return;
+    if (!file.type.startsWith('image/')) {
+      showToast('Please select a PNG, JPG, or WebP image file.', true);
+      return;
+    }
+    setUploadingPortrait(true);
+    try {
+      const dataUrl = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Could not read image file.'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Invalid image file.'));
+          img.onload = () => {
+            const maxDim = 800;
+            const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            const ctx = canvas.getContext('2d');
+            if (!ctx) {
+              reject(new Error('Canvas compression unavailable.'));
+              return;
+            }
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.86));
+          };
+          img.src = String(reader.result || '');
+        };
+        reader.readAsDataURL(file);
+      });
+      setSiteContent((prev) => (prev ? { ...prev, ceoImageUrl: dataUrl } : prev));
+      showToast('Portrait loaded. Click "Save CEO Picture & Site Content" to publish.');
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Failed to process image.', true);
+    } finally {
+      setUploadingPortrait(false);
+    }
   };
 
   const handleSaveContent = async (e: React.FormEvent) => {
@@ -327,10 +406,13 @@ export const AdminDashboard: React.FC<Props> = ({ onBackToPortfolio, onPortfolio
       body: JSON.stringify({ siteContent }),
     });
     if (res.ok) {
+      const data = (await res.json()) as { siteContent?: SiteContent };
+      if (data.siteContent) setSiteContent(data.siteContent);
       onPortfolioMutated();
-      showToast('Site copy and technologies saved.');
+      showToast('CEO picture and site content saved.');
     } else {
-      showToast('Failed to save site content.', true);
+      const err = (await res.json().catch(() => ({}))) as { error?: string };
+      showToast(err.error || 'Failed to save site content.', true);
     }
   };
 
@@ -512,7 +594,7 @@ export const AdminDashboard: React.FC<Props> = ({ onBackToPortfolio, onPortfolio
             [
               ['projects', `Projects (${projects.length})`, FolderGit2],
               ['pricing', 'INR Pricing & Calculator', IndianRupee],
-              ['content', 'Site Content & Skills', FileText],
+              ['content', 'CEO Picture & Content', UserCheck],
               ['enquiries', `Enquiries (${enquiries.length})`, Inbox],
             ] as const
           ).map(([id, label, Icon]) => (
@@ -764,7 +846,8 @@ export const AdminDashboard: React.FC<Props> = ({ onBackToPortfolio, onPortfolio
           <div className="space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="text-xs text-[#A1A8B8]">
-                Modify INR starting prices, enable/disable services, or adjust interactive calculator weights.
+                Edit service prices, add or remove tiers, switch between &ldquo;Starting from&rdquo; and fixed pricing,
+                or update interactive cost calculator rates. Click Save when finished.
               </p>
               <button
                 type="button"
@@ -775,83 +858,237 @@ export const AdminDashboard: React.FC<Props> = ({ onBackToPortfolio, onPortfolio
               </button>
             </div>
 
-            <form
-              onSubmit={handleAddService}
-              className="bg-[#0E1118] border border-white/10 rounded-2xl p-4 flex flex-wrap gap-3 items-end text-xs"
-            >
-              <div className="flex-1 min-w-[180px]">
-                <label className="block mb-1 text-[#A1A8B8]">Add Service Name</label>
-                <input
-                  type="text"
-                  value={newSvcName}
-                  onChange={(e) => setNewSvcName(e.target.value)}
-                  placeholder="e.g., AI Support Widget"
-                  className="w-full px-3 py-2 rounded-lg bg-[#131722] border border-white/10 text-white"
-                />
-              </div>
-              <div>
-                <label className="block mb-1 text-[#A1A8B8]">Category Group</label>
-                <select
-                  value={newSvcGroup}
-                  onChange={(e) => setNewSvcGroup(e.target.value as ServiceGroup)}
-                  className="px-3 py-2 rounded-lg bg-[#131722] border border-white/10 text-white"
-                >
-                  <option>Website Development</option>
-                  <option>Web Application Development</option>
-                  <option>Additional Services</option>
-                </select>
-              </div>
-              <div>
-                <label className="block mb-1 text-[#A1A8B8]">Starting INR</label>
-                <input
-                  type="number"
-                  value={newSvcPrice}
-                  onChange={(e) => setNewSvcPrice(e.target.value)}
-                  className="w-28 px-3 py-2 rounded-lg bg-[#131722] border border-white/10 text-white font-mono"
-                />
-              </div>
-              <button
-                type="submit"
-                className="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-white font-semibold"
+            {/* Add Forms */}
+            <div className="grid lg:grid-cols-2 gap-6">
+              <form
+                onSubmit={handleAddService}
+                className="bg-[#0E1118] border border-white/10 rounded-2xl p-4 space-y-3 text-xs"
               >
-                + Add Service
-              </button>
-            </form>
+                <div className="font-bold text-sm text-white">Add Service Tier</div>
+                <div className="grid sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block mb-1 text-[#A1A8B8]">Service Name *</label>
+                    <input
+                      type="text"
+                      value={newSvcName}
+                      onChange={(e) => setNewSvcName(e.target.value)}
+                      placeholder="e.g., AI Support Widget"
+                      className="w-full px-3 py-2 rounded-lg bg-[#131722] border border-white/10 text-white"
+                    />
+                  </div>
+                  <div>
+                    <label className="block mb-1 text-[#A1A8B8]">Category Group</label>
+                    <select
+                      value={newSvcGroup}
+                      onChange={(e) => setNewSvcGroup(e.target.value as ServiceGroup)}
+                      className="w-full px-3 py-2 rounded-lg bg-[#131722] border border-white/10 text-white"
+                    >
+                      <option>Website Development</option>
+                      <option>Web Application Development</option>
+                      <option>Additional Services</option>
+                    </select>
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-end gap-3">
+                  <div>
+                    <label className="block mb-1 text-[#A1A8B8]">Price (INR)</label>
+                    <input
+                      type="number"
+                      min={0}
+                      value={newSvcPrice}
+                      onChange={(e) => setNewSvcPrice(e.target.value)}
+                      className="w-28 px-3 py-2 rounded-lg bg-[#131722] border border-white/10 text-white font-mono"
+                    />
+                  </div>
+                  <div>
+                    <label className="block mb-1 text-[#A1A8B8]">Suffix (Optional)</label>
+                    <input
+                      type="text"
+                      value={newSvcSuffix}
+                      onChange={(e) => setNewSvcSuffix(e.target.value)}
+                      placeholder="/month or onwards"
+                      className="w-32 px-3 py-2 rounded-lg bg-[#131722] border border-white/10 text-white"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setNewSvcIsStartingFrom((v) => !v)}
+                    className={`px-3 py-2 rounded-lg border font-semibold ${
+                      newSvcIsStartingFrom
+                        ? 'bg-[#6D5EF9]/15 border-[#6D5EF9]/50 text-[#A7A0FF]'
+                        : 'bg-white/5 border-white/10 text-[#C5CBD8]'
+                    }`}
+                  >
+                    {newSvcIsStartingFrom ? 'Starting from' : 'Fixed price'}
+                  </button>
+                  <button
+                    type="submit"
+                    className="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-white font-semibold ml-auto"
+                  >
+                    + Add Service
+                  </button>
+                </div>
+              </form>
+
+              <form
+                onSubmit={handleAddCalculatorOption}
+                className="bg-[#0E1118] border border-white/10 rounded-2xl p-4 space-y-3 text-xs"
+              >
+                <div className="font-bold text-sm text-white">Add Cost Calculator Rule</div>
+                <div className="grid sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block mb-1 text-[#A1A8B8]">Option Label *</label>
+                    <input
+                      type="text"
+                      value={newCalcLabel}
+                      onChange={(e) => setNewCalcLabel(e.target.value)}
+                      placeholder="e.g., Multi-branch Cloud Sync"
+                      className="w-full px-3 py-2 rounded-lg bg-[#131722] border border-white/10 text-white"
+                    />
+                  </div>
+                  <div>
+                    <label className="block mb-1 text-[#A1A8B8]">Calculator Section</label>
+                    <select
+                      value={newCalcCategory}
+                      onChange={(e) => setNewCalcCategory(e.target.value as CalculatorOption['category'])}
+                      className="w-full px-3 py-2 rounded-lg bg-[#131722] border border-white/10 text-white"
+                    >
+                      <option value="websiteType">1. Project Type</option>
+                      <option value="pageCount">2. Page Count / Scope</option>
+                      <option value="addon">3. Add-on Module</option>
+                    </select>
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-end gap-3">
+                  <div>
+                    <label className="block mb-1 text-[#A1A8B8]">Price (INR)</label>
+                    <input
+                      type="number"
+                      min={0}
+                      value={newCalcPrice}
+                      onChange={(e) => setNewCalcPrice(e.target.value)}
+                      className="w-28 px-3 py-2 rounded-lg bg-[#131722] border border-white/10 text-white font-mono"
+                    />
+                  </div>
+                  <div>
+                    <label className="block mb-1 text-[#A1A8B8]">Billing</label>
+                    <select
+                      value={newCalcBilling}
+                      onChange={(e) => setNewCalcBilling(e.target.value as 'onetime' | 'monthly')}
+                      className="px-3 py-2 rounded-lg bg-[#131722] border border-white/10 text-white"
+                    >
+                      <option value="onetime">One-time (₹)</option>
+                      <option value="monthly">Monthly (₹/mo)</option>
+                    </select>
+                  </div>
+                  <button
+                    type="submit"
+                    className="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-white font-semibold ml-auto"
+                  >
+                    + Add Calculator Rule
+                  </button>
+                </div>
+              </form>
+            </div>
 
             <div className="grid lg:grid-cols-2 gap-6">
               <div className="bg-[#0E1118] border border-white/10 rounded-2xl p-5 space-y-3">
-                <h3 className="font-bold text-sm">Services Catalogue (INR)</h3>
-                <div className="divide-y divide-white/5 max-h-[460px] overflow-y-auto pr-1">
+                <div className="flex items-center justify-between">
+                  <h3 className="font-bold text-sm">Services Catalogue (INR)</h3>
+                  <span className="text-[11px] font-mono text-[#A1A8B8]">{services.length} services</span>
+                </div>
+                <div className="divide-y divide-white/5 max-h-[540px] overflow-y-auto pr-1">
                   {services.map((svc, idx) => (
-                    <div key={svc.id} className="py-2.5 flex items-center justify-between gap-2 text-xs">
-                      <div className="min-w-0">
-                        <div className="font-medium text-white truncate">{svc.name}</div>
-                        <div className="text-[10px] text-[#A1A8B8]">{svc.group}</div>
-                      </div>
-                      <div className="flex items-center gap-2 shrink-0">
+                    <div key={svc.id} className="py-3 space-y-2 text-xs">
+                      <div className="flex items-center gap-2">
                         <input
-                          type="number"
-                          value={svc.startingPriceInr}
+                          type="text"
+                          value={svc.name}
                           onChange={(e) => {
                             const copy = [...services];
-                            copy[idx] = { ...svc, startingPriceInr: Number(e.target.value) || 0 };
+                            copy[idx] = { ...svc, name: e.target.value };
                             setServices(copy);
                           }}
-                          className="w-24 px-2 py-1 rounded bg-[#131722] border border-white/10 font-mono text-right"
+                          className="flex-1 min-w-0 px-2.5 py-1.5 rounded bg-[#131722] border border-white/10 font-medium text-white"
                         />
-                        <button
-                          type="button"
-                          onClick={() => {
+                        <select
+                          value={svc.group}
+                          onChange={(e) => {
                             const copy = [...services];
-                            copy[idx] = { ...svc, enabled: !svc.enabled };
+                            copy[idx] = { ...svc, group: e.target.value as ServiceGroup };
                             setServices(copy);
                           }}
-                          className={`px-2 py-1 rounded text-[11px] font-semibold ${
-                            svc.enabled ? 'bg-emerald-500/20 text-emerald-300' : 'bg-white/5 text-slate-400'
-                          }`}
+                          className="px-2 py-1.5 rounded bg-[#131722] border border-white/10 text-[11px] text-[#C5CBD8]"
                         >
-                          {svc.enabled ? 'Active' : 'Disabled'}
-                        </button>
+                          <option>Website Development</option>
+                          <option>Web Application Development</option>
+                          <option>Additional Services</option>
+                        </select>
+                      </div>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <span className="text-[#A1A8B8] font-mono">₹</span>
+                          <input
+                            type="number"
+                            min={0}
+                            value={svc.startingPriceInr}
+                            onChange={(e) => {
+                              const copy = [...services];
+                              copy[idx] = { ...svc, startingPriceInr: Math.max(0, Number(e.target.value) || 0) };
+                              setServices(copy);
+                            }}
+                            className="w-24 px-2 py-1 rounded bg-[#131722] border border-white/10 font-mono text-right text-white"
+                          />
+                          <input
+                            type="text"
+                            value={svc.priceSuffix || ''}
+                            placeholder="suffix"
+                            onChange={(e) => {
+                              const copy = [...services];
+                              copy[idx] = { ...svc, priceSuffix: e.target.value || undefined };
+                              setServices(copy);
+                            }}
+                            className="w-24 px-2 py-1 rounded bg-[#131722] border border-white/10 text-[11px] text-[#C5CBD8]"
+                          />
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const copy = [...services];
+                              copy[idx] = { ...svc, isStartingFrom: svc.isStartingFrom === false };
+                              setServices(copy);
+                            }}
+                            className={`px-2 py-1 rounded text-[11px] font-semibold ${
+                              svc.isStartingFrom !== false
+                                ? 'bg-[#6D5EF9]/20 text-[#A7A0FF]'
+                                : 'bg-white/5 text-[#C5CBD8]'
+                            }`}
+                          >
+                            {svc.isStartingFrom !== false ? 'Starting' : 'Exact'}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const copy = [...services];
+                              copy[idx] = { ...svc, enabled: !svc.enabled };
+                              setServices(copy);
+                            }}
+                            className={`px-2 py-1 rounded text-[11px] font-semibold ${
+                              svc.enabled ? 'bg-emerald-500/20 text-emerald-300' : 'bg-white/5 text-slate-400'
+                            }`}
+                          >
+                            {svc.enabled ? 'Active' : 'Disabled'}
+                          </button>
+                          <button
+                            type="button"
+                            title="Delete Service"
+                            onClick={() => setServices((prev) => prev.filter((_, i) => i !== idx))}
+                            className="p-1 rounded bg-rose-500/10 hover:bg-rose-500/20 text-rose-300"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
                       </div>
                     </div>
                   ))}
@@ -859,129 +1096,286 @@ export const AdminDashboard: React.FC<Props> = ({ onBackToPortfolio, onPortfolio
               </div>
 
               <div className="bg-[#0E1118] border border-white/10 rounded-2xl p-5 space-y-3">
-                <h3 className="font-bold text-sm">Cost Calculator Pricing Rules (INR)</h3>
-                <div className="divide-y divide-white/5 max-h-[460px] overflow-y-auto pr-1">
-                  {calculatorOptions.map((opt, idx) => (
-                    <div key={opt.id} className="py-2.5 flex items-center justify-between gap-2 text-xs">
-                      <div className="min-w-0">
-                        <div className="font-medium text-white truncate">{opt.label}</div>
-                        <div className="text-[10px] text-[#A1A8B8]">{opt.category}</div>
+                <div className="flex items-center justify-between">
+                  <h3 className="font-bold text-sm">Cost Calculator Pricing Rules (INR)</h3>
+                  <span className="text-[11px] font-mono text-[#A1A8B8]">{calculatorOptions.length} rules</span>
+                </div>
+                <div className="divide-y divide-white/5 max-h-[540px] overflow-y-auto pr-1">
+                  {calculatorOptions.map((opt, idx) => {
+                    const isMonthly = opt.monthlyInr !== undefined && opt.monthlyInr > 0;
+                    return (
+                      <div key={opt.id} className="py-3 space-y-2 text-xs">
+                        <div className="flex items-center gap-2">
+                          <input
+                            type="text"
+                            value={opt.label}
+                            onChange={(e) => {
+                              const copy = [...calculatorOptions];
+                              copy[idx] = { ...opt, label: e.target.value };
+                              setCalculatorOptions(copy);
+                            }}
+                            className="flex-1 min-w-0 px-2.5 py-1.5 rounded bg-[#131722] border border-white/10 font-medium text-white"
+                          />
+                          <select
+                            value={opt.category}
+                            onChange={(e) => {
+                              const copy = [...calculatorOptions];
+                              copy[idx] = { ...opt, category: e.target.value as CalculatorOption['category'] };
+                              setCalculatorOptions(copy);
+                            }}
+                            className="px-2 py-1.5 rounded bg-[#131722] border border-white/10 text-[11px] text-[#C5CBD8]"
+                          >
+                            <option value="websiteType">Project Type</option>
+                            <option value="pageCount">Page Count</option>
+                            <option value="addon">Add-on</option>
+                          </select>
+                        </div>
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <span className="text-[#A1A8B8] font-mono">₹</span>
+                            <input
+                              type="number"
+                              min={0}
+                              value={isMonthly ? opt.monthlyInr : opt.priceInr}
+                              onChange={(e) => {
+                                const val = Math.max(0, Number(e.target.value) || 0);
+                                const copy = [...calculatorOptions];
+                                copy[idx] = isMonthly
+                                  ? { ...opt, priceInr: 0, monthlyInr: val }
+                                  : { ...opt, priceInr: val, monthlyInr: undefined };
+                                setCalculatorOptions(copy);
+                              }}
+                              className="w-24 px-2 py-1 rounded bg-[#131722] border border-white/10 font-mono text-right text-white"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const copy = [...calculatorOptions];
+                                if (isMonthly) {
+                                  copy[idx] = { ...opt, priceInr: opt.monthlyInr || 0, monthlyInr: undefined };
+                                } else {
+                                  copy[idx] = { ...opt, priceInr: 0, monthlyInr: Math.max(1, opt.priceInr || 2000) };
+                                }
+                                setCalculatorOptions(copy);
+                              }}
+                              className="px-2 py-1 rounded bg-white/5 border border-white/10 text-[11px] text-[#C5CBD8]"
+                            >
+                              {isMonthly ? 'Monthly /mo' : 'One-time'}
+                            </button>
+                          </div>
+                          <div className="flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const copy = [...calculatorOptions];
+                                copy[idx] = { ...opt, enabled: !opt.enabled };
+                                setCalculatorOptions(copy);
+                              }}
+                              className={`px-2 py-1 rounded text-[11px] font-semibold ${
+                                opt.enabled ? 'bg-emerald-500/20 text-emerald-300' : 'bg-white/5 text-slate-400'
+                              }`}
+                            >
+                              {opt.enabled ? 'Active' : 'Disabled'}
+                            </button>
+                            <button
+                              type="button"
+                              title="Delete Calculator Rule"
+                              onClick={() => setCalculatorOptions((prev) => prev.filter((_, i) => i !== idx))}
+                              className="p-1 rounded bg-rose-500/10 hover:bg-rose-500/20 text-rose-300"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        </div>
                       </div>
-                      <div className="flex items-center gap-2 shrink-0">
-                        <input
-                          type="number"
-                          value={opt.monthlyInr ?? opt.priceInr}
-                          onChange={(e) => {
-                            const val = Number(e.target.value) || 0;
-                            const copy = [...calculatorOptions];
-                            copy[idx] = opt.monthlyInr !== undefined ? { ...opt, monthlyInr: val } : { ...opt, priceInr: val };
-                            setCalculatorOptions(copy);
-                          }}
-                          className="w-24 px-2 py-1 rounded bg-[#131722] border border-white/10 font-mono text-right"
-                        />
-                        <button
-                          type="button"
-                          onClick={() => {
-                            const copy = [...calculatorOptions];
-                            copy[idx] = { ...opt, enabled: !opt.enabled };
-                            setCalculatorOptions(copy);
-                          }}
-                          className={`px-2 py-1 rounded text-[11px] font-semibold ${
-                            opt.enabled ? 'bg-emerald-500/20 text-emerald-300' : 'bg-white/5 text-slate-400'
-                          }`}
-                        >
-                          {opt.enabled ? 'Active' : 'Disabled'}
-                        </button>
-                      </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             </div>
           </div>
         )}
 
-        {/* CONTENT TAB */}
+        {/* CEO PICTURE & SITE CONTENT TAB */}
         {activeTab === 'content' && siteContent && (
-          <form onSubmit={handleSaveContent} className="bg-[#0E1118] border border-white/10 rounded-2xl p-6 space-y-4 text-xs">
-            <div className="grid sm:grid-cols-2 gap-4">
+          <form onSubmit={handleSaveContent} className="space-y-6 text-xs">
+            {/* CEO Portrait & Identity Card */}
+            <div className="bg-[#0E1118] border border-white/10 rounded-2xl p-6 space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="font-display font-bold text-base text-white">CEO Portrait &amp; Profile</h2>
+                  <p className="text-xs text-[#A1A8B8] mt-0.5">
+                    Upload a new CEO photo or paste an image URL to update the portrait displayed in the About section.
+                  </p>
+                </div>
+                <button
+                  type="submit"
+                  className="px-4 py-2 rounded-xl bg-[#6D5EF9] hover:bg-[#5B4CE6] text-white font-bold inline-flex items-center gap-2"
+                >
+                  <Save className="w-3.5 h-3.5" /> Save CEO Picture &amp; Site Content
+                </button>
+              </div>
+
+              <div className="grid md:grid-cols-12 gap-6 items-center">
+                <div className="md:col-span-4 lg:col-span-3">
+                  <div className="aspect-square max-w-[220px] rounded-2xl overflow-hidden border border-white/15 bg-[#131722]">
+                    <img
+                      src={siteContent.ceoImageUrl || DEFAULT_CEO_IMAGE}
+                      alt="CEO Portrait Preview"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                </div>
+
+                <div className="md:col-span-8 lg:col-span-9 space-y-4">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <label className="px-4 py-2.5 rounded-xl bg-[#6D5EF9] hover:bg-[#5B4CE6] text-white font-bold inline-flex items-center gap-2 cursor-pointer">
+                      <Upload className="w-3.5 h-3.5" />
+                      {uploadingPortrait ? 'Processing Image...' : 'Upload CEO Photo'}
+                      <input
+                        type="file"
+                        accept="image/png,image/jpeg,image/webp,image/gif"
+                        onChange={handleCeoPhotoUpload}
+                        className="sr-only"
+                      />
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => setSiteContent({ ...siteContent, ceoImageUrl: DEFAULT_CEO_IMAGE })}
+                      className="px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[#C5CBD8] font-semibold inline-flex items-center gap-1.5"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" /> Reset Default Photo
+                    </button>
+                  </div>
+
+                  <div>
+                    <label className="block mb-1 text-[#A1A8B8]">Or Paste Portrait Image URL</label>
+                    <input
+                      type="text"
+                      value={siteContent.ceoImageUrl || ''}
+                      onChange={(e) => setSiteContent({ ...siteContent, ceoImageUrl: e.target.value })}
+                      placeholder="https://... or /src/assets/images/..."
+                      className="w-full px-3 py-2 rounded-lg bg-[#131722] border border-white/10 text-white font-mono"
+                    />
+                  </div>
+
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block mb-1 text-[#A1A8B8]">CEO Name</label>
+                      <input
+                        type="text"
+                        value={siteContent.ceoName || ''}
+                        onChange={(e) => setSiteContent({ ...siteContent, ceoName: e.target.value })}
+                        placeholder="RAM"
+                        className="w-full px-3 py-2 rounded-lg bg-[#131722] border border-white/10 text-white"
+                      />
+                    </div>
+                    <div>
+                      <label className="block mb-1 text-[#A1A8B8]">CEO Title / Designation</label>
+                      <input
+                        type="text"
+                        value={siteContent.ceoRole || ''}
+                        onChange={(e) => setSiteContent({ ...siteContent, ceoRole: e.target.value })}
+                        placeholder="Founder & CEO · Full-Stack Developer"
+                        className="w-full px-3 py-2 rounded-lg bg-[#131722] border border-white/10 text-white"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Website Copy & Contact Settings */}
+            <div className="bg-[#0E1118] border border-white/10 rounded-2xl p-6 space-y-4">
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block mb-1 text-[#A1A8B8]">Hero Headline</label>
+                  <input
+                    type="text"
+                    value={siteContent.heroHeadline}
+                    onChange={(e) => setSiteContent({ ...siteContent, heroHeadline: e.target.value })}
+                    className="w-full px-3 py-2 rounded-lg bg-[#131722] border border-white/10 text-white"
+                  />
+                </div>
+                <div>
+                  <label className="block mb-1 text-[#A1A8B8]">Role Title</label>
+                  <input
+                    type="text"
+                    value={siteContent.roleTitle}
+                    onChange={(e) => setSiteContent({ ...siteContent, roleTitle: e.target.value })}
+                    className="w-full px-3 py-2 rounded-lg bg-[#131722] border border-white/10 text-white"
+                  />
+                </div>
+              </div>
+
               <div>
-                <label className="block mb-1 text-[#A1A8B8]">Hero Headline</label>
+                <label className="block mb-1 text-[#A1A8B8]">Hero Supporting Text</label>
+                <textarea
+                  rows={2}
+                  value={siteContent.heroSubtext}
+                  onChange={(e) => setSiteContent({ ...siteContent, heroSubtext: e.target.value })}
+                  className="w-full px-3 py-2 rounded-lg bg-[#131722] border border-white/10 text-white"
+                />
+              </div>
+
+              <div>
+                <label className="block mb-1 text-[#A1A8B8]">About Headline</label>
                 <input
                   type="text"
-                  value={siteContent.heroHeadline}
-                  onChange={(e) => setSiteContent({ ...siteContent, heroHeadline: e.target.value })}
+                  value={siteContent.aboutHeadline}
+                  onChange={(e) => setSiteContent({ ...siteContent, aboutHeadline: e.target.value })}
                   className="w-full px-3 py-2 rounded-lg bg-[#131722] border border-white/10 text-white"
                 />
               </div>
+
               <div>
-                <label className="block mb-1 text-[#A1A8B8]">Role Title</label>
-                <input
-                  type="text"
-                  value={siteContent.roleTitle}
-                  onChange={(e) => setSiteContent({ ...siteContent, roleTitle: e.target.value })}
+                <label className="block mb-1 text-[#A1A8B8]">About Bio</label>
+                <textarea
+                  rows={3}
+                  value={siteContent.aboutBio}
+                  onChange={(e) => setSiteContent({ ...siteContent, aboutBio: e.target.value })}
                   className="w-full px-3 py-2 rounded-lg bg-[#131722] border border-white/10 text-white"
                 />
               </div>
-            </div>
 
-            <div>
-              <label className="block mb-1 text-[#A1A8B8]">Hero Supporting Text</label>
-              <textarea
-                rows={2}
-                value={siteContent.heroSubtext}
-                onChange={(e) => setSiteContent({ ...siteContent, heroSubtext: e.target.value })}
-                className="w-full px-3 py-2 rounded-lg bg-[#131722] border border-white/10 text-white"
-              />
-            </div>
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block mb-1 text-[#A1A8B8]">Public Contact Email</label>
+                  <input
+                    type="email"
+                    value={siteContent.contactEmailDisplay}
+                    onChange={(e) => setSiteContent({ ...siteContent, contactEmailDisplay: e.target.value })}
+                    className="w-full px-3 py-2 rounded-lg bg-[#131722] border border-white/10 text-white"
+                  />
+                </div>
+                <div>
+                  <label className="block mb-1 text-[#A1A8B8]">Location Display</label>
+                  <input
+                    type="text"
+                    value={siteContent.locationDisplay}
+                    onChange={(e) => setSiteContent({ ...siteContent, locationDisplay: e.target.value })}
+                    className="w-full px-3 py-2 rounded-lg bg-[#131722] border border-white/10 text-white"
+                  />
+                </div>
+              </div>
 
-            <div>
-              <label className="block mb-1 text-[#A1A8B8]">About Bio</label>
-              <textarea
-                rows={3}
-                value={siteContent.aboutBio}
-                onChange={(e) => setSiteContent({ ...siteContent, aboutBio: e.target.value })}
-                className="w-full px-3 py-2 rounded-lg bg-[#131722] border border-white/10 text-white"
-              />
-            </div>
-
-            <div className="grid sm:grid-cols-2 gap-4">
               <div>
-                <label className="block mb-1 text-[#A1A8B8]">Public Contact Email</label>
-                <input
-                  type="email"
-                  value={siteContent.contactEmailDisplay}
-                  onChange={(e) => setSiteContent({ ...siteContent, contactEmailDisplay: e.target.value })}
+                <label className="block mb-1 text-[#A1A8B8]">Pricing &amp; Quotation Disclaimer</label>
+                <textarea
+                  rows={2}
+                  value={siteContent.pricingDisclaimer}
+                  onChange={(e) => setSiteContent({ ...siteContent, pricingDisclaimer: e.target.value })}
                   className="w-full px-3 py-2 rounded-lg bg-[#131722] border border-white/10 text-white"
                 />
               </div>
-              <div>
-                <label className="block mb-1 text-[#A1A8B8]">Location Display</label>
-                <input
-                  type="text"
-                  value={siteContent.locationDisplay}
-                  onChange={(e) => setSiteContent({ ...siteContent, locationDisplay: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg bg-[#131722] border border-white/10 text-white"
-                />
-              </div>
-            </div>
 
-            <div>
-              <label className="block mb-1 text-[#A1A8B8]">Pricing &amp; Quotation Disclaimer</label>
-              <textarea
-                rows={2}
-                value={siteContent.pricingDisclaimer}
-                onChange={(e) => setSiteContent({ ...siteContent, pricingDisclaimer: e.target.value })}
-                className="w-full px-3 py-2 rounded-lg bg-[#131722] border border-white/10 text-white"
-              />
+              <button
+                type="submit"
+                className="px-5 py-2.5 rounded-xl bg-[#6D5EF9] hover:bg-[#5B4CE6] text-white font-bold inline-flex items-center gap-2"
+              >
+                <Save className="w-3.5 h-3.5" /> Save CEO Picture &amp; Site Content
+              </button>
             </div>
-
-            <button
-              type="submit"
-              className="px-5 py-2.5 rounded-xl bg-[#6D5EF9] hover:bg-[#5B4CE6] text-white font-bold inline-flex items-center gap-2"
-            >
-              <Save className="w-3.5 h-3.5" /> Save Site Content
-            </button>
           </form>
         )}
 

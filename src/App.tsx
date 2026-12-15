@@ -391,7 +391,7 @@ export default function App() {
 
             <div className="grid lg:grid-cols-3 gap-6">
               {SERVICE_GROUPS.map((group) => {
-                const items = portfolio.services.filter((s) => s.group === group);
+                const items = portfolio.services.filter((s) => s.group === group && s.enabled !== false);
                 return (
                   <div
                     key={group}
@@ -407,8 +407,10 @@ export default function App() {
                           <div key={svc.id} className="py-3 flex items-baseline justify-between gap-3 text-xs sm:text-sm">
                             <span className="text-[#D4D8E4]">{svc.name}</span>
                             <span className="font-mono font-semibold text-white tabular-nums whitespace-nowrap shrink-0">
-                              <span className="text-[11px] text-[#A1A8B8] font-normal mr-1">Starting from</span>₹
-                              {svc.startingPriceInr.toLocaleString('en-IN')}
+                              {svc.isStartingFrom !== false && (
+                                <span className="text-[11px] text-[#A1A8B8] font-normal mr-1">Starting from</span>
+                              )}
+                              ₹{svc.startingPriceInr.toLocaleString('en-IN')}
                               {svc.priceSuffix ? ` ${svc.priceSuffix}` : ''}
                             </span>
                           </div>
@@ -452,13 +454,23 @@ export default function App() {
           <div className="max-w-7xl mx-auto px-6 space-y-12">
             <div className="grid lg:grid-cols-12 gap-10 items-center">
               <div className="lg:col-span-4">
-                <div className="rounded-2xl overflow-hidden border border-white/10 bg-[#0E1118] aspect-square max-w-sm">
-                  <img
-                    src="/src/assets/images/ram_portrait_editorial_1797144839241.jpg"
-                    alt="RAM — Independent Full-Stack Developer & Cybersecurity Specialist"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
-                  />
+                <div className="rounded-2xl overflow-hidden border border-white/10 bg-[#0E1118] max-w-sm">
+                  <div className="aspect-square overflow-hidden bg-[#131722]">
+                    <img
+                      src={siteContent.ceoImageUrl || '/src/assets/images/ram_portrait_editorial_1797144839241.jpg'}
+                      alt={`${siteContent.ceoName || siteContent.brandName} — ${siteContent.ceoRole || siteContent.roleTitle}`}
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="px-4 py-3 border-t border-white/10 bg-[#0B0E16]">
+                    <div className="font-display font-bold text-sm text-white">
+                      {siteContent.ceoName || siteContent.brandName}
+                    </div>
+                    <div className="text-[11px] font-mono text-[#A1A8B8] mt-0.5">
+                      {siteContent.ceoRole || 'Founder & CEO · Full-Stack Developer & Cybersecurity Specialist'}
+                    </div>
+                  </div>
                 </div>
               </div>
 

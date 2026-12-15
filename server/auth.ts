@@ -6,7 +6,13 @@ const EPHEMERAL_SESSION_SECRET = crypto.randomBytes(32).toString('hex');
 export const ADMIN_SESSION_COOKIE = 'ram_admin_session';
 
 function getSessionSecret(): string {
-  return process.env.SESSION_SECRET?.trim() || EPHEMERAL_SESSION_SECRET;
+  const explicit = process.env.SESSION_SECRET?.trim();
+  if (explicit) return explicit;
+  const envPass = process.env.ADMIN_PASSCODE?.trim();
+  if (envPass) {
+    return crypto.createHmac('sha256', 'ram-portfolio-session-key-v1').update(envPass).digest('hex');
+  }
+  return EPHEMERAL_SESSION_SECRET;
 }
 
 export function isEnvPasscodeConfigured(): boolean {
