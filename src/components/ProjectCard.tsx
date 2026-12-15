@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, AlertCircle, MonitorPlay } from 'lucide-react';
+import { AlertCircle, MonitorPlay } from 'lucide-react';
 import type { ProjectItem } from '../types/portfolio.ts';
 
 interface Props {
@@ -73,7 +73,7 @@ export const ProjectCard: React.FC<Props> = ({ project, onExploreDemo }) => {
                 {project.portals ? `${project.portals.length} Role Portals` : 'Multi-Page Web App'}
               </span>
               <span style={{ color: project.theme.isDark ? '#A1A8B8' : '#475569' }}>
-                /{project.repoName}
+                {project.location || 'Web Platform'}
               </span>
             </div>
           </div>
@@ -123,18 +123,6 @@ export const ProjectCard: React.FC<Props> = ({ project, onExploreDemo }) => {
               </>
             )}
           </button>
-
-          {project.githubUrl && (
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Open ${project.name} GitHub repository`}
-              className="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white transition-colors shrink-0"
-            >
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
-          )}
         </div>
       </div>
     </article>

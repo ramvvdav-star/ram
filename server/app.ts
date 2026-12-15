@@ -2,13 +2,25 @@ import express, { type NextFunction, type Request, type Response } from 'express
 import crypto from 'crypto';
 import {
   claimFirstRunAdminPasscode,
+  clearAdminSessionCookie,
+  extractAdminToken,
   isAdminConfigured,
   isEnvPasscodeConfigured,
+  isSetupAllowed,
   issueAdminToken,
   requireAdminAuth,
+  setAdminSessionCookie,
+  verifyAdminToken,
   verifyPasscode,
 } from './auth.ts';
-import { getStoreStorageInfo, readStore, writeStore } from './store.ts';
+import {
+  deleteEnquiryRecord,
+  getStoreStorageInfo,
+  insertEnquiryRecord,
+  readStore,
+  updateEnquiryStatusRecord,
+  writeStore,
+} from './store.ts';
 import { createDemoApiRouter } from './demoApiRouter.ts';
 import type {
   CalculatorOption,
@@ -67,6 +79,13 @@ function asyncHandler(fn: (req: Request, res: Response, next: NextFunction) => P
   };
 }
 
+function sanitizePublicProject(project: ProjectItem): ProjectItem {
+  return {
+    ...project,
+    githubUrl: '',
+  };
+}
+
 export function createApiApp() {
   const app = express();
   app.set('trust proxy', 1);
@@ -78,13 +97,19 @@ export function createApiApp() {
     next();
   });
 
-  // Public portfolio data (only visible projects, enabled services/calculator, public siteContent)
+  app.use('/api', (_req, res, next) => {
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+    res.setHeader('Pragma', 'no-cache');
+    next();
+  });
+
+  // Public portfolio data (only visible projects, enabled services/calculator, public siteContent, zero repo URLs)
   app.get(
     '/api/portfolio',
     asyncHandler(async (_req: Request, res: Response) => {
       const store = await readStore();
       res.json({
-        projects: store.projects.filter((p) => p.visible),
+        projects: store.projects.filter((p) => p.visible).map(sanitizePublicProject),
         services: store.services.filter((s) => s.enabled),
         calculatorOptions: store.calculatorOptions.filter((o) => o.enabled),
         siteContent: store.siteContent,
@@ -146,9 +171,7 @@ export function createApiApp() {
         createdAt: new Date().toISOString(),
       };
 
-      const store = await readStore();
-      store.enquiries.unshift(newEnquiry);
-      await writeStore(store);
+      await insertEnquiryRecord(newEnquiry);
 
       res.status(201).json({
         success: true,
@@ -158,27 +181,40 @@ export function createApiApp() {
     })
   );
 
-  // Admin auth status
+  // Admin auth status (also validates existing HttpOnly cookie session)
   app.get(
     '/api/admin/status',
-    asyncHandler(async (_req: Request, res: Response) => {
+    asyncHandler(async (req: Request, res: Response) => {
       const configured = await isAdminConfigured();
+      const setupAllowed = isSetupAllowed();
       const storage = getStoreStorageInfo();
+      const { token } = extractAdminToken(req);
+      const authenticated = Boolean(token && verifyAdminToken(token));
+
       res.json({
         configured,
-        needsSetup: !configured,
+        needsSetup: !configured && setupAllowed,
+        setupLocked: !configured && !setupAllowed,
+        authenticated,
         usingEnvPasscode: isEnvPasscodeConfigured(),
         storageMode: storage.mode,
+        isPersistentStorage: storage.isPersistent,
       });
     })
   );
 
-  // One-time first-run admin claim when ADMIN_PASSCODE env is unset
+  // One-time first-run admin claim ONLY when allowed (local persistent dev; disabled in production/Vercel)
   app.post(
     '/api/admin/setup',
     asyncHandler(async (req: Request, res: Response) => {
+      if (!isSetupAllowed()) {
+        res.status(403).json({
+          error: 'Public password setup is disabled in live deployments. Set ADMIN_PASSCODE in server environment variables.',
+        });
+        return;
+      }
       if (await isAdminConfigured()) {
-        res.status(409).json({ error: 'Admin passcode is already configured.' });
+        res.status(409).json({ error: 'Admin passcode is already configured and locked.' });
         return;
       }
       const passcode = clampString((req.body as Record<string, unknown>)?.passcode, 128);
@@ -192,6 +228,7 @@ export function createApiApp() {
         return;
       }
       const token = issueAdminToken();
+      setAdminSessionCookie(req, res, token);
       res.status(201).json({ token });
     })
   );
@@ -206,7 +243,7 @@ export function createApiApp() {
         return;
       }
       if (!(await isAdminConfigured())) {
-        res.status(400).json({ error: 'Admin passcode not set up yet.' });
+        res.status(403).json({ error: 'Admin passcode is not configured on the server.' });
         return;
       }
       const passcode = clampString((req.body as Record<string, unknown>)?.passcode, 128);
@@ -215,9 +252,15 @@ export function createApiApp() {
         return;
       }
       const token = issueAdminToken();
+      setAdminSessionCookie(req, res, token);
       res.json({ token });
     })
   );
+
+  app.post('/api/admin/logout', (req: Request, res: Response) => {
+    clearAdminSessionCookie(req, res);
+    res.json({ success: true });
+  });
 
   // Protected Admin Dashboard Data
   app.get(
@@ -227,12 +270,13 @@ export function createApiApp() {
       const store = await readStore();
       const storage = getStoreStorageInfo();
       res.json({
-        projects: store.projects,
+        projects: store.projects.map(sanitizePublicProject),
         services: store.services,
         calculatorOptions: store.calculatorOptions,
         siteContent: store.siteContent,
         enquiries: store.enquiries,
         storageMode: storage.mode,
+        isPersistentStorage: storage.isPersistent,
       });
     })
   );
@@ -249,7 +293,7 @@ export function createApiApp() {
         res.status(400).json({ error: 'Project name and slug are required.' });
         return;
       }
-      if (!isSafeUrl(raw.githubUrl) || !isSafeUrl(raw.demoUrl) || !isSafeUrl(raw.thumbnailUrl)) {
+      if (!isSafeUrl(raw.demoUrl) || !isSafeUrl(raw.thumbnailUrl)) {
         res.status(400).json({ error: 'URLs must use http, https, or valid relative asset paths.' });
         return;
       }
@@ -259,10 +303,10 @@ export function createApiApp() {
         slug,
         name,
         repoName: clampString(raw.repoName || slug, 100),
-        githubUrl: clampString(raw.githubUrl || '', 300),
+        githubUrl: '',
         demoUrl: clampString(raw.demoUrl || '', 300) || undefined,
         category: raw.category || 'Custom Web Applications',
-        status: raw.status || 'Interactive Demo Ready',
+        status: raw.status || 'Live Demo Ready',
         featured: Boolean(raw.featured),
         visible: raw.visible !== false,
         shortDescription: clampString(raw.shortDescription, 300),
@@ -309,7 +353,7 @@ export function createApiApp() {
     asyncHandler(async (req: Request, res: Response) => {
       const { id } = req.params;
       const raw = req.body as Partial<ProjectItem>;
-      if (!isSafeUrl(raw.githubUrl) || !isSafeUrl(raw.demoUrl) || !isSafeUrl(raw.thumbnailUrl)) {
+      if (!isSafeUrl(raw.demoUrl) || !isSafeUrl(raw.thumbnailUrl)) {
         res.status(400).json({ error: 'URLs must use http, https, or valid relative asset paths.' });
         return;
       }
@@ -324,12 +368,12 @@ export function createApiApp() {
         ...current,
         ...raw,
         id: current.id,
+        githubUrl: '',
         name: raw.name !== undefined ? clampString(raw.name, 140) : current.name,
         shortDescription:
           raw.shortDescription !== undefined ? clampString(raw.shortDescription, 300) : current.shortDescription,
         fullDescription:
           raw.fullDescription !== undefined ? clampString(raw.fullDescription, 1500) : current.fullDescription,
-        githubUrl: raw.githubUrl !== undefined ? clampString(raw.githubUrl, 300) : current.githubUrl,
         demoUrl: raw.demoUrl !== undefined ? clampString(raw.demoUrl, 300) || undefined : current.demoUrl,
         thumbnailUrl: raw.thumbnailUrl !== undefined ? clampString(raw.thumbnailUrl, 300) || undefined : current.thumbnailUrl,
       };
@@ -455,14 +499,11 @@ export function createApiApp() {
         res.status(400).json({ error: 'Invalid status.' });
         return;
       }
-      const store = await readStore();
-      const enq = store.enquiries.find((e) => e.id === id);
+      const enq = await updateEnquiryStatusRecord(id, status);
       if (!enq) {
         res.status(404).json({ error: 'Enquiry not found.' });
         return;
       }
-      enq.status = status;
-      await writeStore(store);
       res.json({ enquiry: enq });
     })
   );
@@ -472,9 +513,7 @@ export function createApiApp() {
     requireAdminAuth,
     asyncHandler(async (req: Request, res: Response) => {
       const { id } = req.params;
-      const store = await readStore();
-      store.enquiries = store.enquiries.filter((e) => e.id !== id);
-      await writeStore(store);
+      await deleteEnquiryRecord(id);
       res.json({ success: true });
     })
   );

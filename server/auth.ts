@@ -1,8 +1,9 @@
 import crypto from 'crypto';
 import type { NextFunction, Request, Response } from 'express';
-import { readStore, writeStore } from './store.ts';
+import { getStoreStorageInfo, readStore, writeStore } from './store.ts';
 
 const EPHEMERAL_SESSION_SECRET = crypto.randomBytes(32).toString('hex');
+export const ADMIN_SESSION_COOKIE = 'ram_admin_session';
 
 function getSessionSecret(): string {
   return process.env.SESSION_SECRET?.trim() || EPHEMERAL_SESSION_SECRET;
@@ -10,6 +11,16 @@ function getSessionSecret(): string {
 
 export function isEnvPasscodeConfigured(): boolean {
   return Boolean(process.env.ADMIN_PASSCODE && process.env.ADMIN_PASSCODE.trim().length > 0);
+}
+
+export function isSetupAllowed(): boolean {
+  // Never allow anonymous visitors to claim/create an admin password on Vercel deployments.
+  // Require ADMIN_PASSCODE in Vercel Environment Variables on live deployments.
+  if (isEnvPasscodeConfigured()) return false;
+  if (Boolean(process.env.VERCEL)) {
+    return false;
+  }
+  return getStoreStorageInfo().isPersistent;
 }
 
 export async function isAdminConfigured(): Promise<boolean> {
@@ -45,7 +56,7 @@ export async function verifyPasscode(candidate: string): Promise<boolean> {
 }
 
 export async function claimFirstRunAdminPasscode(passcode: string): Promise<boolean> {
-  if (await isAdminConfigured()) {
+  if (!isSetupAllowed() || (await isAdminConfigured())) {
     return false;
   }
   const store = await readStore();
@@ -98,13 +109,89 @@ export function verifyAdminToken(token: string): boolean {
   }
 }
 
-export function requireAdminAuth(req: Request, res: Response, next: NextFunction): void {
+function parseCookies(cookieHeader: string | undefined): Record<string, string> {
+  const out: Record<string, string> = {};
+  if (!cookieHeader) return out;
+  for (const part of cookieHeader.split(';')) {
+    const idx = part.indexOf('=');
+    if (idx <= 0) continue;
+    const key = part.slice(0, idx).trim();
+    const val = part.slice(idx + 1).trim();
+    if (key) {
+      try {
+        out[key] = decodeURIComponent(val);
+      } catch {
+        out[key] = val;
+      }
+    }
+  }
+  return out;
+}
+
+function isHttpsRequest(req: Request): boolean {
+  if (req.secure) return true;
+  const proto = req.headers['x-forwarded-proto'];
+  if (typeof proto === 'string' && proto.split(',')[0].trim() === 'https') {
+    return true;
+  }
+  return Boolean(process.env.VERCEL);
+}
+
+export function setAdminSessionCookie(req: Request, res: Response, token: string): void {
+  const encoded = encodeURIComponent(token);
+  const https = isHttpsRequest(req);
+  const attrs = https
+    ? 'Path=/; Max-Age=28800; HttpOnly; Secure; SameSite=None; Partitioned'
+    : 'Path=/; Max-Age=28800; HttpOnly; SameSite=Lax';
+  res.setHeader('Set-Cookie', `${ADMIN_SESSION_COOKIE}=${encoded}; ${attrs}`);
+}
+
+export function clearAdminSessionCookie(req: Request, res: Response): void {
+  const https = isHttpsRequest(req);
+  const attrs = https
+    ? 'Path=/; Max-Age=0; HttpOnly; Secure; SameSite=None; Partitioned'
+    : 'Path=/; Max-Age=0; HttpOnly; SameSite=Lax';
+  res.setHeader('Set-Cookie', `${ADMIN_SESSION_COOKIE}=; ${attrs}`);
+}
+
+function passesCookieCsrfCheck(req: Request): boolean {
+  const method = req.method.toUpperCase();
+  if (method === 'GET' || method === 'HEAD' || method === 'OPTIONS') return true;
+  if (req.headers['x-requested-with'] === 'XMLHttpRequest') return true;
+  const origin = req.headers.origin;
+  const host = (req.headers['x-forwarded-host'] || req.headers.host || '').toString().split(',')[0].trim();
+  if (origin && host) {
+    try {
+      return new URL(origin).host === host;
+    } catch {
+      return false;
+    }
+  }
+  return false;
+}
+
+export function extractAdminToken(req: Request): { token: string | null; viaCookie: boolean } {
   const authHeader = req.headers.authorization;
-  if (!authHeader || !authHeader.startsWith('Bearer ')) {
+  if (authHeader && authHeader.startsWith('Bearer ')) {
+    const bearer = authHeader.slice('Bearer '.length).trim();
+    if (bearer) return { token: bearer, viaCookie: false };
+  }
+  const cookies = parseCookies(req.headers.cookie);
+  const cookieToken = cookies[ADMIN_SESSION_COOKIE];
+  if (cookieToken) return { token: cookieToken, viaCookie: true };
+  return { token: null, viaCookie: false };
+}
+
+export function requireAdminAuth(req: Request, res: Response, next: NextFunction): void {
+  const { token, viaCookie } = extractAdminToken(req);
+  if (!token) {
     res.status(401).json({ error: 'Authentication required.' });
     return;
   }
-  const token = authHeader.slice('Bearer '.length).trim();
+  if (viaCookie && !passesCookieCsrfCheck(req)) {
+    res.status(403).json({ error: 'Cross-origin mutation rejected.' });
+    return;
+  }
   if (!verifyAdminToken(token)) {
     res.status(401).json({ error: 'Invalid or expired admin session.' });
     return;

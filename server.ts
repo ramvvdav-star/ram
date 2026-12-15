@@ -3,6 +3,7 @@ import express, { type Request, type Response } from 'express';
 import fs from 'fs';
 import path from 'path';
 import { createApiApp } from './server/app.ts';
+import { ensureDemoBuilt, isDemoBuilt, isValidDemoSlug, warmAllDemosInBackground } from './server/demoBuilder.ts';
 
 const PORT = 3000;
 
@@ -10,12 +11,9 @@ async function startServer() {
   const app = createApiApp();
 
   const isProd = process.env.NODE_ENV === 'production';
-  const candidateRoots = [
-    '/tmp/demos-dist',
-    path.resolve(process.cwd(), 'demos-dist'),
-    path.resolve(process.cwd(), 'dist', 'demos'),
-  ];
-  const demosRoot = candidateRoots.find((dir) => fs.existsSync(dir)) || '/tmp/demos-dist';
+  const distDemosDir = path.resolve(process.cwd(), 'dist', 'demos');
+  const demosRoot = fs.existsSync(distDemosDir) ? distDemosDir : '/tmp/demos-dist';
+  fs.mkdirSync(demosRoot, { recursive: true });
 
   // Safe same-origin iframe embedding policy strictly for /demos/*
   app.use('/demos', (_req: Request, res: Response, next) => {
@@ -32,15 +30,22 @@ async function startServer() {
     return next();
   });
 
-  // Serve built assets & SPA routes for each real GitHub repository demo
-  app.use('/demos/:slug', (req: Request, res: Response, next) => {
+  // Serve built assets & SPA routes for each real demo (auto-building on demand if /tmp was cleared)
+  app.use('/demos/:slug', async (req: Request, res: Response, next) => {
     const slug = path.basename(req.params.slug || '');
     if (!slug) return next();
-    const demoDir = path.join(demosRoot, slug);
-    if (!fs.existsSync(demoDir)) {
-      return res.status(404).send(`Demo bundle for "${slug}" has not been built or repository is unavailable.`);
+
+    if (!isDemoBuilt(demosRoot, slug)) {
+      if (!isValidDemoSlug(slug)) {
+        return res.status(404).send(`Demo bundle for "${slug}" was not found.`);
+      }
+      const built = await ensureDemoBuilt(demosRoot, slug);
+      if (!built) {
+        return res.status(503).send(`Demo "${slug}" is still initializing. Please refresh in a few seconds.`);
+      }
     }
 
+    const demoDir = path.join(demosRoot, slug);
     const reqSubPath = req.path === '/' ? '/index.html' : req.path;
     const candidate = path.resolve(demoDir, '.' + reqSubPath);
     if (candidate.startsWith(demoDir + path.sep) && fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
@@ -97,6 +102,7 @@ async function startServer() {
 
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`Server listening on http://localhost:${PORT}`);
+    warmAllDemosInBackground(demosRoot);
   });
 }
 

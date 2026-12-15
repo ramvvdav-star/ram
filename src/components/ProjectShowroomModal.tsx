@@ -72,7 +72,7 @@ export const ProjectShowroomModal: React.FC<Props> = ({ project, onClose, onRequ
           <div className="min-w-0 hidden sm:block">
             <div className="text-sm font-bold text-white truncate">{project.name}</div>
             <div className="text-[11px] text-slate-400 truncate font-mono">
-              {project.repoName} · {project.framework}
+              {project.category} · {project.framework}
             </div>
           </div>
         </div>
@@ -80,7 +80,7 @@ export const ProjectShowroomModal: React.FC<Props> = ({ project, onClose, onRequ
         {/* Center Demo Mode Banner */}
         <div className="px-3 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-200 text-[11px] font-mono font-semibold tracking-wide flex items-center gap-1.5 whitespace-nowrap">
           <ShieldCheck className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-          {demoSrc ? 'LIVE GITHUB BUILD — ISOLATED DEMO MODE' : project.status.toUpperCase()}
+          {demoSrc ? 'LIVE APPLICATION — ISOLATED DEMO MODE' : project.status.toUpperCase()}
         </div>
 
         {/* Right Controls */}
@@ -164,7 +164,7 @@ export const ProjectShowroomModal: React.FC<Props> = ({ project, onClose, onRequ
                   <div className="absolute inset-0 z-10 bg-[#090B10] text-slate-200 flex flex-col items-center justify-center gap-3">
                     <Loader2 className="w-6 h-6 animate-spin text-[#6D5EF9]" />
                     <div className="text-xs font-mono text-slate-400">
-                      Booting built GitHub frontend ({project.repoName})...
+                      Loading live application ({project.name})...
                     </div>
                   </div>
                 )}
@@ -186,14 +186,7 @@ export const ProjectShowroomModal: React.FC<Props> = ({ project, onClose, onRequ
                   </div>
                   <p className="text-sm text-zinc-300 leading-relaxed">
                     {project.unavailableReason ||
-                      'This GitHub repository could not be built cleanly during inspection.'}
-                  </p>
-                  <div className="p-3 rounded-xl bg-black/30 border border-white/10 text-xs font-mono text-zinc-400 break-all">
-                    Source: {project.githubUrl}
-                  </div>
-                  <p className="text-xs text-zinc-400">
-                    Every demo in this showcase is built directly from its original GitHub source code—incomplete or
-                    inaccessible repositories are reported accurately rather than replaced with synthetic mockups.
+                      'Live demo deployment is currently unavailable for this project.'}
                   </p>
                 </div>
               </div>
@@ -224,7 +217,7 @@ export const ProjectShowroomModal: React.FC<Props> = ({ project, onClose, onRequ
             <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 space-y-1">
               <div className="text-xs font-semibold text-emerald-300">Sandbox Isolation Active</div>
               <p className="text-[11px] text-emerald-100/80 leading-relaxed">
-                This is the compiled original GitHub frontend running inside an isolated Demo Mode runtime. External
+                This is the full interactive application frontend running inside an isolated Demo Mode runtime. External
                 database writes, payment gateways, and outbound emails/SMS are blocked cleanly.
               </p>
             </div>
@@ -278,16 +271,6 @@ export const ProjectShowroomModal: React.FC<Props> = ({ project, onClose, onRequ
                   className="w-full py-2.5 px-4 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/30 text-xs font-semibold text-emerald-200 inline-flex items-center justify-center gap-2"
                 >
                   Open Live Demo in New Tab <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              )}
-              {project.githubUrl && (
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-2.5 px-4 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-semibold text-white inline-flex items-center justify-center gap-2"
-                >
-                  Inspect GitHub Repository <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               )}
               <button

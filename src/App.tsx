@@ -54,7 +54,7 @@ export default function App() {
 
   const fetchPortfolio = useCallback(async () => {
     try {
-      const res = await fetch('/api/portfolio');
+      const res = await fetch('/api/portfolio', { cache: 'no-store' });
       if (!res.ok) return;
       const data = (await res.json()) as PortfolioDataState;
       if (Array.isArray(data.projects) && data.siteContent) {
@@ -133,8 +133,7 @@ export default function App() {
         p.name.toLowerCase().includes(q) ||
         p.shortDescription.toLowerCase().includes(q) ||
         p.category.toLowerCase().includes(q) ||
-        p.techStack.some((t) => t.toLowerCase().includes(q)) ||
-        p.repoName.toLowerCase().includes(q)
+        p.techStack.some((t) => t.toLowerCase().includes(q))
       );
     });
   }, [portfolio.projects, activeCategory, searchQuery]);
@@ -252,11 +251,11 @@ export default function App() {
               {[
                 {
                   val: `${portfolio.projects.filter((p) => p.demoEngine !== 'unavailable' && Boolean(p.demoUrl)).length}`,
-                  label: 'Built GitHub Live Demos',
+                  label: 'Live Interactive Demos',
                 },
                 {
                   val: `${portfolio.projects.length}`,
-                  label: 'GitHub Repositories Audited',
+                  label: 'Complete Software Systems',
                 },
                 {
                   val: '10',
@@ -291,7 +290,7 @@ export default function App() {
                 onClick={() => scrollToSection('projects')}
                 className="text-xs font-semibold text-[#8C82FF] hover:text-white inline-flex items-center gap-1.5 transition-colors"
               >
-                Browse All {portfolio.projects.length} Repositories <ArrowRight className="w-3.5 h-3.5" />
+                Browse All {portfolio.projects.length} Live Projects <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
 
@@ -308,13 +307,13 @@ export default function App() {
           <div className="max-w-7xl mx-auto px-6">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
               <div className="max-w-2xl">
-                <p className="text-xs font-mono text-[#8C82FF] tracking-wide mb-2">02. Complete Repository Inventory</p>
+                <p className="text-xs font-mono text-[#8C82FF] tracking-wide mb-2">02. Live Project Showroom</p>
                 <h2 className="text-3xl sm:text-4xl font-display font-bold text-white tracking-tight text-balance">
                   Interactive Software Gallery
                 </h2>
                 <p className="text-sm sm:text-base text-[#A1A8B8] mt-3 leading-relaxed">
-                  Launch the compiled original GitHub frontend of any built repository inside an isolated demo sandbox, or
-                  open it directly in a new tab.
+                  Launch the complete interactive frontend of any project inside an isolated live demo sandbox, or open
+                  it directly in a new tab.
                 </p>
               </div>
 
@@ -325,7 +324,7 @@ export default function App() {
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search projects, stack, or repo..."
+                  placeholder="Search projects, industry, or stack..."
                   className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#0E1118] border border-white/10 text-sm text-white placeholder:text-slate-500"
                 />
               </div>

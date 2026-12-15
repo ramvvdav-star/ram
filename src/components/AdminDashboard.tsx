@@ -47,14 +47,17 @@ const CATEGORIES: ProjectCategory[] = [
 ];
 
 export const AdminDashboard: React.FC<Props> = ({ onBackToPortfolio, onPortfolioMutated }) => {
-  // Bearer token held strictly in React state memory (never localStorage)
+  // Bearer token held strictly in React state memory alongside server HttpOnly session cookie
   const [token, setToken] = useState<string | null>(null);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [authStatus, setAuthStatus] = useState<{
     loading: boolean;
     needsSetup: boolean;
+    setupLocked: boolean;
     usingEnvPasscode: boolean;
-    storageMode?: 'kv' | 'ephemeral-tmp' | 'local-file';
-  }>({ loading: true, needsSetup: false, usingEnvPasscode: false });
+    storageMode?: 'postgres' | 'kv' | 'ephemeral-tmp' | 'local-file';
+    isPersistentStorage?: boolean;
+  }>({ loading: true, needsSetup: false, setupLocked: false, usingEnvPasscode: false });
 
   const [passcodeInput, setPasscodeInput] = useState('');
   const [confirmPasscodeInput, setConfirmPasscodeInput] = useState('');
@@ -66,7 +69,7 @@ export const AdminDashboard: React.FC<Props> = ({ onBackToPortfolio, onPortfolio
   const [calculatorOptions, setCalculatorOptions] = useState<CalculatorOption[]>([]);
   const [siteContent, setSiteContent] = useState<SiteContent | null>(null);
   const [enquiries, setEnquiries] = useState<EnquiryItem[]>([]);
-  const [saveToast, setSaveToast] = useState<string | null>(null);
+  const [saveToast, setSaveToast] = useState<{ text: string; isError?: boolean } | null>(null);
 
   // Project modal/editor state
   const [editingProject, setEditingProject] = useState<Partial<ProjectItem> | null>(null);
@@ -77,28 +80,22 @@ export const AdminDashboard: React.FC<Props> = ({ onBackToPortfolio, onPortfolio
   const [newSvcGroup, setNewSvcGroup] = useState<ServiceGroup>('Website Development');
   const [newSvcPrice, setNewSvcPrice] = useState('10000');
 
-  useEffect(() => {
-    fetch('/api/admin/status')
-      .then((r) => r.json())
-      .then((data: { needsSetup?: boolean; usingEnvPasscode?: boolean; storageMode?: 'kv' | 'ephemeral-tmp' | 'local-file' }) => {
-        setAuthStatus({
-          loading: false,
-          needsSetup: Boolean(data.needsSetup),
-          usingEnvPasscode: Boolean(data.usingEnvPasscode),
-          storageMode: data.storageMode,
-        });
-      })
-      .catch(() => {
-        setAuthStatus({ loading: false, needsSetup: false, usingEnvPasscode: false });
-      });
-  }, []);
+  const getAuthHeaders = (authToken: string | null, withJson = false): Record<string, string> => {
+    const headers: Record<string, string> = { 'X-Requested-With': 'XMLHttpRequest' };
+    if (withJson) headers['Content-Type'] = 'application/json';
+    if (authToken) headers.Authorization = `Bearer ${authToken}`;
+    return headers;
+  };
 
-  const loadDashboard = async (authToken: string) => {
+  const loadDashboard = async (authToken: string | null) => {
     const res = await fetch('/api/admin/dashboard', {
-      headers: { Authorization: `Bearer ${authToken}` },
+      credentials: 'include',
+      cache: 'no-store',
+      headers: getAuthHeaders(authToken),
     });
     if (!res.ok) {
       setToken(null);
+      setIsAuthenticated(false);
       return;
     }
     const data = (await res.json()) as {
@@ -107,17 +104,53 @@ export const AdminDashboard: React.FC<Props> = ({ onBackToPortfolio, onPortfolio
       calculatorOptions: CalculatorOption[];
       siteContent: SiteContent;
       enquiries: EnquiryItem[];
-      storageMode?: 'kv' | 'ephemeral-tmp' | 'local-file';
+      storageMode?: 'postgres' | 'kv' | 'ephemeral-tmp' | 'local-file';
+      isPersistentStorage?: boolean;
     };
+    setIsAuthenticated(true);
     setProjects(data.projects);
     setServices(data.services);
     setCalculatorOptions(data.calculatorOptions);
     setSiteContent(data.siteContent);
     setEnquiries(data.enquiries);
     if (data.storageMode) {
-      setAuthStatus((prev) => ({ ...prev, storageMode: data.storageMode }));
+      setAuthStatus((prev) => ({
+        ...prev,
+        storageMode: data.storageMode,
+        isPersistentStorage: data.isPersistentStorage,
+      }));
     }
   };
+
+  useEffect(() => {
+    fetch('/api/admin/status', { credentials: 'include', cache: 'no-store' })
+      .then((r) => r.json())
+      .then(
+        async (data: {
+          needsSetup?: boolean;
+          setupLocked?: boolean;
+          authenticated?: boolean;
+          usingEnvPasscode?: boolean;
+          storageMode?: 'postgres' | 'kv' | 'ephemeral-tmp' | 'local-file';
+          isPersistentStorage?: boolean;
+        }) => {
+          setAuthStatus({
+            loading: false,
+            needsSetup: Boolean(data.needsSetup),
+            setupLocked: Boolean(data.setupLocked),
+            usingEnvPasscode: Boolean(data.usingEnvPasscode),
+            storageMode: data.storageMode,
+            isPersistentStorage: data.isPersistentStorage,
+          });
+          if (data.authenticated) {
+            await loadDashboard(null);
+          }
+        }
+      )
+      .catch(() => {
+        setAuthStatus({ loading: false, needsSetup: false, setupLocked: false, usingEnvPasscode: false });
+      });
+  }, []);
 
   const handleAuthSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -133,7 +166,8 @@ export const AdminDashboard: React.FC<Props> = ({ onBackToPortfolio, onPortfolio
       }
       const res = await fetch('/api/admin/setup', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
         body: JSON.stringify({ passcode: passcodeInput }),
       });
       const data = (await res.json()) as { token?: string; error?: string };
@@ -151,7 +185,8 @@ export const AdminDashboard: React.FC<Props> = ({ onBackToPortfolio, onPortfolio
 
     const res = await fetch('/api/admin/login', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
       body: JSON.stringify({ passcode: passcodeInput }),
     });
     const data = (await res.json()) as { token?: string; error?: string };
@@ -164,16 +199,27 @@ export const AdminDashboard: React.FC<Props> = ({ onBackToPortfolio, onPortfolio
     await loadDashboard(data.token);
   };
 
-  const showToast = (msg: string) => {
-    setSaveToast(msg);
-    window.setTimeout(() => setSaveToast(null), 3500);
+  const handleLogout = async () => {
+    await fetch('/api/admin/logout', {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'X-Requested-With': 'XMLHttpRequest' },
+    }).catch(() => {});
+    setToken(null);
+    setIsAuthenticated(false);
+  };
+
+  const showToast = (text: string, isError = false) => {
+    setSaveToast({ text, isError });
+    window.setTimeout(() => setSaveToast(null), 4000);
   };
 
   const handleSaveProject = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!token || !editingProject) return;
+    if (!isAuthenticated || !editingProject) return;
     const payload: Partial<ProjectItem> = {
       ...editingProject,
+      githubUrl: '',
       techStack: techInput
         .split(',')
         .map((t) => t.trim())
@@ -185,63 +231,73 @@ export const AdminDashboard: React.FC<Props> = ({ onBackToPortfolio, onPortfolio
 
     const res = await fetch(url, {
       method,
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}`,
-      },
+      credentials: 'include',
+      headers: getAuthHeaders(token, true),
       body: JSON.stringify(payload),
     });
     if (res.ok) {
       await loadDashboard(token);
       onPortfolioMutated();
       setEditingProject(null);
-      showToast('Project saved successfully.');
+      showToast('Project saved to database.');
+    } else {
+      const err = (await res.json().catch(() => ({}))) as { error?: string };
+      showToast(err.error || 'Failed to save project.', true);
     }
   };
 
   const handleDeleteProject = async (id: string) => {
-    if (!token) return;
+    if (!isAuthenticated) return;
     const res = await fetch(`/api/admin/projects/${id}`, {
       method: 'DELETE',
-      headers: { Authorization: `Bearer ${token}` },
+      credentials: 'include',
+      headers: getAuthHeaders(token),
     });
     if (res.ok) {
       await loadDashboard(token);
       onPortfolioMutated();
       showToast('Project deleted.');
+    } else {
+      showToast('Failed to delete project.', true);
     }
   };
 
   const handleToggleProjectFlag = async (proj: ProjectItem, field: 'featured' | 'visible') => {
-    if (!token) return;
+    if (!isAuthenticated) return;
     const res = await fetch(`/api/admin/projects/${proj.id}`, {
       method: 'PUT',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}`,
-      },
+      credentials: 'include',
+      headers: getAuthHeaders(token, true),
       body: JSON.stringify({ [field]: !proj[field] }),
     });
     if (res.ok) {
       await loadDashboard(token);
       onPortfolioMutated();
+    } else {
+      showToast('Failed to update project status.', true);
     }
   };
 
   const handleSaveServicesAndCalc = async () => {
-    if (!token) return;
-    await fetch('/api/admin/services', {
+    if (!isAuthenticated) return;
+    const svcRes = await fetch('/api/admin/services', {
       method: 'PUT',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      credentials: 'include',
+      headers: getAuthHeaders(token, true),
       body: JSON.stringify({ services }),
     });
-    await fetch('/api/admin/calculator', {
+    const calcRes = await fetch('/api/admin/calculator', {
       method: 'PUT',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      credentials: 'include',
+      headers: getAuthHeaders(token, true),
       body: JSON.stringify({ calculatorOptions }),
     });
-    onPortfolioMutated();
-    showToast('INR Pricing & Calculator rules updated.');
+    if (svcRes.ok && calcRes.ok) {
+      onPortfolioMutated();
+      showToast('INR Pricing & Calculator rules saved.');
+    } else {
+      showToast('Failed to save pricing changes.', true);
+    }
   };
 
   const handleAddService = (e: React.FormEvent) => {
@@ -263,42 +319,51 @@ export const AdminDashboard: React.FC<Props> = ({ onBackToPortfolio, onPortfolio
 
   const handleSaveContent = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!token || !siteContent) return;
+    if (!isAuthenticated || !siteContent) return;
     const res = await fetch('/api/admin/content', {
       method: 'PUT',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      credentials: 'include',
+      headers: getAuthHeaders(token, true),
       body: JSON.stringify({ siteContent }),
     });
     if (res.ok) {
       onPortfolioMutated();
-      showToast('Site copy and technologies updated.');
+      showToast('Site copy and technologies saved.');
+    } else {
+      showToast('Failed to save site content.', true);
     }
   };
 
   const handleUpdateEnquiryStatus = async (id: string, status: EnquiryStatus) => {
-    if (!token) return;
+    if (!isAuthenticated) return;
     const res = await fetch(`/api/admin/enquiries/${id}`, {
       method: 'PATCH',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      credentials: 'include',
+      headers: getAuthHeaders(token, true),
       body: JSON.stringify({ status }),
     });
     if (res.ok) {
       await loadDashboard(token);
+    } else {
+      showToast('Failed to update enquiry status.', true);
     }
   };
 
   const handleDeleteEnquiry = async (id: string) => {
-    if (!token) return;
+    if (!isAuthenticated) return;
     const res = await fetch(`/api/admin/enquiries/${id}`, {
       method: 'DELETE',
-      headers: { Authorization: `Bearer ${token}` },
+      credentials: 'include',
+      headers: getAuthHeaders(token),
     });
     if (res.ok) {
       await loadDashboard(token);
+    } else {
+      showToast('Failed to delete enquiry.', true);
     }
   };
 
-  if (!token) {
+  if (!isAuthenticated) {
     return (
       <div className="min-h-screen bg-[#07080D] text-white flex flex-col items-center justify-center p-6">
         <div className="w-full max-w-md bg-[#0E1118] border border-white/10 rounded-2xl p-6 sm:p-8 space-y-6">
@@ -315,15 +380,27 @@ export const AdminDashboard: React.FC<Props> = ({ onBackToPortfolio, onPortfolio
 
           {authStatus.loading ? (
             <p className="text-sm text-[#A1A8B8]">Checking admin authentication status...</p>
+          ) : authStatus.setupLocked ? (
+            <div className="space-y-3">
+              <h1 className="font-display font-bold text-xl">Admin Setup Locked</h1>
+              <p className="text-xs text-[#A1A8B8] leading-relaxed">
+                Public password creation is disabled on live deployments so no visitor can claim or reset admin access.
+              </p>
+              <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 leading-relaxed">
+                Add <code className="font-mono font-semibold">ADMIN_PASSCODE</code> (and optionally{' '}
+                <code className="font-mono font-semibold">DATABASE_URL</code> for permanent database storage) in your
+                Vercel Project Settings &rarr; Environment Variables, then redeploy.
+              </div>
+            </div>
           ) : (
             <form onSubmit={handleAuthSubmit} className="space-y-4">
               <div>
                 <h1 className="font-display font-bold text-xl">
-                  {authStatus.needsSetup ? 'Claim Admin Passcode (First-Run Setup)' : 'Administrator Sign In'}
+                  {authStatus.needsSetup ? 'Claim Admin Passcode (Local Setup)' : 'Administrator Sign In'}
                 </h1>
                 <p className="text-xs text-[#A1A8B8] mt-1.5 leading-relaxed">
                   {authStatus.needsSetup
-                    ? 'No ADMIN_PASSCODE secret is set yet. Create a strong administrator passcode (8+ chars) to secure your dashboard.'
+                    ? 'Create a one-time local administrator passcode (8+ chars). Once saved, setup locks permanently.'
                     : 'Enter your administrator passcode to manage projects, INR pricing, content, and enquiries.'}
                 </p>
               </div>
@@ -390,24 +467,30 @@ export const AdminDashboard: React.FC<Props> = ({ onBackToPortfolio, onPortfolio
           <div>
             <h1 className="font-display font-bold text-base">RAM Portfolio Administration</h1>
             <div className="text-[11px] text-[#A1A8B8]">
-              {authStatus.storageMode === 'kv'
-                ? 'Authenticated Session · Persistent Cloud KV Store'
-                : authStatus.storageMode === 'ephemeral-tmp'
-                  ? 'Authenticated Session · Temporary Serverless Storage (Connect Vercel KV for permanent saves)'
-                  : 'Authenticated Session · Server-Persisted Store'}
+              {authStatus.storageMode === 'postgres'
+                ? 'Authenticated Session · Persistent PostgreSQL Database'
+                : authStatus.storageMode === 'kv'
+                  ? 'Authenticated Session · Persistent Cloud KV Database'
+                  : authStatus.storageMode === 'ephemeral-tmp'
+                    ? 'Authenticated Session · Temporary Serverless Storage (Connect DATABASE_URL for permanent saves)'
+                    : 'Authenticated Session · Local Server Database'}
             </div>
           </div>
         </div>
 
         <div className="flex items-center gap-3">
           {saveToast && (
-            <span className="text-xs font-semibold text-emerald-300 bg-emerald-500/15 px-3 py-1.5 rounded-lg">
-              {saveToast}
+            <span
+              className={`text-xs font-semibold px-3 py-1.5 rounded-lg ${
+                saveToast.isError ? 'text-rose-200 bg-rose-500/20' : 'text-emerald-300 bg-emerald-500/15'
+              }`}
+            >
+              {saveToast.text}
             </span>
           )}
           <button
             type="button"
-            onClick={() => setToken(null)}
+            onClick={handleLogout}
             className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-semibold inline-flex items-center gap-1.5 text-slate-300"
           >
             <LogOut className="w-3.5 h-3.5" /> Lock Session
@@ -416,6 +499,13 @@ export const AdminDashboard: React.FC<Props> = ({ onBackToPortfolio, onPortfolio
       </header>
 
       <div className="max-w-7xl mx-auto px-6 py-8 space-y-6">
+        {authStatus.storageMode === 'ephemeral-tmp' && (
+          <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 leading-relaxed">
+            <strong>Database Not Connected:</strong> Connect a PostgreSQL database (Neon / Supabase / Vercel Postgres
+            setting <code className="font-mono">DATABASE_URL</code>) or Upstash Redis (<code className="font-mono">KV_REST_API_URL</code>)
+            in Vercel Storage so projects, pricing, and client enquiries persist permanently across serverless cold starts.
+          </div>
+        )}
         {/* Tabs */}
         <div className="flex flex-wrap gap-2 border-b border-white/10 pb-4">
           {(
@@ -447,7 +537,7 @@ export const AdminDashboard: React.FC<Props> = ({ onBackToPortfolio, onPortfolio
           <div className="space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="text-xs text-[#A1A8B8]">
-                Manage visibility, featured placement, GitHub links, thumbnails, and deployment URLs.
+                Manage visibility, featured placement, thumbnails, and live demo deployment URLs.
               </p>
               <button
                 type="button"
@@ -456,11 +546,11 @@ export const AdminDashboard: React.FC<Props> = ({ onBackToPortfolio, onPortfolio
                     name: '',
                     slug: '',
                     repoName: '',
-                    githubUrl: 'https://github.com/ramvvdav-star/',
+                    githubUrl: '',
                     demoUrl: '',
                     thumbnailUrl: '',
                     category: 'Custom Web Applications',
-                    status: 'Interactive Demo Ready',
+                    status: 'Live Demo Ready',
                     featured: false,
                     visible: true,
                     shortDescription: '',
@@ -536,16 +626,15 @@ export const AdminDashboard: React.FC<Props> = ({ onBackToPortfolio, onPortfolio
                       <option value="Live Demo Ready">Live Demo Ready</option>
                       <option value="Interactive Demo Ready">Interactive Demo Ready</option>
                       <option value="In Development">In Development</option>
-                      <option value="Build Failed (Missing Gitignored Data)">Build Failed (Missing Gitignored Data)</option>
-                      <option value="Repository Unavailable (404)">Repository Unavailable (404)</option>
                     </select>
                   </div>
                   <div>
-                    <label className="block mb-1 text-[#A1A8B8]">GitHub Repository URL</label>
+                    <label className="block mb-1 text-[#A1A8B8]">Project URL Slug</label>
                     <input
-                      type="url"
-                      value={editingProject.githubUrl || ''}
-                      onChange={(e) => setEditingProject({ ...editingProject, githubUrl: e.target.value })}
+                      type="text"
+                      value={editingProject.slug || ''}
+                      onChange={(e) => setEditingProject({ ...editingProject, slug: e.target.value })}
+                      placeholder="e.g. royal-school"
                       className="w-full px-3 py-2 rounded-lg bg-[#131722] border border-white/10 text-white"
                     />
                   </div>
@@ -618,7 +707,7 @@ export const AdminDashboard: React.FC<Props> = ({ onBackToPortfolio, onPortfolio
                       <tr key={p.id} className="hover:bg-white/[0.02]">
                         <td className="py-3 px-4 font-semibold text-white">
                           {p.name}
-                          <div className="text-[11px] font-mono text-[#A1A8B8] font-normal">/{p.repoName}</div>
+                          <div className="text-[11px] font-mono text-[#A1A8B8] font-normal">{p.slug}</div>
                         </td>
                         <td className="py-3 px-4 text-[#C5CBD8]">{p.category}</td>
                         <td className="py-3 px-4 text-[#A1A8B8]">{p.status}</td>

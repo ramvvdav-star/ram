@@ -16,6 +16,8 @@ const outArg = process.argv.find((a) => a.startsWith('--out='));
 const OUT_ROOT = outArg ? path.resolve(process.cwd(), outArg.slice('--out='.length).trim()) : '/tmp/demos-dist';
 const SHOULD_CLONE = process.argv.includes('--clone') || Boolean(process.env.VERCEL);
 const STRICT_MODE = process.argv.includes('--strict') || Boolean(process.env.VERCEL);
+const DEPS_ONLY = process.argv.includes('--deps-only');
+const SKIP_EXISTING = process.argv.includes('--skip-existing');
 
 fs.mkdirSync(GH_REPOS_DIR, { recursive: true });
 fs.mkdirSync(STAGE_DIR, { recursive: true });
@@ -621,17 +623,31 @@ export default defineConfig({
 }
 
 async function main() {
-  const targetRepos = Object.entries(REPO_SLUGS).filter(([, slug]) => !onlySlug || slug === onlySlug);
+  const VITE_BIN = await ensureSharedDependencies();
+  if (DEPS_ONLY) {
+    console.log('Shared demo dependencies ready.');
+    return;
+  }
+
+  let targetRepos = Object.entries(REPO_SLUGS).filter(([, slug]) => !onlySlug || slug === onlySlug);
+  let buildRjha = !onlySlug || onlySlug === 'rjha-website';
+
+  if (SKIP_EXISTING) {
+    targetRepos = targetRepos.filter(([, slug]) => !fs.existsSync(path.join(OUT_ROOT, slug, 'index.html')));
+    if (buildRjha && fs.existsSync(path.join(OUT_ROOT, 'rjha-website', 'index.html'))) {
+      buildRjha = false;
+    }
+  }
+
   const reposToClone = targetRepos.map(([repoName]) => repoName);
-  if (!onlySlug || onlySlug === 'rjha-website') {
+  if (buildRjha) {
     reposToClone.push('rjha.website');
   }
 
-  if (SHOULD_CLONE) {
+  if (SHOULD_CLONE && reposToClone.length > 0) {
     await cloneMissingRepos(reposToClone);
   }
 
-  const VITE_BIN = await ensureSharedDependencies();
   const results = [];
 
   for (const [repoName, slug] of targetRepos) {
@@ -674,7 +690,7 @@ async function main() {
     }
   }
 
-  if (!onlySlug || onlySlug === 'rjha-website') {
+  if (buildRjha) {
     results.push(buildRjhaWebsiteDemo(VITE_BIN));
   }
 
