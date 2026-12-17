@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   ArrowLeft,
+  ExternalLink,
   Eye,
   EyeOff,
   FolderGit2,
@@ -8,6 +9,8 @@ import {
   IndianRupee,
   Lock,
   LogOut,
+  MessageCircle,
+  Phone,
   Plus,
   RotateCcw,
   Save,
@@ -27,13 +30,24 @@ import type {
   ServiceItem,
   SiteContent,
 } from '../types/portfolio.ts';
+import {
+  buildTelHref,
+  buildWhatsAppUrl,
+  DEFAULT_CONTACT_PHONE,
+  DEFAULT_WHATSAPP_COUNTRY_CODE,
+  DEFAULT_WHATSAPP_MESSAGE,
+  DEFAULT_WHATSAPP_NUMBER,
+  isValidPhoneNumber,
+  normalizeCountryCode,
+  normalizeWhatsAppDigits,
+} from '../utils/contact.ts';
 
 interface Props {
   onBackToPortfolio: () => void;
   onPortfolioMutated: () => void;
 }
 
-type AdminTab = 'projects' | 'pricing' | 'content' | 'enquiries';
+type AdminTab = 'projects' | 'pricing' | 'contact' | 'content' | 'enquiries';
 
 const CATEGORIES: ProjectCategory[] = [
   'School Websites',
@@ -91,6 +105,14 @@ export const AdminDashboard: React.FC<Props> = ({ onBackToPortfolio, onPortfolio
   const [newCalcBilling, setNewCalcBilling] = useState<'onetime' | 'monthly'>('onetime');
   const [uploadingPortrait, setUploadingPortrait] = useState(false);
 
+  // Independent Contact & WhatsApp Settings draft state
+  const [contactPhoneInput, setContactPhoneInput] = useState(DEFAULT_CONTACT_PHONE);
+  const [whatsappNumberInput, setWhatsappNumberInput] = useState(DEFAULT_WHATSAPP_NUMBER);
+  const [whatsappCountryCodeInput, setWhatsappCountryCodeInput] = useState(DEFAULT_WHATSAPP_COUNTRY_CODE);
+  const [whatsappMessageInput, setWhatsappMessageInput] = useState(DEFAULT_WHATSAPP_MESSAGE);
+  const [contactSettingsError, setContactSettingsError] = useState<string | null>(null);
+  const [savingContactSettings, setSavingContactSettings] = useState(false);
+
   const DEFAULT_CEO_IMAGE = '/src/assets/images/ram_portrait_editorial_1797144839241.jpg';
 
   const getAuthHeaders = (authToken: string | null, withJson = false): Record<string, string> => {
@@ -125,6 +147,10 @@ export const AdminDashboard: React.FC<Props> = ({ onBackToPortfolio, onPortfolio
     setServices(data.services);
     setCalculatorOptions(data.calculatorOptions);
     setSiteContent(data.siteContent);
+    setContactPhoneInput(data.siteContent.contactPhoneNumber || DEFAULT_CONTACT_PHONE);
+    setWhatsappNumberInput(data.siteContent.whatsappNumber || DEFAULT_WHATSAPP_NUMBER);
+    setWhatsappCountryCodeInput(data.siteContent.whatsappCountryCode || DEFAULT_WHATSAPP_COUNTRY_CODE);
+    setWhatsappMessageInput(data.siteContent.whatsappDefaultMessage || DEFAULT_WHATSAPP_MESSAGE);
     setEnquiries(data.enquiries);
     if (data.storageMode) {
       setAuthStatus((prev) => ({
@@ -416,6 +442,60 @@ export const AdminDashboard: React.FC<Props> = ({ onBackToPortfolio, onPortfolio
     }
   };
 
+  const handleSaveContactSettings = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!isAuthenticated) return;
+    setContactSettingsError(null);
+
+    if (!isValidPhoneNumber(contactPhoneInput)) {
+      const msg = 'Primary Contact Number must contain 7 to 15 valid digits.';
+      setContactSettingsError(msg);
+      showToast(msg, true);
+      return;
+    }
+    if (!isValidPhoneNumber(whatsappNumberInput)) {
+      const msg = 'WhatsApp Number must contain 7 to 15 valid digits.';
+      setContactSettingsError(msg);
+      showToast(msg, true);
+      return;
+    }
+
+    setSavingContactSettings(true);
+    try {
+      const res = await fetch('/api/admin/contact-settings', {
+        method: 'PUT',
+        credentials: 'include',
+        headers: getAuthHeaders(token, true),
+        body: JSON.stringify({
+          contactPhoneNumber: contactPhoneInput,
+          whatsappNumber: whatsappNumberInput,
+          whatsappCountryCode: normalizeCountryCode(whatsappCountryCodeInput),
+          whatsappDefaultMessage: whatsappMessageInput,
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { siteContent?: SiteContent; error?: string };
+      if (!res.ok || !data.siteContent) {
+        const msg = data.error || 'Failed to save contact information settings.';
+        setContactSettingsError(msg);
+        showToast(msg, true);
+        return;
+      }
+      setSiteContent(data.siteContent);
+      setContactPhoneInput(data.siteContent.contactPhoneNumber || DEFAULT_CONTACT_PHONE);
+      setWhatsappNumberInput(data.siteContent.whatsappNumber || DEFAULT_WHATSAPP_NUMBER);
+      setWhatsappCountryCodeInput(data.siteContent.whatsappCountryCode || DEFAULT_WHATSAPP_COUNTRY_CODE);
+      setWhatsappMessageInput(data.siteContent.whatsappDefaultMessage || DEFAULT_WHATSAPP_MESSAGE);
+      onPortfolioMutated();
+      showToast('Contact & WhatsApp settings saved and live across website.');
+    } catch {
+      const msg = 'Network error saving contact settings.';
+      setContactSettingsError(msg);
+      showToast(msg, true);
+    } finally {
+      setSavingContactSettings(false);
+    }
+  };
+
   const handleUpdateEnquiryStatus = async (id: string, status: EnquiryStatus) => {
     if (!isAuthenticated) return;
     const res = await fetch(`/api/admin/enquiries/${id}`, {
@@ -594,6 +674,7 @@ export const AdminDashboard: React.FC<Props> = ({ onBackToPortfolio, onPortfolio
             [
               ['projects', `Projects (${projects.length})`, FolderGit2],
               ['pricing', 'INR Pricing & Calculator', IndianRupee],
+              ['contact', 'Contact & WhatsApp', Phone],
               ['content', 'CEO Picture & Content', UserCheck],
               ['enquiries', `Enquiries (${enquiries.length})`, Inbox],
             ] as const
@@ -1375,6 +1456,167 @@ export const AdminDashboard: React.FC<Props> = ({ onBackToPortfolio, onPortfolio
               >
                 <Save className="w-3.5 h-3.5" /> Save CEO Picture &amp; Site Content
               </button>
+            </div>
+          </form>
+        )}
+
+        {/* CONTACT INFORMATION SETTINGS TAB */}
+        {activeTab === 'contact' && siteContent && (
+          <form onSubmit={handleSaveContactSettings} className="space-y-6 text-xs">
+            {/* Active Numbers Banner */}
+            <div className="bg-[#0E1118] border border-white/10 rounded-2xl p-6 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="font-display font-bold text-base text-white">Contact Information Settings</h2>
+                  <p className="text-xs text-[#A1A8B8] mt-0.5">
+                    Configure your Primary Contact Number and WhatsApp Number independently. All header, footer,
+                    mobile menu, floating buttons, and enquiry links update automatically.
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-4 pt-2">
+                <div className="p-4 rounded-xl bg-[#131722] border border-white/10 space-y-1">
+                  <div className="text-[11px] font-mono text-[#A1A8B8]">Currently Active Primary Contact</div>
+                  <a
+                    href={buildTelHref(siteContent.contactPhoneNumber, siteContent.whatsappCountryCode)}
+                    className="text-base font-mono font-bold text-white hover:text-[#8C82FF] inline-flex items-center gap-2"
+                  >
+                    <Phone className="w-4 h-4 text-[#8C82FF]" />
+                    {siteContent.contactPhoneNumber || DEFAULT_CONTACT_PHONE}
+                  </a>
+                </div>
+                <div className="p-4 rounded-xl bg-[#131722] border border-white/10 space-y-1">
+                  <div className="text-[11px] font-mono text-[#A1A8B8]">Currently Active WhatsApp Endpoint</div>
+                  <div className="text-sm font-mono font-bold text-emerald-300 break-all">
+                    https://wa.me/
+                    {normalizeWhatsAppDigits(siteContent.whatsappNumber, siteContent.whatsappCountryCode)}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Editable Fields */}
+            <div className="bg-[#0E1118] border border-white/10 rounded-2xl p-6 space-y-5">
+              {contactSettingsError && (
+                <div className="p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-xs text-rose-200">
+                  {contactSettingsError}
+                </div>
+              )}
+
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="space-y-2">
+                  <label className="block font-semibold text-white">Primary Contact Number *</label>
+                  <input
+                    type="tel"
+                    required
+                    value={contactPhoneInput}
+                    onChange={(e) => {
+                      setContactPhoneInput(e.target.value);
+                      setContactSettingsError(null);
+                    }}
+                    placeholder="9088473153"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#131722] border border-white/10 text-sm font-mono text-white"
+                  />
+                  <p className="text-[11px] text-[#A1A8B8]">
+                    Used for clickable <code className="font-mono text-slate-300">tel:</code> call buttons across the
+                    website. Editing this will not change your WhatsApp number.
+                  </p>
+                </div>
+
+                <div className="space-y-2">
+                  <label className="block font-semibold text-white">WhatsApp Number (Independent) *</label>
+                  <div className="flex gap-2">
+                    <select
+                      aria-label="WhatsApp Country Code Preset"
+                      value={
+                        ['91', '1', '44', '971', '65', '61', '81'].includes(
+                          normalizeCountryCode(whatsappCountryCodeInput),
+                        )
+                          ? normalizeCountryCode(whatsappCountryCodeInput)
+                          : 'custom'
+                      }
+                      onChange={(e) => {
+                        if (e.target.value !== 'custom') {
+                          setWhatsappCountryCodeInput(e.target.value);
+                        }
+                      }}
+                      className="px-3 py-2.5 rounded-xl bg-[#131722] border border-white/10 text-xs font-mono text-white shrink-0"
+                    >
+                      <option value="91">+91 (IN)</option>
+                      <option value="1">+1 (US/CA)</option>
+                      <option value="44">+44 (UK)</option>
+                      <option value="971">+971 (UAE)</option>
+                      <option value="65">+65 (SG)</option>
+                      <option value="61">+61 (AU)</option>
+                      <option value="81">+81 (JP)</option>
+                      <option value="custom">Custom</option>
+                    </select>
+                    <input
+                      type="text"
+                      aria-label="Country Code Digits"
+                      value={whatsappCountryCodeInput}
+                      onChange={(e) => setWhatsappCountryCodeInput(e.target.value.replace(/\D+/g, '').slice(0, 4))}
+                      placeholder="91"
+                      className="w-16 px-2.5 py-2.5 rounded-xl bg-[#131722] border border-white/10 text-xs font-mono text-center text-white shrink-0"
+                    />
+                    <input
+                      type="tel"
+                      required
+                      value={whatsappNumberInput}
+                      onChange={(e) => {
+                        setWhatsappNumberInput(e.target.value);
+                        setContactSettingsError(null);
+                      }}
+                      placeholder="9088473153"
+                      className="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-[#131722] border border-white/10 text-sm font-mono text-white"
+                    />
+                  </div>
+                  <p className="text-[11px] text-[#A1A8B8]">
+                    Normalized URL:{' '}
+                    <span className="font-mono text-emerald-300">
+                      https://wa.me/{normalizeWhatsAppDigits(whatsappNumberInput, whatsappCountryCodeInput)}
+                    </span>
+                  </p>
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <label className="block font-semibold text-white">Default WhatsApp Message</label>
+                <textarea
+                  rows={3}
+                  maxLength={500}
+                  value={whatsappMessageInput}
+                  onChange={(e) => setWhatsappMessageInput(e.target.value)}
+                  placeholder="Hi RAM, I explored your software portfolio and would like to discuss a project enquiry."
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#131722] border border-white/10 text-sm text-white"
+                />
+                <p className="text-[11px] text-[#A1A8B8]">
+                  Pre-filled conversation message used whenever visitors click WhatsApp buttons.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/10">
+                <a
+                  href={buildWhatsAppUrl(whatsappNumberInput, whatsappCountryCodeInput, whatsappMessageInput)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-200 font-semibold inline-flex items-center gap-2 transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  Preview / Test WhatsApp Redirect
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+
+                <button
+                  type="submit"
+                  disabled={savingContactSettings}
+                  className="px-5 py-2.5 rounded-xl bg-[#6D5EF9] hover:bg-[#5B4CE6] disabled:opacity-50 text-white font-bold inline-flex items-center gap-2"
+                >
+                  <Save className="w-3.5 h-3.5" />
+                  {savingContactSettings ? 'Saving Settings...' : 'Save Changes'}
+                </button>
+              </div>
             </div>
           </form>
         )}

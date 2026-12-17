@@ -6,6 +6,7 @@ import {
   Info,
   Laptop,
   Loader2,
+  MessageCircle,
   MessageSquare,
   RotateCcw,
   ShieldCheck,
@@ -13,17 +14,19 @@ import {
   Tablet,
   X,
 } from 'lucide-react';
-import type { ProjectItem } from '../types/portfolio.ts';
+import type { ProjectItem, SiteContent } from '../types/portfolio.ts';
+import { buildWhatsAppUrl, DEFAULT_WHATSAPP_MESSAGE } from '../utils/contact.ts';
 
 interface Props {
   project: ProjectItem;
+  siteContent?: SiteContent;
   onClose: () => void;
   onRequestQuote: (project: ProjectItem) => void;
 }
 
 type ViewportMode = 'desktop' | 'tablet' | 'mobile';
 
-export const ProjectShowroomModal: React.FC<Props> = ({ project, onClose, onRequestQuote }) => {
+export const ProjectShowroomModal: React.FC<Props> = ({ project, siteContent, onClose, onRequestQuote }) => {
   const [viewport, setViewport] = useState<ViewportMode>('desktop');
   const [infoOpen, setInfoOpen] = useState(false);
   const [iframeLoaded, setIframeLoaded] = useState(false);
@@ -273,6 +276,18 @@ export const ProjectShowroomModal: React.FC<Props> = ({ project, onClose, onRequ
                   Open Live Demo in New Tab <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               )}
+              <a
+                href={buildWhatsAppUrl(
+                  siteContent?.whatsappNumber,
+                  siteContent?.whatsappCountryCode,
+                  `${siteContent?.whatsappDefaultMessage || DEFAULT_WHATSAPP_MESSAGE} (Interested in ${project.name})`,
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-2.5 px-4 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-xs font-bold text-emerald-200 inline-flex items-center justify-center gap-2"
+              >
+                <MessageCircle className="w-3.5 h-3.5" /> WhatsApp Consultation
+              </a>
               <button
                 type="button"
                 onClick={() => onRequestQuote(project)}

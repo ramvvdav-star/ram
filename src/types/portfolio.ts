@@ -106,6 +106,10 @@ export interface SiteContent {
   ceoName?: string;
   ceoRole?: string;
   ceoImageUrl?: string;
+  contactPhoneNumber?: string;
+  whatsappNumber?: string;
+  whatsappCountryCode?: string;
+  whatsappDefaultMessage?: string;
   contactEmailDisplay: string;
   whatsappNumberDisplay: string;
   locationDisplay: string;

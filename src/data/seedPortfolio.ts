@@ -13,8 +13,13 @@ export const SEED_PORTFOLIO_DATA: PortfolioDataState = {
     ceoName: 'RAM',
     ceoRole: 'Founder & CEO · Full-Stack Developer & Cybersecurity Specialist',
     ceoImageUrl: '/src/assets/images/ram_portrait_editorial_1797144839241.jpg',
+    contactPhoneNumber: '9088473153',
+    whatsappNumber: '9088473153',
+    whatsappCountryCode: '91',
+    whatsappDefaultMessage:
+      'Hi RAM, I explored your software portfolio and would like to discuss a project enquiry.',
     contactEmailDisplay: 'ramvvdav@gmail.com',
-    whatsappNumberDisplay: '+91 98XXX XXXXX (Verified Enquiry Channel)',
+    whatsappNumberDisplay: '+91 9088473153',
     locationDisplay: 'New Delhi, India',
     pricingDisclaimer:
       'All prices shown are starting estimates in INR and exclude domain registration, hosting, SSL/CDN upgrades, third-party SaaS subscriptions, payment gateway transaction fees, RFID hardware, and SMS/email gateway charges. Complex custom workflows are quoted after requirements review.',

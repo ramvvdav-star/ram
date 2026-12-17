@@ -30,6 +30,16 @@ import type {
   ServiceItem,
   SiteContent,
 } from '../src/types/portfolio.ts';
+import {
+  DEFAULT_CONTACT_PHONE,
+  DEFAULT_WHATSAPP_COUNTRY_CODE,
+  DEFAULT_WHATSAPP_MESSAGE,
+  DEFAULT_WHATSAPP_NUMBER,
+  extractDigits,
+  isValidPhoneNumber,
+  normalizeCountryCode,
+  normalizeWhatsAppDigits,
+} from '../src/utils/contact.ts';
 
 function isSafeUrl(url: string | undefined): boolean {
   if (!url) return true;
@@ -512,8 +522,12 @@ export function createApiApp() {
         ceoImageUrl:
           cleanedCeoImage ||
           '/src/assets/images/ram_portrait_editorial_1797144839241.jpg',
+        contactPhoneNumber: store.siteContent.contactPhoneNumber || DEFAULT_CONTACT_PHONE,
+        whatsappNumber: store.siteContent.whatsappNumber || DEFAULT_WHATSAPP_NUMBER,
+        whatsappCountryCode: store.siteContent.whatsappCountryCode || DEFAULT_WHATSAPP_COUNTRY_CODE,
+        whatsappDefaultMessage: store.siteContent.whatsappDefaultMessage ?? DEFAULT_WHATSAPP_MESSAGE,
         contactEmailDisplay: clampString(siteContent.contactEmailDisplay, 140),
-        whatsappNumberDisplay: clampString(siteContent.whatsappNumberDisplay, 80),
+        whatsappNumberDisplay: store.siteContent.whatsappNumberDisplay || `+91 ${DEFAULT_WHATSAPP_NUMBER}`,
         locationDisplay: clampString(siteContent.locationDisplay, 100),
         pricingDisclaimer: clampString(siteContent.pricingDisclaimer, 600),
         technologies: Array.isArray(siteContent.technologies)
@@ -526,6 +540,55 @@ export function createApiApp() {
       };
       await writeStore(store);
       res.json({ siteContent: store.siteContent });
+    })
+  );
+
+  // Admin: Independently update Contact Phone, WhatsApp Number, Country Code & Default Message
+  app.put(
+    '/api/admin/contact-settings',
+    requireAdminAuth,
+    asyncHandler(async (req: Request, res: Response) => {
+      const body = req.body as {
+        contactPhoneNumber?: unknown;
+        whatsappNumber?: unknown;
+        whatsappCountryCode?: unknown;
+        whatsappDefaultMessage?: unknown;
+      };
+
+      const rawContactPhone = clampString(body?.contactPhoneNumber, 30);
+      const rawWhatsapp = clampString(body?.whatsappNumber, 30);
+      const countryCode = normalizeCountryCode(
+        typeof body?.whatsappCountryCode === 'string' ? body.whatsappCountryCode : DEFAULT_WHATSAPP_COUNTRY_CODE,
+      );
+      const defaultMessage = clampString(body?.whatsappDefaultMessage, 500);
+
+      if (!isValidPhoneNumber(rawContactPhone)) {
+        res.status(400).json({ error: 'Primary Contact Number must contain 7 to 15 valid digits.' });
+        return;
+      }
+      if (!isValidPhoneNumber(rawWhatsapp)) {
+        res.status(400).json({ error: 'WhatsApp Number must contain 7 to 15 valid digits.' });
+        return;
+      }
+
+      const cleanContactDigits = extractDigits(rawContactPhone);
+      const normalizedWaDigits = normalizeWhatsAppDigits(rawWhatsapp, countryCode);
+      const cleanLocalWhatsapp = extractDigits(rawWhatsapp);
+
+      const store = await readStore();
+      store.siteContent = {
+        ...store.siteContent,
+        contactPhoneNumber: cleanContactDigits,
+        whatsappNumber: cleanLocalWhatsapp,
+        whatsappCountryCode: countryCode,
+        whatsappDefaultMessage: defaultMessage || DEFAULT_WHATSAPP_MESSAGE,
+        whatsappNumberDisplay: `+${normalizedWaDigits}`,
+      };
+      await writeStore(store);
+      res.json({
+        siteContent: store.siteContent,
+        normalizedWhatsappDigits: normalizedWaDigits,
+      });
     })
   );
 

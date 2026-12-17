@@ -1,6 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { CheckCircle2, Mail, MessageCircle, Send } from 'lucide-react';
+import { CheckCircle2, Mail, MessageCircle, Phone, Send } from 'lucide-react';
 import type { SiteContent } from '../types/portfolio.ts';
+import {
+  buildTelHref,
+  buildWhatsAppUrl,
+  DEFAULT_WHATSAPP_MESSAGE,
+  formatDisplayPhone,
+} from '../utils/contact.ts';
 
 interface PrefillData {
   projectType?: string;
@@ -93,8 +99,16 @@ export const ContactSection: React.FC<Props> = ({ siteContent, prefill }) => {
   const mailtoBody = encodeURIComponent(
     `Hi RAM,\n\nI would like to discuss a ${projectType} project.\nEstimated Budget: ${estimatedBudget}\n\nDetails:\n${description}`,
   );
-  const whatsappText = encodeURIComponent(
-    `Hi RAM, I explored your software showroom and would like a quotation for: ${projectType} (${estimatedBudget}).`,
+  const baseWhatsappMsg = (siteContent.whatsappDefaultMessage || DEFAULT_WHATSAPP_MESSAGE).trim();
+  const whatsappMessage = description.trim()
+    ? `${baseWhatsappMsg}\n\nProject Type: ${projectType}\nEstimated Budget: ${estimatedBudget}\nDetails: ${description.trim()}`
+    : `${baseWhatsappMsg} (Project Type: ${projectType}, Budget: ${estimatedBudget})`;
+  const displayPhone = formatDisplayPhone(siteContent.contactPhoneNumber);
+  const telHref = buildTelHref(siteContent.contactPhoneNumber, siteContent.whatsappCountryCode);
+  const whatsappHref = buildWhatsAppUrl(
+    siteContent.whatsappNumber,
+    siteContent.whatsappCountryCode,
+    whatsappMessage,
   );
 
   return (
@@ -116,6 +130,17 @@ export const ContactSection: React.FC<Props> = ({ siteContent, prefill }) => {
 
             <div className="space-y-3 pt-2">
               <a
+                href={telHref}
+                className="w-full px-5 py-3.5 rounded-xl bg-[#0E1118] border border-white/10 hover:border-[#6D5EF9]/60 text-white text-sm font-semibold flex items-center justify-between transition-colors"
+              >
+                <span className="flex items-center gap-3">
+                  <Phone className="w-4 h-4 text-[#8C82FF]" />
+                  <span>Call Directly ({displayPhone})</span>
+                </span>
+                <span className="text-xs font-mono text-[#A1A8B8]">tel</span>
+              </a>
+
+              <a
                 href={`mailto:${siteContent.contactEmailDisplay}?subject=${mailtoSubject}&body=${mailtoBody}`}
                 className="w-full px-5 py-3.5 rounded-xl bg-[#0E1118] border border-white/10 hover:border-[#6D5EF9]/60 text-white text-sm font-semibold flex items-center justify-between transition-colors"
               >
@@ -127,7 +152,7 @@ export const ContactSection: React.FC<Props> = ({ siteContent, prefill }) => {
               </a>
 
               <a
-                href={`https://wa.me/?text=${whatsappText}`}
+                href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full px-5 py-3.5 rounded-xl bg-[#0E1118] border border-white/10 hover:border-emerald-500/50 text-white text-sm font-semibold flex items-center justify-between transition-colors"
@@ -232,7 +257,7 @@ export const ContactSection: React.FC<Props> = ({ siteContent, prefill }) => {
                       maxLength={40}
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      placeholder="+91 98XXX XXXXX"
+                      placeholder="e.g. 9088473153"
                       className="w-full px-3.5 py-2.5 rounded-xl bg-[#131722] border border-white/10 text-sm text-white placeholder:text-slate-500"
                     />
                   </div>

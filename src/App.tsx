@@ -7,9 +7,13 @@ import {
   Globe,
   Layers,
   Lock,
+  Menu,
+  MessageCircle,
+  Phone,
   Search,
   Shield,
   Terminal,
+  X,
 } from 'lucide-react';
 import { SEED_PORTFOLIO_DATA } from './data/seedPortfolio.ts';
 import type { PortfolioDataState, ProjectCategory, ProjectItem, ServiceGroup } from './types/portfolio.ts';
@@ -18,6 +22,12 @@ import { ProjectShowroomModal } from './components/ProjectShowroomModal.tsx';
 import { CostCalculator } from './components/CostCalculator.tsx';
 import { ContactSection } from './components/ContactSection.tsx';
 import { AdminDashboard } from './components/AdminDashboard.tsx';
+import {
+  buildTelHref,
+  buildWhatsAppUrl,
+  DEFAULT_WHATSAPP_MESSAGE,
+  formatDisplayPhone,
+} from './utils/contact.ts';
 
 const PROJECT_CATEGORIES: ('All Projects' | ProjectCategory)[] = [
   'All Projects',
@@ -44,6 +54,7 @@ export default function App() {
   const [activeCategory, setActiveCategory] = useState<'All Projects' | ProjectCategory>('All Projects');
   const [searchQuery, setSearchQuery] = useState('');
   const [activePreviewProject, setActivePreviewProject] = useState<ProjectItem | null>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isAdminRoute, setIsAdminRoute] = useState<boolean>(() => window.location.pathname === '/admin');
   const [enquiryPrefill, setEnquiryPrefill] = useState<{
     projectType?: string;
@@ -143,6 +154,13 @@ export default function App() {
   }
 
   const { siteContent } = portfolio;
+  const displayPhone = formatDisplayPhone(siteContent.contactPhoneNumber);
+  const telHref = buildTelHref(siteContent.contactPhoneNumber, siteContent.whatsappCountryCode);
+  const whatsappHref = buildWhatsAppUrl(
+    siteContent.whatsappNumber,
+    siteContent.whatsappCountryCode,
+    siteContent.whatsappDefaultMessage || DEFAULT_WHATSAPP_MESSAGE,
+  );
 
   const techIconMap: Record<string, React.ComponentType<{ className?: string }>> = {
     Frontend: Code2,
@@ -154,14 +172,15 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#07080D] text-[#F4F6FB]">
-      {/* Strict 3-Zone Top Bar Contract */}
+      {/* Strict 3-Zone Top Bar Contract + Mobile Drawer */}
       <header className="sticky top-0 z-40 bg-[#07080D]/85 backdrop-blur-md border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-8">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-4 sm:gap-8">
           {/* Zone 1: Single-line Brand Wordmark */}
           <a
             href="#top"
             onClick={(e) => {
               e.preventDefault();
+              setMobileMenuOpen(false);
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
             className="font-display text-lg font-extrabold tracking-tight text-white whitespace-nowrap shrink-0"
@@ -170,7 +189,7 @@ export default function App() {
           </a>
 
           {/* Zone 2: 5 concise single-line text links */}
-          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#A1A8B8]">
+          <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#A1A8B8]">
             <a href="#projects" className="hover:text-white transition-colors whitespace-nowrap shrink-0">
               Projects
             </a>
@@ -188,15 +207,87 @@ export default function App() {
             </a>
           </nav>
 
-          {/* Zone 3: 1 primary CTA */}
-          <button
-            type="button"
-            onClick={() => scrollToSection('contact')}
-            className="px-4 py-2 rounded-lg bg-[#6D5EF9] hover:bg-[#5B4CE6] text-white text-xs font-bold transition-colors whitespace-nowrap shrink-0"
-          >
-            Request Quote
-          </button>
+          {/* Zone 3: Contact Quick Actions + Primary CTA + Mobile Toggle */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            <a
+              href={telHref}
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#0E1118] border border-white/10 hover:border-[#6D5EF9]/60 text-xs font-mono text-[#D4D8E4] hover:text-white transition-colors whitespace-nowrap shrink-0"
+              title={`Call ${displayPhone}`}
+            >
+              <Phone className="w-3.5 h-3.5 text-[#8C82FF]" />
+              {displayPhone}
+            </a>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-500/15 border border-emerald-500/35 hover:bg-emerald-500/25 text-xs font-semibold text-emerald-200 transition-colors whitespace-nowrap shrink-0"
+              title="Chat on WhatsApp"
+            >
+              <MessageCircle className="w-3.5 h-3.5" />
+              WhatsApp
+            </a>
+            <button
+              type="button"
+              onClick={() => scrollToSection('contact')}
+              className="px-4 py-2 rounded-lg bg-[#6D5EF9] hover:bg-[#5B4CE6] text-white text-xs font-bold transition-colors whitespace-nowrap shrink-0"
+            >
+              Request Quote
+            </button>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              className="lg:hidden p-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-white"
+            >
+              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            </button>
+          </div>
         </div>
+
+        {/* Responsive Mobile Menu */}
+        {mobileMenuOpen && (
+          <div className="lg:hidden border-t border-white/10 bg-[#0B0E16] px-6 py-4 space-y-4">
+            <nav className="grid grid-cols-2 gap-3 text-sm font-medium text-[#C5CBD8]">
+              {[
+                ['#projects', 'Projects'],
+                ['#services', 'Services'],
+                ['#calculator', 'Calculator'],
+                ['#about', 'About'],
+                ['#contact', 'Contact'],
+              ].map(([href, label]) => (
+                <a
+                  key={href}
+                  href={href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-white"
+                >
+                  {label}
+                </a>
+              ))}
+            </nav>
+            <div className="grid sm:grid-cols-2 gap-2.5 pt-2 border-t border-white/10">
+              <a
+                href={telHref}
+                onClick={() => setMobileMenuOpen(false)}
+                className="px-4 py-2.5 rounded-xl bg-[#0E1118] border border-white/10 text-xs font-mono text-white flex items-center justify-center gap-2"
+              >
+                <Phone className="w-3.5 h-3.5 text-[#8C82FF]" />
+                Call {displayPhone}
+              </a>
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileMenuOpen(false)}
+                className="px-4 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-xs font-semibold text-emerald-200 flex items-center justify-center gap-2"
+              >
+                <MessageCircle className="w-3.5 h-3.5" />
+                WhatsApp Enquiry
+              </a>
+            </div>
+          </div>
+        )}
       </header>
 
       <main id="top">
@@ -522,7 +613,18 @@ export default function App() {
             <span className="font-display font-bold text-white mr-2">{siteContent.brandName}</span>
             <span>· Independent Full-Stack Developer &amp; Cybersecurity Specialist · {siteContent.locationDisplay}</span>
           </div>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-5">
+            <a href={telHref} className="inline-flex items-center gap-1.5 text-white hover:text-[#8C82FF] font-mono transition-colors">
+              <Phone className="w-3.5 h-3.5 text-[#8C82FF]" /> {displayPhone}
+            </a>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-emerald-300 hover:text-emerald-200 font-semibold transition-colors"
+            >
+              <MessageCircle className="w-3.5 h-3.5" /> WhatsApp
+            </a>
             <a href="#projects" className="hover:text-white transition-colors">
               Showcase
             </a>
@@ -543,10 +645,37 @@ export default function App() {
         </div>
       </footer>
 
+      {/* FLOATING CALL & WHATSAPP ACTION BUTTONS */}
+      {!activePreviewProject && (
+        <div className="fixed bottom-5 right-5 z-30 flex flex-col items-end gap-2.5">
+          <a
+            href={telHref}
+            aria-label={`Call ${displayPhone}`}
+            title={`Call ${displayPhone}`}
+            className="h-11 px-4 rounded-full bg-[#131722]/95 hover:bg-[#1C2233] border border-white/15 text-white text-xs font-mono font-semibold shadow-xl backdrop-blur-md inline-flex items-center gap-2 transition-transform hover:scale-[1.03]"
+          >
+            <Phone className="w-4 h-4 text-[#8C82FF]" />
+            <span className="hidden sm:inline">{displayPhone}</span>
+          </a>
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat on WhatsApp"
+            title="Chat on WhatsApp"
+            className="h-12 px-4 sm:px-5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-[#051B11] text-xs font-bold shadow-xl inline-flex items-center gap-2 transition-transform hover:scale-[1.03]"
+          >
+            <MessageCircle className="w-4 h-4" />
+            <span>WhatsApp</span>
+          </a>
+        </div>
+      )}
+
       {/* FULL-SCREEN ISOLATED DEMO SHOWROOM */}
       {activePreviewProject && (
         <ProjectShowroomModal
           project={activePreviewProject}
+          siteContent={siteContent}
           onClose={closeDemo}
           onRequestQuote={(proj) => {
             closeDemo();

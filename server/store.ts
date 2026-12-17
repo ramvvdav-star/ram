@@ -85,6 +85,26 @@ function normalizeStore(parsed: Partial<StoreSchema> | null | undefined): StoreS
         })
       : initial.projects;
 
+  const mergedSiteContent = parsed.siteContent
+    ? {
+        ...initial.siteContent,
+        ...parsed.siteContent,
+        contactPhoneNumber:
+          parsed.siteContent.contactPhoneNumber?.trim() || initial.siteContent.contactPhoneNumber,
+        whatsappNumber: parsed.siteContent.whatsappNumber?.trim() || initial.siteContent.whatsappNumber,
+        whatsappCountryCode:
+          parsed.siteContent.whatsappCountryCode?.trim() || initial.siteContent.whatsappCountryCode,
+        whatsappDefaultMessage:
+          parsed.siteContent.whatsappDefaultMessage !== undefined
+            ? parsed.siteContent.whatsappDefaultMessage
+            : initial.siteContent.whatsappDefaultMessage,
+        whatsappNumberDisplay:
+          parsed.siteContent.whatsappNumberDisplay && !parsed.siteContent.whatsappNumberDisplay.includes('98XXX')
+            ? parsed.siteContent.whatsappNumberDisplay
+            : initial.siteContent.whatsappNumberDisplay,
+      }
+    : initial.siteContent;
+
   return {
     projects,
     services: Array.isArray(parsed.services) && parsed.services.length > 0 ? parsed.services : initial.services,
@@ -92,7 +112,7 @@ function normalizeStore(parsed: Partial<StoreSchema> | null | undefined): StoreS
       Array.isArray(parsed.calculatorOptions) && parsed.calculatorOptions.length > 0
         ? parsed.calculatorOptions
         : initial.calculatorOptions,
-    siteContent: parsed.siteContent ? { ...initial.siteContent, ...parsed.siteContent } : initial.siteContent,
+    siteContent: mergedSiteContent,
     enquiries: Array.isArray(parsed.enquiries) ? parsed.enquiries : [],
     adminAuth: parsed.adminAuth ?? null,
   };
